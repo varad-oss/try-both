@@ -1,0 +1,59 @@
+import { judge, type Analysis, type Judgement, type TestWords, type Way } from '../engine/index';
+import type { Answer, Piece, Test, Use } from './model';
+import { rowId, settle, type Open } from './settle';
+
+/** One piece as the summary keeps it. Who made it is not kept here. */
+export interface SettledPiece {
+  n: number;
+  issueId: string;
+  issueKey: string;
+  way: Way;
+  expected: number;
+  making?: number;
+  fixing?: number;
+  use?: Use;
+  /** Minutes the clock showed between draw and hand-over, when it could tell. */
+  clock?: number;
+  otherWay: boolean;
+  state: 'finished' | 'open' | 'missing';
+}
+
+export interface Summary {
+  rev: number;
+  at: number;
+  judgement: Omit<Judgement, 'analysis'>;
+  analysis: Analysis;
+  pieces: SettledPiece[];
+  progress: { finished: number; open: number; missing: number; toDraw: number };
+  /** Pieces still waiting, by item key. No way and no person. */
+  open: Open[];
+}
+
+export function wordsOf(t: Test, closed: boolean): TestWords {
+  return { names: { A: t.ways.A.name, B: t.ways.B.name }, one: t.one, many: t.many, planned: t.planned, closed };
+}
+
+/** Settles the pieces by their dates and asks the engine. Pure: the caller keeps the result. */
+export function summarise(t: Test, pieces: readonly Piece[], answers: readonly (Answer | undefined)[], now: number): Omit<Summary, 'rev' | 'at'> & { closed: boolean } {
+  const s = settle(t, pieces, answers, t.ended?.at ?? now);
+  const { analysis, ...judgement } = judge(s.rows, s.missing, wordsOf(t, s.closed));
+  const finished = new Map(s.rows.map((r) => [r.id, r]));
+  const missing = new Set(s.missing.map((m) => m.id));
+  return {
+    closed: s.closed,
+    judgement,
+    analysis,
+    pieces: pieces.filter((p) => p.drawnAt <= (t.ended?.at ?? Infinity)).map((p) => settledPiece(p, finished.get(rowId(p.n)), missing.has(rowId(p.n)))),
+    progress: { finished: s.rows.length, open: s.open.length, missing: s.missing.length, toDraw: Math.max(0, t.planned - s.drawn) },
+    open: s.open,
+  };
+}
+
+function settledPiece(p: Piece, row: { making: number; fixing: number; use: Use } | undefined, missing: boolean): SettledPiece {
+  const base = { n: p.n, issueId: p.issueId, issueKey: p.issueKey, way: p.way, expected: p.expected, otherWay: p.otherWay !== undefined };
+  if (row) {
+    const clock = p.handed?.clock;
+    return { ...base, making: row.making, fixing: row.fixing, use: row.use, ...(typeof clock === 'number' && { clock }), state: 'finished' };
+  }
+  return { ...base, state: missing ? 'missing' : 'open' };
+}
