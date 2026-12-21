@@ -4,7 +4,7 @@
 
 Phase 0, task 2: first deploy and the ten checks. Seven of ten done (see `docs/VERIFIED.md`). Waiting for the owner on three: dark mode (check 4), MCP (check 6), a second account (check 8). The throwaway code lives on branch `phase0-checks` until those are done.
 
-Phase 1 merged into main on 21 December (owner: "Merge and start"). Phase 2 (the panel) on branch `phase2-panel`. Tasks 9 and 10 done. Tasks 9 to 11 done and the review of phase 2 fixed. Every panel state seen on the real site with two accounts; the keyboard is not checked yet. Gate 2 next.
+Phase 1 merged into main on 21 December (owner: "Merge and start"). Phase 2 (the panel) on branch `phase2-panel`. Tasks 9 and 10 done. Tasks 9 to 11 done and the review of phase 2 fixed. Every panel state seen on the real site with two accounts, and the keyboard fixed and checked. Gate 2 waits for the owner's word.
 
 Test site: https://one-atlas-j1w7o.atlassian.net (free demo site, made with `forge site provision` on 21 December 2026, active, expires 21 March 2027).
 Code: https://github.com/varad-oss/try-both (private).
@@ -50,6 +50,8 @@ Raised in the first message, not answered yet. None is built. Ask again when its
 2. **Leave-outs and predictable lots.** Blocks of 4 or 6 let a frequent maker sometimes guess the next lot and leave a piece out before the draw. Proposal: a careful line in "How sure is this?" when many are left out. Due: task 12. Needs a test first.
 
 ## Decisions taken
+
+- Owner, 21 Dec 2026: chips and small links in the panel become standard UI Kit buttons, so focus can move to the next step. The check items TB-5 to TB-24 and TB-30 were deleted from the test site.
 
 - Phase 2 review, not fixed: an item whose test was deleted shows nothing, even when a new test covers its kind. Such an item is older than any new test, so it could never enter one.
 - Phase 2 review, deferred minors: `done.mine`, `tip.finished` and `tip.endedAt` are unused by the panel; "See where the test stands" opens the page but not the test itself (phase 3); state 7's "Add fixing time" link is missing (needs a service to change an answer); a failed `getPanel` on the server says "Couldn't save that"; casts `as Way` / `as Use` in the resolver and panel rely on the services' own checks; "Yes, 10 h" in the unusual-time question has no ready check if the person picker is cleared; `list()` stops silently at 50 pages.
