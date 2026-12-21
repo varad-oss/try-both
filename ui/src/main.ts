@@ -44,3 +44,15 @@ document.getElementById('clean')!.onclick = async () => {
 const tid = () => (document.getElementById('tid') as HTMLInputElement).value.trim();
 document.getElementById('start')!.onclick = async () => log(`Start ${tid()}: ${JSON.stringify(await invoke('startTest', { testId: tid() }))}`);
 document.getElementById('del')!.onclick = async () => log(`Delete ${tid()}: ${JSON.stringify(await invoke('deleteTest', { testId: tid() }))}`);
+
+document.getElementById('new')!.onclick = async () => {
+  const types = (await invoke('workTypes')) as Res<{ id: string; name: string }[]>;
+  const task = types.ok ? types.data.find((t) => t.name === 'Task') : undefined;
+  if (!task) return log('No Task work type');
+  const draft = { question: 'Should we write the checklist before the task or after?', workType: task, label: '', one: 'task', many: 'tasks', planned: 24,
+    ways: { A: { name: 'Checklist first', how: 'Write a short checklist before you start, then work through it.' }, B: { name: 'Straight in', how: 'Start the task at once and check it at the end.' } } };
+  const saved = (await invoke('saveDraft', { draft })) as Res<{ id: string }>;
+  if (!saved.ok) return log(`Save failed: ${JSON.stringify(saved)}`);
+  (document.getElementById('tid') as HTMLInputElement).value = saved.data.id;
+  log(`Start ${saved.data.id}: ${JSON.stringify(await invoke('startTest', { testId: saved.data.id }))}`);
+};
