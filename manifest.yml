@@ -192,7 +192,7 @@ resources:
   - key: app
     path: static/app
   - key: panel
-    path: src/panel.tsx
+    path: src/panel/index.tsx
   - key: icons
     path: static/icons
   - key: prompts

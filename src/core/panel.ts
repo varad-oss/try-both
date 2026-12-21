@@ -39,7 +39,7 @@ export type PanelView =
   | { state: 'answer'; one: string; from: string; chips: number[] }
   | { state: 'done'; one: string; many: string; finished: number; planned: number; testId: string; cancelled: boolean; mine: { use: Use; minutes: number } | null; drew: { name: string } | null }
   | { state: 'someoneElses'; one: string; maker: string; canTakeOver: boolean }
-  | { state: 'over'; one: string; drew: { name: string } | null; chosen: { name: string; how: string } | null }
+  | { state: 'over'; one: string; many: string; drew: { name: string } | null; chosen: { name: string; how: string } | null }
   | { state: 'tip'; testId: string; many: string; name: string; how: string; endedAt: number; finished: number; sentence: string };
 
 export type LozengeType = 'default' | 'inprogress' | 'moved' | 'new' | 'removed' | 'success';
@@ -68,7 +68,7 @@ export function panelView(i: PanelInput): PanelView {
 
   const p = i.piece;
   if (!p) {
-    if (over) return { state: 'over', one: t.one, drew: null, chosen: chosen(t) };
+    if (over) return { state: 'over', one: t.one, many: t.many, drew: null, chosen: chosen(t) };
     if (i.myGuess === null && i.mayEdit) return { state: 'guess', testId: t.id, question: t.question, ways: { A: t.ways.A.name, B: t.ways.B.name } };
     return { state: 'start', question: t.question, one: t.one, chips: [...MAKING_CHIPS], canDraw: i.mayEdit };
   }
@@ -80,7 +80,7 @@ export function panelView(i: PanelInput): PanelView {
     const progress = i.progress ?? { finished: 0, planned: t.planned };
     return { state: 'done', one: t.one, many: t.many, finished: progress.finished, planned: progress.planned, testId: t.id, cancelled: p.cancelled !== undefined, mine, drew };
   }
-  if (over) return { state: 'over', one: t.one, drew, chosen: chosen(t) };
+  if (over) return { state: 'over', one: t.one, many: t.many, drew, chosen: chosen(t) };
 
   if (p.handed) {
     const to = name(p.handed.to);
