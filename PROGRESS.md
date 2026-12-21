@@ -2,7 +2,10 @@
 
 ## Now
 
-Phase 0, task 2: first deploy and the ten checks. Waiting for the free test site (`forge site provision` started on 21 December 2026).
+Phase 0, task 2: first deploy and the ten checks.
+
+Test site: https://one-atlas-j1w7o.atlassian.net (free demo site, made with `forge site provision` on 21 December 2026, active, expires 21 March 2027).
+Code: https://github.com/varad-oss/try-both (private).
 
 ## Done
 
@@ -19,10 +22,10 @@ Phase 0, task 2: first deploy and the ten checks. Waiting for the free test site
 
 ## Answers from the owner (21 December 2026)
 
-- Atlassian account: yes. Test site: Claude makes a free one with `forge site provision`.
+- Atlassian account: yes. Test site: Claude makes a free one with `forge site provision`. Done: one-atlas-j1w7o.
 - Second person: asked what it is for; explained. Not named yet.
 - Codegeist 2026 deadline: **not aimed for.** Quality first, even past the deadline.
-- Code: a private GitHub repository.
+- Code: a private GitHub repository. Done: varad-oss/try-both.
 
 ## Proposals waiting for the owner
 
