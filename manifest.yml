@@ -1,0 +1,224 @@
+modules:
+  jira:projectPage:
+    - key: tests
+      resource: app
+      resolver:
+        function: resolver
+      title: Try Both
+      icon: resource:icons;try-both.svg
+
+  # Appears on a work item at once when a running test covers its kind. The app property is a copy of
+  # the running tests, written by the app: { kinds: [{ p: projectId, t: workTypeId, l: label, s: startMs }] }
+  jira:issueContext:
+    - key: this-one
+      resource: panel
+      render: native
+      resolver:
+        function: resolver
+      title: Which way
+      label: Try Both
+      icon: resource:icons;try-both.svg
+      dynamicProperties:
+        function: panel-label
+      displayConditions:
+        or:
+          jiraExpression: "app.properties['try-both'] != null &&
+            app.properties['try-both'].kinds.some(k => k.p == project.id && k.t
+            == issue.issueType.id && (k.l == '' || issue.labels.includes(k.l))
+            && k.s <= issue.created.getTime())"
+          entityPropertyExists:
+            entity: issue
+            propertyKey: try-both
+
+  rovo:agent:
+    - key: try-both-agent
+      name: Try Both
+      description: Plans a fair test of two ways of working and explains what it found.
+      prompt: resource:prompts;agent.txt
+      conversationStarters:
+        - Does AI help us with our briefs?
+        - Which way should I do this one?
+        - What have we learned about what works here?
+      actions:
+        - plan-test
+        - start-item
+        - get-way-for-item
+        - get-result
+        - list-what-works
+      skills:
+        - which-way
+
+  rovo:skill:
+    - key: which-way
+      source:
+        dir: skills/which-way
+      dependencies:
+        tools:
+          - start-item
+          - get-way-for-item
+          - get-result
+          - list-what-works
+
+  rovo:mcp:
+    - key: try-both-mcp
+      name: Try Both
+      tools:
+        - get-way-for-item
+        - start-item
+        - get-result
+        - list-what-works
+        - plan-test
+
+  action:
+    - key: get-way-for-item
+      name: Get way for item
+      function: action-get-way
+      actionVerb: GET
+      description: Call before helping with a Jira work item. Says whether it is in a
+        test, which way it drew for this person, and what to do.
+      inputs:
+        item:
+          title: Item
+          type: string
+          required: true
+          description: Work item key, such as MKT-31
+    - key: start-item
+      name: Start item
+      function: action-start
+      actionVerb: UPDATE
+      description: Draws the way for a work item that has not started. Ask the person
+        how long it should take first. Never guess the minutes.
+      inputs:
+        item:
+          title: Item
+          type: string
+          required: true
+          description: Work item key, such as MKT-31
+        expectedMinutes:
+          title: Expected minutes
+          type: integer
+          required: true
+          description: Minutes the person expects until it is ready to use, in their own
+            words
+    - key: get-result
+      name: Get result
+      function: action-result
+      actionVerb: GET
+      description: Where a test stands, as one finished sentence with its details.
+        Repeat the sentence word for word. Never calculate anything.
+      inputs:
+        test:
+          title: Test
+          type: string
+          required: false
+          description: Words from the question, or a test ID. Empty for the running test
+            of this project.
+        project:
+          title: Project
+          type: string
+          required: false
+          description: Project key, such as MKT
+    - key: list-what-works
+      name: List what works
+      function: action-what-works
+      actionVerb: GET
+      description: Finished tests of a project and what the team decided, newest first.
+      inputs:
+        project:
+          title: Project
+          type: string
+          required: false
+          description: Project key, such as MKT
+    - key: plan-test
+      name: Plan test
+      function: action-plan
+      actionVerb: CREATE
+      description: Saves a draft test. A person must open it in Jira and start it.
+        Nothing changes for the team until then.
+      inputs:
+        project:
+          title: Project
+          type: string
+          required: true
+          description: Project key, such as MKT
+        workType:
+          title: Work type
+          type: string
+          required: true
+          description: Name of the Jira work type to test, such as Brief
+        question:
+          title: Question
+          type: string
+          required: true
+          description: What the team wants to find out, as one question
+        wayAName:
+          title: Way A name
+          type: string
+          required: true
+          description: Short name of the first way, up to 40 characters
+        wayAHow:
+          title: Way A instruction
+          type: string
+          required: true
+          description: What to do in the first way, up to 200 characters
+        wayBName:
+          title: Way B name
+          type: string
+          required: true
+          description: Short name of the second way, up to 40 characters
+        wayBHow:
+          title: Way B instruction
+          type: string
+          required: true
+          description: What to do in the second way, up to 200 characters
+
+  function:
+    - key: resolver
+      handler: index.resolver
+    - key: panel-label
+      handler: index.panelLabel
+    - key: action-get-way
+      handler: index.notYet
+    - key: action-start
+      handler: index.notYet
+    - key: action-result
+      handler: index.notYet
+    - key: action-what-works
+      handler: index.notYet
+    - key: action-plan
+      handler: index.notYet
+
+resources:
+  - key: app
+    path: static/app
+  - key: panel
+    path: src/panel/index.tsx
+  - key: icons
+    path: static/icons
+  - key: prompts
+    path: prompts
+
+permissions:
+  content:
+    styles:
+      - unsafe-inline
+  scopes:
+    - storage:app
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - write:app-data:jira
+
+app:
+  rovo:
+    tag: tryboth
+    description: Test two ways of working and see which one costs your team less time
+    keywords:
+      - test
+      - ways of working
+      - time saved
+  id: ari:cloud:ecosystem::app/fed3e1ab-8d65-4dac-b289-bf86857bd72a
+  runtime:
+    name: nodejs26.x
+    memoryMB: 512
+    architecture: arm64

@@ -31,7 +31,7 @@ it('remembers what the app told Jira, as copies', async () => {
   kinds.pop();
   expect(w.jira.published).toEqual([[{ p: 10001, t: 10042, l: '', s: 1 }]]);
   await w.as('ravi').jira.comment('20001', { id: 'asha', name: 'Asha' }, 'Over to you');
-  expect(w.jira.comments).toEqual([{ item: '20001', to: 'asha', text: 'Over to you' }]);
+  expect(w.jira.comments).toEqual([{ item: '20001', to: 'asha', text: '@Asha, Over to you' }]);
 });
 it('a dying context fails on the write after the given number', async () => {
   const w = world();

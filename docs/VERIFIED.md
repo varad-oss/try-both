@@ -34,3 +34,40 @@ What we have seen work, where, and when. Site: https://one-atlas-j1w7o.atlassian
 - The Try Both tab sat under **More** in the space until opened once (trap 3 of document 06, seen).
 - Opening `/browse/TB-2` straight after sign-in showed Jira's one-time "What kind of work do you do?" page. Opening the item from the space's list avoided it.
 - Rovo chat is available on the free demo site.
+
+## Task 10: the real resolver on the real site, 21 December 2026
+
+Deployed from the throwaway branch `phase2-check-draw`: the phase 2 code plus a check page and four check functions.
+
+| What | Result | Notes |
+|---|---|---|
+| Twenty draws at the same moment | **pass** | Test on Task (planned 24) in space TB. Twenty items TB-5 to TB-24 were made, then the page sent twenty `draw` calls at once, each its own function run. Places: each of 0 to 19 exactly once. Every item key and every piece key point at each other. All twenty answered after 3.3 s; each draw took 0.65 to 1.65 s on the server |
+| Store: batch read of a missing key | **a change** | `kvs.batchGet` lists each missing key under `failedKeys` with code **`KEY_NOT_FOUND`** ("Provided key does not exist"). Document 03 expects it to be left out. The first start of a test failed on it. `getMany` now treats `KEY_NOT_FOUND` as a gap and throws on any other failed key |
+| A start that failed halfway | **healed by trying again** | The failed start had saved the test as running and claimed Task, but not published it. A second test on Task was refused ("already being tested"), as it should be. Starting the first test again finished the job |
+| Label for the person who looks | **pass** | The closed panel on TB-17 showed **Yours** for its maker: `panelLabel` reads the item as that person and builds the same view as the panel |
+| The maker's view | **pass** | Opening the panel on TB-17 gave `state: "yours"` with the way's name and how, the expected 30, the making chips and a clock suggestion |
+| A deleted test's item | **pass** | After `deleteTest`, TB-17 still has its item property, so the panel appears; it says `state: "none"` |
+| Dark mode in Jira | **seen** | The owner's Jira now shows dark. The check page stayed white because it did not call `view.theme.enable()`; the real page and panel must be checked in dark (check 4) |
+
+Left on the site: the twenty items "[Check] draw at once 1" to "20" (TB-5 to TB-24) in space TB, with the issue property of a deleted test.
+
+
+## Task 11: the panel as two people, 21 December 2026
+
+Owner's account (dark) and a second account, "Varad Test" (light), on space TB, test `thjsko6dpv1wq` (Task, "Checklist first" or "Straight in"). Pictures in `docs/pictures/panel/`.
+
+| What | Result |
+|---|---|
+| Hand-over to a real second person | **pass.** `GET /rest/api/3/user/viewissue/search?accountId=…&issueKey=…` named the person, so the hand-over went through. The comment was posted as the maker, starting with an ADF mention of "@Varad Test" |
+| Waiting (maker) | **pass.** "Handed to Varad Test at 22:51. One answer from Varad Test completes this task." with "Change my time" |
+| The next person's answer | **pass.** The second account answered in its own session; no way was shown before or after |
+| Done (state 7) | **pass.** Both accounts: "Thank you. 1 of 24 tasks finished." After the test ended it adds "This one drew: Checklist first" |
+| Someone else's (state 8) | **pass.** "Varad Pandare is working on this task. Its way stays hidden until the test ends." and "I have taken this over". After the takeover the second account saw the way, and the first account, who drew it, saw "Varad Test is working on this task…" without the way |
+| No guess after a takeover | **pass.** On a fresh item the second account went straight to the expected time |
+| Test over while you work | **pass.** "The test has ended. You can stop counting." then "This one drew: Straight in" |
+| After the decision (state 9) | **pass.** A new item showed "How we do tasks here", the chosen way and its how, the engine's sentence "Not enough finished to say." and "See the test" |
+| Items of a deleted test | **failed, then fixed.** They kept the item property, so the panel showed its title over nothing. Deleting a test now removes the property; after removing it from the old check items, their panel is gone |
+| First load | The panel's first load after a deploy took about 20 seconds; later loads a few seconds |
+| Keyboard | **partly.** On TB-30 (check test `tkfzqxl3ql7y3`): every control is reached by Tab in reading order (the two guess buttons, Skip; the chips, Other, Draw my way, Leave this one out), each shows a focus ring, and Enter works on the guess, a chip, Draw my way and Hand over. The person picker takes typing and Enter. **Problems:** (1) after every change of view, from the server or from opening a form, focus falls to the page body, so the next Tab starts at the top of the Jira page; (2) which chip is chosen shows only as colour, because `Pressable` takes no aria props; (3) the picker's label is not linked to it (it is named by its placeholder) |
+| Keyboard, after the fix | **pass for focus.** Chips and small actions are UI Kit `Button`s now. On TB-30: Enter on Hand over put focus on the chosen chip of the form; Go back put it on Hand over; This one was cancelled put it on "Cancel this task"; after the server's answer it was on "See where the test stands". Opening an item does not move focus into the panel. The chosen chip shows as selected, but UI Kit's `Button` sets no `aria-pressed`, so a screen reader is not told which one; the answer form's `RadioGroup` cannot take focus either. Both are platform limits, kept for the audit in task 20 |
+| Deleting a test, on the site | **pass.** Deleting check test `tkfzqxl3ql7y3` removed the `try-both` property from its drawn item TB-30 (404 after) |

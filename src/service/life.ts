@@ -1,6 +1,7 @@
 import { checkMinutes, type Answer, type Piece, type Test, type Use } from '../core/model';
 import { clockMinutes } from '../core/time';
 import { SAY } from '../core/words';
+import { skipGuess } from './guesses';
 import type { Item } from '../ports/jira';
 import { done, refuse, type Ctx, type Result } from './context';
 import { placeKeys, undoIfGone, type ItemMark } from './places';
@@ -71,7 +72,9 @@ export async function handOver(ctx: Ctx, itemId: string, h: HandOver): Promise<R
   const timeZone = typeof h.timeZone === 'string' ? h.timeZone : 'UTC';
   const handed = { at: ctx.now(), minutes: minutes.value, clock: clockMinutes(piece.drawnAt, ctx.now(), timeZone), to: h.to };
   const r = await save(ctx, t, { ...piece, handed });
-  if (h.comment === true) await ctx.jira.comment(item.id, { id: h.to, name }, SAY.handOverNote(name, t.one));
+  if (r.ok && h.comment === true && !(await ctx.jira.comment(item.id, { id: h.to, name }, SAY.handOverNote(t.one)))) {
+    return { ...r, note: SAY.commentFailed(name) };
+  }
   return r;
 }
 
@@ -105,7 +108,10 @@ export async function takeOver(ctx: Ctx, itemId: string): Promise<Result<Piece>>
   if (piece.maker === ctx.me) return refuse(SAY.yoursAlready);
   if (piece.cancelled !== undefined) return refuse(SAY.cancelled(t.one));
   if (piece.handed) return refuse(SAY.handedAlready(t.one));
-  return save(ctx, t, { ...piece, maker: ctx.me });
+  const r = await save(ctx, t, { ...piece, maker: ctx.me });
+  // The new maker now knows the way, so a guess from them would no longer be a guess.
+  if (r.ok) await skipGuess(ctx, t.id);
+  return r;
 }
 
 const USES: readonly Use[] = ['asis', 'fixed', 'redone'];

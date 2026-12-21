@@ -64,7 +64,7 @@ export class JiraState {
       },
       async canSee(accountId, itemKey) { return s.sees(accountId, itemKey); },
       async comment(itemId, to, text) {
-        s.comments.push({ item: itemId, to: to.id, text });
+        s.comments.push({ item: itemId, to: to.id, text: `@${to.name}, ${text}` });
         return true;
       },
       async createItem(projectId, workTypeId, title, label) {
@@ -79,6 +79,9 @@ export class JiraState {
       async markDrawn(itemId) {
         s.drawn.add(itemId);
         return true;
+      },
+      async unmarkDrawn(itemId) {
+        return s.drawn.delete(itemId);
       },
       async publishKinds(kinds) {
         s.published.push(kinds.map((k) => ({ ...k })));

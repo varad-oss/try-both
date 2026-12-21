@@ -5,6 +5,7 @@ import type { Item } from '../ports/jira';
 import { done, refuse, type Ctx, type Result } from './context';
 import { keys as testKeys, loadTest, removeKind } from './tests';
 import { placeKeys as keys, readPlaces, undoIfGone, type ItemMark } from './places';
+import { skipGuess } from './guesses';
 
 const REASON = 200;
 
@@ -19,7 +20,7 @@ export function belongs(t: Test, item: Item): boolean {
 }
 
 /** The running test this item could enter, if any. */
-async function testFor(ctx: Ctx, item: Item): Promise<Test | undefined> {
+export async function testFor(ctx: Ctx, item: Item): Promise<Test | undefined> {
   const id = await ctx.store.get<string>(testKeys.kind(item.projectId, item.workTypeId));
   const t = id === undefined ? undefined : await loadTest(ctx, id);
   return t && belongs(t, item) ? t : undefined;
@@ -86,6 +87,7 @@ export async function draw(ctx: Ctx, itemId: string, expected: number): Promise<
   await ctx.store.set(keys.item(item.id), { testId: t.id, n: piece.n } satisfies ItemMark);
   if (await undoIfGone(ctx, t.id, [keys.item(item.id), keys.piece(t.id, piece.n)])) return refuse(SAY.notInTest);
   await ctx.jira.markDrawn(item.id);
+  if (piece.maker === ctx.me) await skipGuess(ctx, t.id);
   if (piece.n === t.planned - 1) await removeKind(ctx, t.id);
   return done(piece);
 }
