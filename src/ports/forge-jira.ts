@@ -77,9 +77,9 @@ export function forgeJira(a: ApiLike = api as unknown as ApiLike, now: () => num
       return out;
     },
     async canSee(accountId, itemKey) {
-      const r = await body<unknown[]>(await user().requestJira(
-        route`/rest/api/3/user/permission/search?accountId=${accountId}&issueKey=${itemKey}&permissions=BROWSE_PROJECTS`, { headers: JSON_HEADERS }));
-      return Array.isArray(r) && r.length > 0;
+      const r = await body<{ accountId?: string }[]>(await user().requestJira(
+        route`/rest/api/3/user/viewissue/search?accountId=${accountId}&issueKey=${itemKey}&maxResults=10`, { headers: JSON_HEADERS }));
+      return Array.isArray(r) && r.some((u) => u.accountId === accountId);
     },
     async comment(itemId, to, text) {
       const doc = { type: 'doc', version: 1, content: [{ type: 'paragraph', content: [

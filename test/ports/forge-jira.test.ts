@@ -83,3 +83,11 @@ it('asks for names fifty at a time', async () => {
   expect(names.a7).toBe('A7');
   expect(calls).toHaveLength(2);
 });
+
+it('says someone can open an item only when Jira names that very person', async () => {
+  const { api, calls } = fakeApi((c) => ({ status: 200, json: c.path.includes('accountId=acc-asha') ? [{ accountId: 'acc-asha' }] : [{ accountId: 'acc-other' }] }));
+  const j = forgeJira(api, () => NOW);
+  expect(await j.canSee('acc-asha', 'MKT-1')).toBe(true);
+  expect(await j.canSee('acc-mina', 'MKT-1')).toBe(false);
+  expect(calls[0]!.path).toMatch(/^\/rest\/api\/3\/user\/viewissue\/search\?/);
+});

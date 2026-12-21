@@ -38,6 +38,7 @@ export const SAY = {
   chooseWay: 'Choose one of the two ways, or let people choose.',
   yoursAlready: 'This is yours already.',
   failed: "Couldn't save that. Your tap is still here.",
+  commentFailed: (name: string) => `Handed over. The comment could not be added, so tell ${name} yourself.`,
   unknown: 'Try Both cannot do that.',
   signIn: 'Sign in to Jira to use Try Both.',
   /** Follows a mention of the next person: "@Asha, this brief is ready for you. …" */
