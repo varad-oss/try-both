@@ -40,6 +40,8 @@ const App = () => {
   const [failed, setFailed] = useState<string | null>(null);
   const [slow, setSlow] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
+  /** Counts successful answers, so a state opens fresh after each one. After an error it stays as it was. */
+  const [shown, setShown] = useState(0);
   const last = useRef<Call | null>(null);
 
   const load = useCallback(async () => {
@@ -66,7 +68,7 @@ const App = () => {
     setFailed(null);
     try {
       const r = await server(name, payload);
-      if (r.ok) setView(r.data);
+      if (r.ok) { setView(r.data); setShown((n) => n + 1); }
       else setFailed(r.say);
       return r.ok;
     } catch {
@@ -98,7 +100,7 @@ const App = () => {
           </Stack>
         </SectionMessage>
       )}
-      {view && <State key={view.state} view={view} acts={{ act, busy, goTest }} />}
+      {view && <State key={`${view.state}:${shown}`} view={view} acts={{ act, busy, goTest }} />}
     </Stack>
   );
 };
