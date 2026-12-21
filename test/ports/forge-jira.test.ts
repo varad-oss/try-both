@@ -64,9 +64,11 @@ it('marks a drawn item and publishes kinds as the app', async () => {
   const { api, calls } = fakeApi(() => ({ status: 200 }));
   const j = forgeJira(api, () => NOW);
   expect(await j.markDrawn('20001')).toBe(true);
+  expect(await j.unmarkDrawn('20001')).toBe(true);
   expect(await j.publishKinds([{ p: 10001, t: 10042, l: '', s: 5 }])).toBe(true);
   expect(calls).toEqual([
     { as: 'app', path: '/rest/api/3/issue/20001/properties/try-both', method: 'PUT', body: { in: 1 } },
+    { as: 'app', path: '/rest/api/3/issue/20001/properties/try-both', method: 'DELETE' },
     { as: 'app', path: '/rest/forge/1/app/properties/try-both', method: 'PUT', body: { kinds: [{ p: 10001, t: 10042, l: '', s: 5 }] } },
   ]);
 });

@@ -23,7 +23,7 @@ export interface Rights { see: boolean; edit: boolean; create: boolean; delete: 
 
 export interface CountQuery { projectId: string; workTypeId: string; label: string; since: number }
 
-/** Jira, as the person who asks, except `markDrawn` and `publishKinds`, which act as the app. */
+/** Jira, as the person who asks, except `markDrawn`, `unmarkDrawn` and `publishKinds`, which act as the app. */
 export interface Jira {
   /** Null when it does not exist or this person may not see it. */
   item(idOrKey: string): Promise<Item | null>;
@@ -39,5 +39,7 @@ export interface Jira {
   createItem(projectId: string, workTypeId: string, title: string, label: string): Promise<Item | null>;
   deleteItem(itemId: string): Promise<boolean>;
   markDrawn(itemId: string): Promise<boolean>;
+  /** Takes the panel off an item whose test was deleted. */
+  unmarkDrawn(itemId: string): Promise<boolean>;
   publishKinds(kinds: readonly Kind[]): Promise<boolean>;
 }
