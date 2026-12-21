@@ -3,6 +3,8 @@ import { memoryStore, type Store } from '../src/ports/store';
 import type { Jira } from '../src/ports/jira';
 import type { Ctx } from '../src/service/context';
 import { JiraState, PEOPLE } from './fake-jira';
+import { saveDraft, startTest } from '../src/service/tests';
+import type { Test } from '../src/core/model';
 
 export { PROJECT, TYPES, PEOPLE } from './fake-jira';
 
@@ -59,6 +61,17 @@ export function world() {
     dyingAfter,
     newItem({ type = '10042', label = '' }: { type?: string; label?: string } = {}) {
       return jira.add(type, label);
+    },
+    /** A saved draft by ravi. */
+    async draft(input: unknown): Promise<Test> {
+      const r = await saveDraft(as('ravi'), '10001', input);
+      return r.ok ? r.data : fail();
+    },
+    /** A draft by ravi, started by the owner. */
+    async running(input: unknown): Promise<Test> {
+      const d = await this.draft(input);
+      const r = await startTest(as('owner'), d.id);
+      return r.ok ? r.data : fail();
     },
     hand(to: string, minutes: number) {
       return { to, minutes, comment: true, timeZone: 'UTC' };
