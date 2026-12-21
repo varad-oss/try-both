@@ -6,7 +6,7 @@ import { FIXING_CHIPS } from '../core/time';
 import { Answer, AnswerForm, Done, Over, SomeoneElses, Tip } from './answer';
 import { Guess, LeftOut, Start, Waiting, Yours, type Acts } from './states';
 
-type Result<T> = { ok: true; data: T } | { ok: false; say: string };
+type Result<T> = { ok: true; data: T; note?: string } | { ok: false; say: string };
 type Call = { name: string; payload?: Record<string, unknown>; label?: string };
 
 /** We never ask for metadata, so the answer is the resolver's own result. */
@@ -43,6 +43,9 @@ const App = () => {
   /** Counts successful answers, so a state opens fresh after each one. After an error it stays as it was. */
   const [shown, setShown] = useState(0);
   const last = useRef<Call | null>(null);
+  /** Set at once on a tap, before React draws again, so a quick second tap is ignored. */
+  const inFlight = useRef(false);
+  const [note, setNote] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     setFailed(null);
@@ -62,19 +65,30 @@ const App = () => {
   }, [load]);
 
   const act = async (name: string, payload?: Record<string, unknown>, label?: string): Promise<boolean> => {
-    if (busy !== null) return false;
+    if (inFlight.current) return false;
+    inFlight.current = true;
     last.current = { name, ...(payload && { payload }), ...(label && { label }) };
     setBusy(label ?? name);
     setFailed(null);
+    setNote(null);
     try {
       const r = await server(name, payload);
-      if (r.ok) { setView(r.data); setShown((n) => n + 1); }
-      else setFailed(r.say);
-      return r.ok;
+      if (r.ok) {
+        setView(r.data);
+        setShown((n) => n + 1);
+        setNote(r.note ?? null);
+        return true;
+      }
+      setFailed(r.say);
+      // The item may have moved on (taken over, cancelled). Read it again; a state that stays keeps the choices.
+      const fresh = await server('getPanel').catch(() => null);
+      if (fresh?.ok) setView(fresh.data);
+      return false;
     } catch {
       setFailed(FAILED);
       return false;
     } finally {
+      inFlight.current = false;
       setBusy(null);
     }
   };
@@ -100,6 +114,7 @@ const App = () => {
           </Stack>
         </SectionMessage>
       )}
+      {note && <SectionMessage appearance="information"><Text>{note}</Text></SectionMessage>}
       {view && <State key={`${view.state}:${shown}`} view={view} acts={{ act, busy, goTest }} />}
     </Stack>
   );

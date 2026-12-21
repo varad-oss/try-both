@@ -41,8 +41,15 @@ const shown = async (r: Result<Test>): Promise<Result<unknown>> => (r.ok ? { ok:
 const onItem = (change: (ctx: Ctx, i: Input) => Promise<Result<unknown>>): Fn => async (ctx, i) => {
   const r = await change(ctx, i);
   if (!r.ok) return r;
-  await afterItemChange(ctx, i.itemId);
-  return getPanel(ctx, i.itemId, i.timeZone);
+  // The change is saved. A summary that fails to rebuild now heals at the next read, so it is no failure.
+  try {
+    await afterItemChange(ctx, i.itemId);
+  } catch (e) {
+    if (isConsent(e)) throw e;
+    console.error('Try Both: summary after a change failed', describe(e));
+  }
+  const view = await getPanel(ctx, i.itemId, i.timeZone);
+  return view.ok && r.note !== undefined ? { ...view, note: r.note } : view;
 };
 
 /** A change to a test, from its own project's page; on success its summary is rebuilt. */

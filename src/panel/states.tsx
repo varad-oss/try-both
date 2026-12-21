@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Box, Heading, LoadingButton, Pressable, Stack, Text, Textfield, UserPicker, xcss } from '@forge/react';
 import type { PanelView } from '../core/panel';
+import { sentence } from '../core/words';
 import { isUnusual, MAKING_CHIPS } from '../core/time';
 import { Minutes, time as say } from './Minutes';
 
@@ -80,7 +81,7 @@ export function Start(v: Of<'start'>) {
 export function LeftOut(v: Of<'leftOut'>) {
   return (
     <Stack space="space.150">
-      <Text>This {v.one} was left out of the test: {v.reason}</Text>
+      <Text>This {v.one} was left out of the test: {sentence(v.reason)}</Text>
       {v.canPutBack && <Small busy={v.busy} onClick={() => void v.act('putBack')}>Put it back in</Small>}
     </Stack>
   );

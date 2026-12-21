@@ -4,7 +4,7 @@
 
 Phase 0, task 2: first deploy and the ten checks. Seven of ten done (see `docs/VERIFIED.md`). Waiting for the owner on three: dark mode (check 4), MCP (check 6), a second account (check 8). The throwaway code lives on branch `phase0-checks` until those are done.
 
-Phase 1 merged into main on 21 December (owner: "Merge and start"). Phase 2 (the panel) on branch `phase2-panel`. Tasks 9 and 10 done; task 11 (the panel on a work item) next.
+Phase 1 merged into main on 21 December (owner: "Merge and start"). Phase 2 (the panel) on branch `phase2-panel`. Tasks 9 and 10 done. Task 11 (the panel) built and seen on the real site as one person; the two-person run waits for a second account. Then the review of phase 2 and gate 2.
 
 Test site: https://one-atlas-j1w7o.atlassian.net (free demo site, made with `forge site provision` on 21 December 2026, active, expires 21 March 2027).
 Code: https://github.com/varad-oss/try-both (private).
@@ -16,6 +16,8 @@ Code: https://github.com/varad-oss/try-both (private).
 | 2. (in part) App registered in Developer Space "Try Both", deployed to development, installed on the test site | `docs/VERIFIED.md`: checks 1, 2, 3, 5, 7, 9, 10 pass; 4 partly |
 | 9. What the panel shows (`src/core/panel.ts`, `src/service/panel.ts`, `src/service/guesses.ts`) | `npx vitest run test/core/panel.test.ts test/service/panel.test.ts`: 25 passed, seen failing first. Across a piece's whole life, nobody but its maker gets its way in the panel view. A first draw without a guess counts as skipped |
 | 10. Forge behind the ports, and the resolver (`src/ports/forge-store.ts`, `src/ports/forge-jira.ts`, `src/entry/*`, `src/index.ts`) | 189 tests pass. On the real site, twenty draws sent at once got places 0 to 19, each once (`docs/VERIFIED.md`, Task 10). A guard test plays twelve pieces through the resolver for eight people and checks nobody but a maker gets a way, the seed, lots or guesses |
+| 11. The panel on a work item (`src/panel/*`), in part | Seen on the real site in dark mode, as the owner's account: guess, before you start, drawing (busy), your way, handing over with the clock's suggestion, refused hand-over to yourself with the choices kept, the unusual-time question, another way, cancel, done (cancelled), left out, put back, and the link to the page. Pictures in `docs/pictures/panel/`. **Not yet seen:** waiting, the next person, done after an answer, someone else's, over, after the decision; light mode; the keyboard. They need a second account |
+| Review of phase 2 | A fresh reviewer read `main...phase2-panel`: no Critical. Fixed, each with a test that failed first: who can open an item now asks `user/viewissue/search` and checks the named person; a hand-over whose comment failed says "Handed over. The comment could not be added, so tell Asha yourself."; taking a piece over counts as having seen a way; a saved change reads as saved when the summary fails to rebuild afterwards. In the panel, without an automated test (there is no UI Kit test set-up): a second quick tap is ignored, and after a refusal the panel reads the item again. 194 tests pass |
 | Review of phase 1 | `test/service/review-fixes.test.ts`: 4 tests, each seen failing first. Fixed: a second start after the last lot put the panel back; writes landing after a stop moved the result; a kind that should go could stay in the app property; deleting a running test could leave records. Whole suite 133 passed, 8 runs in a row |
 | 8. From pieces to the answer (`src/core/settle.ts`, `src/service/results.ts`, `scripts/story.ts`) | `npx vitest run test/core/settle.test.ts test/service/results.test.ts`: 23 passed. Every one of the sample's 11 check steps comes out of the services with the engine's words, letter for letter. `npx tsx scripts/story.ts` prints the sample's story |
 | 7. The life of a piece (`src/service/life.ts`, `src/core/time.ts`) | `npx vitest run test/core/time.test.ts test/service/life.test.ts`: 16 passed, seen failing first. The hand-over comment names neither way nor its instruction. Work drawn at 17:00 and handed over at 07:00 gets no clock suggestion |
@@ -47,6 +49,9 @@ Raised in the first message, not answered yet. None is built. Ask again when its
 2. **Leave-outs and predictable lots.** Blocks of 4 or 6 let a frequent maker sometimes guess the next lot and leave a piece out before the draw. Proposal: a careful line in "How sure is this?" when many are left out. Due: task 12. Needs a test first.
 
 ## Decisions taken
+
+- Phase 2 review, not fixed: an item whose test was deleted shows nothing, even when a new test covers its kind. Such an item is older than any new test, so it could never enter one.
+- Phase 2 review, deferred minors: `done.mine`, `tip.finished` and `tip.endedAt` are unused by the panel; "See where the test stands" opens the page but not the test itself (phase 3); state 7's "Add fixing time" link is missing (needs a service to change an answer); a failed `getPanel` on the server says "Couldn't save that"; casts `as Way` / `as Use` in the resolver and panel rely on the services' own checks; "Yes, 10 h" in the unusual-time question has no ready check if the person picker is cleared; `list()` stops silently at 50 pages.
 
 - The Forge adapters live in their own files, `src/ports/forge-store.ts` and `src/ports/forge-jira.ts`, not in `store.ts` and `jira.ts` as the plan says, so the fakes and their tests never load Forge.
 - Until the page is built (phase 3), page functions that change a test return the public test record, not yet the `TestView` of document 03.
