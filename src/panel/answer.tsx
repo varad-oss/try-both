@@ -42,7 +42,7 @@ export function Done(v: Of<'done'>) {
         {v.cancelled ? `This ${v.one} was cancelled. It stays in the test.` : `Thank you. ${v.finished} of ${v.planned} ${v.many} finished.`}
       </Text>
       {v.drew && <Text>This one drew: {v.drew.name}</Text>}
-      <Small busy={v.busy} onClick={() => v.goTest(v.testId)}>See where the test stands</Small>
+      <Small busy={v.busy} first={v.focus} onClick={() => v.goTest(v.testId)}>See where the test stands</Small>
     </Stack>
   );
 }
@@ -51,7 +51,7 @@ export function SomeoneElses(v: Of<'someoneElses'>) {
   return (
     <Stack space="space.150">
       <Text>{v.maker} is working on this {v.one}. Its way stays hidden until the test ends.</Text>
-      {v.canTakeOver && <Small busy={v.busy} onClick={() => void v.act('takeOver')}>I have taken this over</Small>}
+      {v.canTakeOver && <Small busy={v.busy} first={v.focus} onClick={() => void v.act('takeOver')}>I have taken this over</Small>}
     </Stack>
   );
 }
@@ -82,7 +82,7 @@ export function Tip(v: Of<'tip'>) {
     <Stack space="space.150">
       <Chosen many={v.many} name={v.name} how={v.how} />
       <Text color="color.text.subtle">{v.sentence}</Text>
-      <Small busy={v.busy} onClick={() => v.goTest(v.testId)}>See the test</Small>
+      <Small busy={v.busy} first={v.focus} onClick={() => v.goTest(v.testId)}>See the test</Small>
     </Stack>
   );
 }

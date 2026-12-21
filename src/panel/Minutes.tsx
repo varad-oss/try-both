@@ -1,29 +1,14 @@
 import { useId, useState } from 'react';
-import { Box, Inline, Label, Pressable, Stack, Text, Textfield, xcss } from '@forge/react';
+import { Box, Button, Inline, Label, Stack, Text, Textfield, xcss } from '@forge/react';
 import { minutes } from '../engine/read';
 
 /** A time as the design writes it: "45 min", "1 h", "1 h 30". The engine does the writing. */
 export const time = (m: number): string => minutes(m, m >= 60);
 
-const base = {
-  borderStyle: 'solid',
-  borderRadius: 'border.radius',
-  paddingInline: 'space.150',
-  paddingBlock: 'space.075',
-} as const;
-const chip = xcss({
-  ...base,
-  borderColor: 'color.border',
-  borderWidth: 'border.width',
-  backgroundColor: 'color.background.neutral.subtle',
-  ':hover': { backgroundColor: 'color.background.neutral.subtle.hovered' },
-});
-const chosen = xcss({
-  ...base,
-  borderColor: 'color.border.selected',
-  borderWidth: 'border.width.selected',
-  backgroundColor: 'color.background.selected',
-});
+/** A standard button, so it can take focus and says when it is the chosen one. */
+function Chip({ chosen, focus, onClick, children }: { chosen: boolean; focus: boolean; onClick(): void; children: string }) {
+  return <Button spacing="compact" isSelected={chosen} autoFocus={focus} onClick={onClick}>{children}</Button>;
+}
 
 export interface MinutesProps {
   chips: number[];
@@ -32,10 +17,12 @@ export interface MinutesProps {
   onChange(minutes: number | null): void;
   hint?: string | undefined;
   label: string;
+  /** Takes focus on the chosen chip, or the first one, when this opens after a tap. */
+  autoFocus?: boolean;
 }
 
 /** Eight chips and Other. Other takes a number with "min" or "h". Times read as the engine writes them. */
-export function Minutes({ chips, value, onChange, hint, label }: MinutesProps) {
+export function Minutes({ chips, value, onChange, hint, label, autoFocus = false }: MinutesProps) {
   const [other, setOther] = useState(value !== null && !chips.includes(value));
   const [unit, setUnit] = useState<'min' | 'h'>('min');
   const id = useId();
@@ -51,12 +38,13 @@ export function Minutes({ chips, value, onChange, hint, label }: MinutesProps) {
     <Stack space="space.100">
       <Text weight="bold">{label}</Text>
       <Inline space="space.100" shouldWrap>
-        {chips.map((m) => (
-          <Pressable key={m} xcss={!other && value === m ? chosen : chip} onClick={() => { setOther(false); onChange(m); }}>
+        {chips.map((m, i) => (
+          <Chip key={m} chosen={!other && value === m} focus={autoFocus && !other && (value === m || (i === 0 && (value === null || !chips.includes(value))))}
+            onClick={() => { setOther(false); onChange(m); }}>
             {time(m)}
-          </Pressable>
+          </Chip>
         ))}
-        <Pressable xcss={other ? chosen : chip} onClick={() => { setOther(true); fromTyped(typed, unit); }}>Other</Pressable>
+        <Chip chosen={other} focus={false} onClick={() => { setOther(true); fromTyped(typed, unit); }}>Other</Chip>
       </Inline>
       {other && (
         <Inline space="space.100" alignBlock="end">
@@ -65,7 +53,7 @@ export function Minutes({ chips, value, onChange, hint, label }: MinutesProps) {
             <Textfield id={id} type="number" min={0} value={typed} autoFocus onChange={(e) => fromTyped(e.target.value, unit)} />
           </Box>
           {(['min', 'h'] as const).map((u) => (
-            <Pressable key={u} xcss={unit === u ? chosen : chip} onClick={() => { setUnit(u); fromTyped(typed, u); }}>{u}</Pressable>
+            <Chip key={u} chosen={unit === u} focus={false} onClick={() => { setUnit(u); fromTyped(typed, u); }}>{u}</Chip>
           ))}
         </Inline>
       )}

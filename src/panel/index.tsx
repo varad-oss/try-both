@@ -17,6 +17,7 @@ const NOT_LOADED = "Couldn't load this. Nothing is lost.";
 
 function State({ view, acts }: { view: PanelView; acts: Acts }) {
   const [instead, setInstead] = useState(false);
+  const [back, setBack] = useState(false);
   switch (view.state) {
     case 'none': return null;
     case 'guess': return <Guess {...view} {...acts} />;
@@ -24,8 +25,8 @@ function State({ view, acts }: { view: PanelView; acts: Acts }) {
     case 'leftOut': return <LeftOut {...view} {...acts} />;
     case 'yours': return <Yours {...view} {...acts} />;
     case 'waiting':
-      if (instead && !view.maker) return <AnswerForm intro={`You used this ${view.one} instead of ${view.to}.`} chips={[...FIXING_CHIPS]} acts={acts} onBack={() => setInstead(false)} />;
-      return <Waiting {...view} {...acts} onInstead={() => setInstead(true)} />;
+      if (instead && !view.maker) return <AnswerForm intro={`You used this ${view.one} instead of ${view.to}.`} chips={[...FIXING_CHIPS]} acts={acts} onBack={() => { setInstead(false); setBack(true); }} />;
+      return <Waiting {...view} {...acts} focus={acts.focus || back} onInstead={() => setInstead(true)} />;
     case 'answer': return <Answer {...view} {...acts} />;
     case 'done': return <Done {...view} {...acts} />;
     case 'someoneElses': return <SomeoneElses {...view} {...acts} />;
@@ -115,7 +116,7 @@ const App = () => {
         </SectionMessage>
       )}
       {note && <SectionMessage appearance="information"><Text>{note}</Text></SectionMessage>}
-      {view && <State key={`${view.state}:${shown}`} view={view} acts={{ act, busy, goTest }} />}
+      {view && <State key={`${view.state}:${shown}`} view={view} acts={{ act, busy, goTest, focus: shown > 0 }} />}
     </Stack>
   );
 };
