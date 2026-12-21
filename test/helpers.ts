@@ -52,7 +52,7 @@ export function world() {
     };
     const base = as('ravi');
     const s: Store = { ...store, set: write(store.set), setNew: write(store.setNew), delete: write(store.delete) };
-    const j: Jira = { ...base.jira, markDrawn: write(base.jira.markDrawn), publishKinds: write(base.jira.publishKinds) };
+    const j: Jira = { ...base.jira, markDrawn: write(base.jira.markDrawn), unmarkDrawn: write(base.jira.unmarkDrawn), publishKinds: write(base.jira.publishKinds) };
     return { ...base, store: s, jira: j };
   };
 

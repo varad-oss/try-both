@@ -32,6 +32,15 @@ it('deletes everything', async () => {
   expect(w.store.keys().filter((k) => k.includes(t.id))).toEqual([]);
 });
 
+it('deleting a test takes the panel off its drawn items, as no test covers them any more', async () => {
+  const w = world(); const t = await w.running(good);
+  const a = w.newItem(); const b = w.newItem();
+  await draw(w.as('ravi'), a.id, 60); await draw(w.as('ravi'), b.id, 30);
+  expect([...w.jira.drawn].sort()).toEqual([a.id, b.id].sort());
+  await deleteTest(w.as('owner'), t.id);
+  expect([...w.jira.drawn]).toEqual([]);
+});
+
 it('ends by itself when the last lot is settled', async () => {
   const w = world(); const t = await w.finished(good);
   expect(t).toMatchObject({ status: 'ended', ended: { how: 'complete', finished: 40 } });

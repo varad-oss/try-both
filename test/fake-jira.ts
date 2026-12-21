@@ -80,6 +80,9 @@ export class JiraState {
         s.drawn.add(itemId);
         return true;
       },
+      async unmarkDrawn(itemId) {
+        return s.drawn.delete(itemId);
+      },
       async publishKinds(kinds) {
         s.published.push(kinds.map((k) => ({ ...k })));
         return true;

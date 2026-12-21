@@ -207,4 +207,6 @@ async function sweep(ctx: Ctx, t: Test): Promise<void> {
   for (const { key, value } of await ctx.store.list<ItemMark>('item:')) if (value.testId === t.id) keysToGo.add(key);
   for (const { key } of await ctx.store.list(`guess:${t.id}:`)) keysToGo.add(key);
   for (const key of keysToGo) await ctx.store.delete(key);
+  // The item property keeps the panel on drawn items; with the test gone it would show an empty panel.
+  for (const p of seen) if (p) await ctx.jira.unmarkDrawn(p.issueId);
 }

@@ -20,7 +20,7 @@ export function kindJql(q: CountQuery, now: number): string | null {
 }
 
 /**
- * Jira as the person who asks; `markDrawn` and `publishKinds` as the app. HTTP failures become
+ * Jira as the person who asks; `markDrawn`, `unmarkDrawn` and `publishKinds` as the app. HTTP failures become
  * null or false. Thrown errors, `NEEDS_AUTHENTICATION_ERR` first of all, are never caught here.
  */
 export function forgeJira(a: ApiLike = api as unknown as ApiLike, now: () => number = Date.now): Jira {
@@ -99,6 +99,9 @@ export function forgeJira(a: ApiLike = api as unknown as ApiLike, now: () => num
     async markDrawn(itemId) {
       const r = await a.asApp().requestJira(route`/rest/api/3/issue/${itemId}/properties/try-both`, { method: 'PUT', headers: JSON_HEADERS, body: JSON.stringify({ in: 1 }) });
       return r.ok;
+    },
+    async unmarkDrawn(itemId) {
+      return (await a.asApp().requestJira(route`/rest/api/3/issue/${itemId}/properties/try-both`, { method: 'DELETE' })).ok;
     },
     async publishKinds(kinds: readonly Kind[]) {
       const r = await a.asApp().requestJira(route`/rest/forge/1/app/properties/try-both`, { method: 'PUT', headers: JSON_HEADERS, body: JSON.stringify({ kinds }) });
