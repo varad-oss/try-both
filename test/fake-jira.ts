@@ -7,6 +7,9 @@ export const PEOPLE: Record<string, { name: string; rights: Rights }> = {
   ravi: { name: 'Ravi', rights: { see: true, edit: true, create: true, delete: false, manage: false } },
   mina: { name: 'Mina', rights: { see: true, edit: true, create: true, delete: false, manage: false } },
   asha: { name: 'Asha', rights: { see: true, edit: true, create: true, delete: false, manage: false } },
+  tomas: { name: 'Tomás', rights: { see: true, edit: true, create: true, delete: false, manage: false } },
+  ada: { name: 'Ada', rights: { see: true, edit: true, create: true, delete: false, manage: false } },
+  jonas: { name: 'Jonas', rights: { see: true, edit: true, create: true, delete: false, manage: false } },
   guest: { name: 'Gus Guest', rights: { see: true, edit: false, create: false, delete: false, manage: false } },
 };
 

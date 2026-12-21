@@ -32,6 +32,10 @@ export const SAY = {
   someoneElse: 'Someone else has to answer this.',
   answeredAlready: 'Someone else has answered this already.',
   chooseUse: 'Choose how you could use it.',
+  notEnded: 'Decide when the test has ended.',
+  stillRunning: 'This test is still running.',
+  chooseSize: 'Choose 24, 40 or 80.',
+  chooseWay: 'Choose one of the two ways, or let people choose.',
   yoursAlready: 'This is yours already.',
   handOverNote: (name: string, one: string) =>
     `${name}, this ${one} is ready for you. When you have used it, open Try Both on this item and say whether you could use it as it was. Which way it was made stays hidden until the test ends, so your answer stays fair.`,

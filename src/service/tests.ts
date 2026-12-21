@@ -1,7 +1,6 @@
 import { checkDraft, newId, type Test } from '../core/model';
 import { SAY } from '../core/words';
 import type { Kind } from '../ports/jira';
-import { readAll } from './places';
 import { done, refuse, type Ctx, type Result } from './context';
 
 /** The running tests and chosen ways, each with its test. The app property is a copy of this. */
@@ -11,6 +10,7 @@ export const keys = {
   test: (id: string) => `test:${id}`,
   listed: (projectId: string, id: string) => `in:${projectId}:${id}`,
   kind: (projectId: string, workTypeId: string) => `kind:${projectId}:${workTypeId}`,
+  tip: (projectId: string, workTypeId: string) => `tip:${projectId}:${workTypeId}`,
   kinds: 'kinds',
 };
 
@@ -23,7 +23,7 @@ export async function loadTest(ctx: Ctx, testId: unknown, projectId?: string): P
   return t && (projectId === undefined || t.projectId === projectId) ? t : undefined;
 }
 
-async function saveTest(ctx: Ctx, t: Test): Promise<void> {
+export async function saveTest(ctx: Ctx, t: Test): Promise<void> {
   await ctx.store.set(keys.test(t.id), t);
   await ctx.store.set(keys.listed(t.projectId, t.id), { status: t.status, question: t.question, at: ctx.now() });
 }
@@ -65,40 +65,13 @@ export async function startTest(ctx: Ctx, testId: string): Promise<Result<Test>>
   if (t.status === 'ended') return refuse(SAY.notRunning);
 
   if (t.status === 'draft') {
-    const claim = keys.kind(t.projectId, t.workType.id);
-    if (!(await ctx.store.setNew(claim, t.id))) {
-      const holderId = await ctx.store.get<string>(claim);
-      if (holderId !== t.id) {
-        const holder = holderId === undefined ? undefined : await loadTest(ctx, holderId);
-        // A holder that is still a draft is half-way through its own start: it is in the way too.
-        if (holder && holder.status !== 'ended') return refuse(SAY.inTheWay(holder.workType.name, holder.question));
-        // The claim of a test that ended or was deleted, left by a function that died half-way.
-        await ctx.store.delete(claim);
-        if (!(await ctx.store.setNew(claim, t.id))) return refuse(SAY.inTheWay(t.workType.name, '(another test)'));
-      }
-    }
+    const claimed = await claimKind(ctx, t);
+    if (!claimed.ok) return claimed;
     t.status = 'running';
     t.startedAt = ctx.now();
     await saveTest(ctx, t);
   }
   await ensureKind(ctx, t);
-  return done(t);
-}
-
-/** Ends a running test before its lots are settled. Project admins only. */
-export async function stopTest(ctx: Ctx, testId: string): Promise<Result<Test>> {
-  const t = await loadTest(ctx, testId);
-  if (!t) return refuse(SAY.noTest);
-  if (!(await ctx.jira.rights(t.projectId)).manage) return refuse(SAY.onlyAdminsChange);
-  if (t.status === 'draft') return refuse(SAY.notRunning);
-  if (t.status === 'running') {
-    const { pieces, answers } = await readAll(ctx, t);
-    const finished = pieces.filter((p, i) => answers[i] !== undefined && p.cancelled === undefined).length;
-    t.status = 'ended';
-    t.ended = { at: ctx.now(), how: 'stopped', finished };
-    await saveTest(ctx, t);
-  }
-  await letGo(ctx, t);
   return done(t);
 }
 
@@ -109,13 +82,41 @@ export async function letGo(ctx: Ctx, t: Test): Promise<void> {
   await removeKind(ctx, t.id);
 }
 
-/** Puts a running test's kind into the record `kinds` if it is missing, then publishes. */
+/** Claims the kind of work for this test. Only an ended or deleted test gives its claim up. */
+export async function claimKind(ctx: Ctx, t: Test): Promise<Result<null>> {
+  const claim = keys.kind(t.projectId, t.workType.id);
+  if (await ctx.store.setNew(claim, t.id)) return done(null);
+  const holderId = await ctx.store.get<string>(claim);
+  if (holderId === t.id) return done(null);
+  const holder = holderId === undefined ? undefined : await loadTest(ctx, holderId);
+  // A holder that is still a draft is half-way through its own start: it is in the way too.
+  if (holder && holder.status !== 'ended') return refuse(SAY.inTheWay(holder.workType.name, holder.question));
+  // The claim of a test that ended or was deleted, left by a function that died half-way.
+  await ctx.store.delete(claim);
+  if (await ctx.store.setNew(claim, t.id)) return done(null);
+  return refuse(SAY.inTheWay(t.workType.name, '(another test)'));
+}
+
+/**
+ * Puts a running test's kind into the record `kinds`, replacing any other entry for the same kind
+ * (a way chosen by an earlier test), then publishes. Opening a running test calls it to heal.
+ */
 export async function ensureKind(ctx: Ctx, t: Test): Promise<void> {
-  if (t.status !== 'running' || t.startedAt === undefined) return;
+  const from = t.resumedAt ?? t.startedAt;
+  if (t.status !== 'running' || from === undefined) return;
+  const entry: KindEntry = { p: Number(t.projectId), t: Number(t.workType.id), l: t.label, s: from, testId: t.id };
+  await setKind(ctx, entry);
+  const tip = keys.tip(t.projectId, t.workType.id);
+  if ((await ctx.store.get(tip)) !== undefined) await ctx.store.delete(tip);
+}
+
+/** Makes `entry` the only entry for its kind, and publishes. */
+export async function setKind(ctx: Ctx, entry: KindEntry): Promise<void> {
   const kinds = (await ctx.store.get<KindEntry[]>(keys.kinds)) ?? [];
-  if (!kinds.some((k) => k.testId === t.id)) {
-    kinds.push({ p: Number(t.projectId), t: Number(t.workType.id), l: t.label, s: t.resumedAt ?? t.startedAt, testId: t.id });
-    await ctx.store.set(keys.kinds, kinds);
+  const others = kinds.filter((k) => k.testId !== entry.testId && !(k.p === entry.p && k.t === entry.t));
+  const same = kinds.find((k) => k.testId === entry.testId);
+  if (!same || same.s !== entry.s || same.l !== entry.l || others.length !== kinds.length - 1) {
+    await ctx.store.set(keys.kinds, [...others, entry]);
   }
   await publish(ctx);
 }

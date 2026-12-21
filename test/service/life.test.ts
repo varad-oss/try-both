@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { draw } from '../../src/service/pieces';
 import { answer, anotherWay, cancel, changeTime, handOver, takeOver } from '../../src/service/life';
-import { stopTest } from '../../src/service/tests';
+import { stopTest } from '../../src/service/results';
 import { good, world } from '../helpers';
 
 it('goes from draw to answer, and the comment gives nothing away', async () => {
