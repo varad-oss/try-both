@@ -4,7 +4,9 @@ import type { Jira } from '../src/ports/jira';
 import type { Ctx } from '../src/service/context';
 import { JiraState, PEOPLE } from './fake-jira';
 import { saveDraft, startTest } from '../src/service/tests';
-import type { Test } from '../src/core/model';
+import type { Piece, Test } from '../src/core/model';
+import { draw } from '../src/service/pieces';
+import { drawLots } from '../src/engine/index';
 
 export { PROJECT, TYPES, PEOPLE } from './fake-jira';
 
@@ -72,6 +74,25 @@ export function world() {
       const d = await this.draft(input);
       const r = await startTest(as('owner'), d.id);
       return r.ok ? r.data : fail();
+    },
+    /** n new items, each drawn by ravi with 60 minutes expected. */
+    async drawMany(n: number): Promise<Piece[]> {
+      const out: Piece[] = [];
+      for (let i = 0; i < n; i++) {
+        const r = await draw(as('ravi'), jira.add('10042', '').id, 60);
+        out.push(r.ok ? r.data : fail());
+      }
+      return out;
+    },
+    /** Every piece of the test (the only one, if no ID is given), in order of place. */
+    async pieces(testId?: string): Promise<Piece[]> {
+      const prefix = testId === undefined ? 'piece:' : `piece:${testId}:`;
+      return (await store.list<Piece>(prefix)).map((e) => e.value).sort((a, b) => a.n - b.n);
+    },
+    /** The lots of a test as its seed and size give them. */
+    async lots(testId: string) {
+      const t = await store.get<Test>(`test:${testId}`);
+      return t ? drawLots(t.seed, t.planned) : fail();
     },
     hand(to: string, minutes: number) {
       return { to, minutes, comment: true, timeZone: 'UTC' };
