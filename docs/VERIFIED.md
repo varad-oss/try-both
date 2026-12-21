@@ -71,3 +71,22 @@ Owner's account (dark) and a second account, "Varad Test" (light), on space TB, 
 | Keyboard | **partly.** On TB-30 (check test `tkfzqxl3ql7y3`): every control is reached by Tab in reading order (the two guess buttons, Skip; the chips, Other, Draw my way, Leave this one out), each shows a focus ring, and Enter works on the guess, a chip, Draw my way and Hand over. The person picker takes typing and Enter. **Problems:** (1) after every change of view, from the server or from opening a form, focus falls to the page body, so the next Tab starts at the top of the Jira page; (2) which chip is chosen shows only as colour, because `Pressable` takes no aria props; (3) the picker's label is not linked to it (it is named by its placeholder) |
 | Keyboard, after the fix | **pass for focus.** Chips and small actions are UI Kit `Button`s now. On TB-30: Enter on Hand over put focus on the chosen chip of the form; Go back put it on Hand over; This one was cancelled put it on "Cancel this task"; after the server's answer it was on "See where the test stands". Opening an item does not move focus into the panel. The chosen chip shows as selected, but UI Kit's `Button` sets no `aria-pressed`, so a screen reader is not told which one; the answer form's `RadioGroup` cannot take focus either. Both are platform limits, kept for the audit in task 20 |
 | Deleting a test, on the site | **pass.** Deleting check test `tkfzqxl3ql7y3` removed the `try-both` property from its drawn item TB-30 (404 after) |
+
+
+## Gate 3: the project page on the site, 22 December 2026
+
+Development version after the review fixes, space TB. Owner's account in dark, "Varad Test" in light, one browser, accounts switched with Jira's "Switch account".
+
+| What | Result |
+|---|---|
+| A test saved by phase 2 | **failed, then fixed.** Opening "Should we write the checklist before the task or after?" said "Couldn't save that. Your tap is still here." The log: `getTest failed TypeError Cannot read properties of undefined (reading 'filter')`. Its kept summary had no `open` list. Kept summaries now carry a shape number and older ones are rebuilt; after the deploy the test opened, with its decision, the stopped line and the lanes. A failed read now says "Couldn't load this. Nothing is lost." |
+| Plan and start from the page | **pass.** As the owner: New test, question, work type Task (the page counted "8 tasks in the last 4 weeks. That is about 2 a week."), the checklist starting point, 24 tasks, Start the test. The running test opened at once. In this pane typing into the work type select did not work; a click on it, then the key `t` and Return did |
+| Guess on the page | **pass.** After "With the checklist" the page says "1 person guessed which way would win. You will all see the guesses when the test ends." and does not show which |
+| Panel on a new item | **pass.** TB-31, made after the start, showed "Which way" with the new question; the draw gave "From memory" |
+| The page follows a draw | **pass.** With the page open in another tab, it showed "1 being worked on" and a filled slot without a reload |
+| A finished piece reaches the page | **pass.** TB-31 handed from the owner to Varad Test, who answered "After small fixes", 10 min. After a reload Varad Test's page showed one stick under "From memory", "0 of 1 could be used as they were" |
+| How soon the page sees a change | **about 7 s.** Varad Test drew TB-32 while the page sat in a hidden tab (the page does not ask while it cannot be seen). The tab was brought to the front about 4 s after the draw was saved; the next picture, 3 s later, showed "1 being worked on" and the second slot. The page asks every 10 s while seen, so a change shows within about 10 s plus one load |
+| An account switched under an open page | **as designed.** The page loaded as the owner kept its view and said "Couldn't check for news. Showing 00:33." once the browser had switched to Varad Test. A reload fixed it |
+| Average near the right end | **failed, then fixed.** With one stick the average's label ran off the page; it now stands to the left of its line ("average 38 min", "average 49 min") |
+
+Left on the site: running test "Does a short checklist save the next person fixing time?" (Task, 24) with TB-31 finished and TB-32 drawn by Varad Test.
