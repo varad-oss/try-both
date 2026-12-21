@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dayMonth, rowLine, statusLine } from '../../ui/src/words';
+import { clock, dayMonth, expectedLine, guessedLine, rowLine, statusLine } from '../../ui/src/words';
 
 const NOV2 = Date.UTC(2026, 10, 2, 9);
 const NOV23 = Date.UTC(2026, 10, 23, 9);
@@ -30,5 +30,29 @@ describe('the words of the page', () => {
     expect(rowLine({ status: 'draft' }, 'UTC')).toBe('Draft');
     expect(rowLine({ status: 'running', startedAt: NOV2 }, 'UTC')).toBe('Running since 2 November');
     expect(rowLine({ status: 'ended', ended: { at: NOV23 } }, 'UTC')).toBe('Finished on 23 November');
+  });
+});
+
+describe('words for guesses and news', () => {
+  it('counts guesses without saying whose', () => {
+    expect(guessedLine(8)).toBe('8 of you guessed which way would win. You will all see the guesses when the test ends.');
+    expect(guessedLine(1)).toBe('1 person guessed which way would win. You will all see the guesses when the test ends.');
+    expect(guessedLine(0)).toBe('Nobody has guessed yet. You will all see the guesses when the test ends.');
+    expect(expectedLine(6, 8, 'Rovo drafts, we fix it')).toBe('6 of 8 expected “Rovo drafts, we fix it” to win');
+  });
+  it('gives the time of the last good view in 24 hours', () => {
+    expect(clock(Date.UTC(2026, 11, 22, 14, 12), 'UTC')).toBe('14:12');
+  });
+});
+
+describe('copying the result', () => {
+  it('copies the question and the engine’s words without changing them', async () => {
+    const { resultText } = await import('../../ui/src/parts/copy');
+    const { testView } = await import('../../src/core/page');
+    const { sampleAt } = await import('../sample/sample-at');
+    const v = testView(sampleAt(40, 'ended'));
+    const text = resultText(v);
+    expect(text.startsWith(`${v.test.question}\n\n${v.reading.sentence}\n`)).toBe(true);
+    for (const c of v.checks) expect(text).toContain(`- ${c.text}`);
   });
 });

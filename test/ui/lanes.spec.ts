@@ -12,7 +12,7 @@ async function open(page: Page, show: string) {
 
 test('hovering over a stick shows its facts, and no title while the test runs', async ({ page }) => {
   await open(page, 'running');
-  const first = page.getByRole('img').first();
+  const first = page.locator('.lane').first().getByRole('img').first();
   await first.hover();
   const tip = page.locator('.tip');
   await expect(tip).toBeVisible();

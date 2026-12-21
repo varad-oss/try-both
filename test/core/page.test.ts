@@ -145,3 +145,24 @@ describe('the view of a test', () => {
     expect(JSON.stringify(testView(ended))).not.toContain('mina');
   });
 });
+
+describe('after a stop', () => {
+  const stopped = (finished: number) => {
+    const i = sampleAt(finished, 'ended');
+    return { ...i, test: { ...i.test, ended: { at: i.test.ended!.at, how: 'stopped' as const, finished } } };
+  };
+  it('says for good how early it stopped, and why that matters (R16)', () => {
+    const v = testView(stopped(23));
+    expect(v.stopped).toMatch(/^Stopped after 23 of 40(, while it was ahead)?\. Stopping early makes an answer look surer than it is\.$/);
+    expect(v.stopped?.includes('while it was ahead')).toBe(v.reading.leader !== null);
+  });
+  it('says nothing when the engine itself offered to stop, or the test ran to the end', () => {
+    const i = sampleAt(40, 'ended');
+    expect(testView(i).stopped).toBeNull();
+    expect(testView({ ...i, test: { ...i.test, ended: { ...i.test.ended!, how: 'sure' } } }).stopped).toBeNull();
+    expect(testView(sampleAt(32)).stopped).toBeNull();
+  });
+  it('passes on the engine’s leader with its reading', () => {
+    expect(testView(sampleAt(40, 'ended')).reading.leader).toBe('B');
+  });
+});

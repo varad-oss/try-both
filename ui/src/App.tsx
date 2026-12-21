@@ -32,9 +32,13 @@ export function App() {
         {list.kind !== 'ok' && <h1 className="visually-hidden">Try Both</h1>}
         {list.kind === 'loading' && <Loading slow={list.slow} label={SAY.tests} />}
         {list.kind === 'error' && <Failed say={list.say} onRetry={list.reload} />}
-        {list.kind === 'ok' && tab === 'works' && <WhatWorks rows={list.data.tests} />}
+        {list.kind === 'ok' && tab === 'works' && (
+          <WhatWorks list={list.data} onChanged={list.reload}
+            onNew={() => { setTab('tests'); setShown({ kind: 'plan' }); }}
+            onDraft={(id) => { list.reload(); setTab('tests'); setShown({ kind: 'plan', draftId: id }); }} />
+        )}
         {list.kind === 'ok' && tab === 'tests' && (
-          <Tests list={list.data} shown={shown} show={setShown} saved={(id, started) => { list.reload(); setShown(started ? { kind: 'test', id } : { kind: 'list' }); }} />
+          <Tests list={list.data} shown={shown} show={setShown} changed={list.reload} saved={(id, started) => { list.reload(); setShown(started ? { kind: 'test', id } : { kind: 'list' }); }} />
         )}
       </main>
     </>
@@ -42,7 +46,7 @@ export function App() {
 }
 
 /** At first, one started test opens at once; several show as a list; none shows the first visit. */
-function Tests({ list, shown, show, saved }: { list: Listed; shown: Shown; show: (s: Shown) => void; saved: (id: string, started: boolean) => void }) {
+function Tests({ list, shown, show, saved, changed }: { list: Listed; shown: Shown; show: (s: Shown) => void; saved: (id: string, started: boolean) => void; changed: () => void }) {
   const rows = list.tests;
   const toList = () => show({ kind: 'list' });
   if (shown.kind === 'plan') {
@@ -59,7 +63,7 @@ function Tests({ list, shown, show, saved }: { list: Listed; shown: Shown; show:
   if (rows.length === 0) return <FirstVisit mayCreate={list.may.create} onPlan={() => show({ kind: 'plan' })} onSample={() => undefined} />;
   const first = shown.kind === 'auto' && rows.length === 1 && rows[0]!.status !== 'draft' ? rows[0] : undefined;
   const row = shown.kind === 'test' ? rows.find((r) => r.id === shown.id) : first;
-  if (row && row.status !== 'draft') return <TestPage key={row.id} row={row} onBack={toList} />;
+  if (row && row.status !== 'draft') return <TestPage key={row.id} row={row} onBack={toList} onChanged={changed} />;
   return <TestList rows={rows} mayCreate={list.may.create} onNew={() => show({ kind: 'plan' })}
     onOpen={(id) => show(rows.find((r) => r.id === id)?.status === 'draft' ? { kind: 'plan', draftId: id } : { kind: 'test', id })} />;
 }

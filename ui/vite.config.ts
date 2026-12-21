@@ -39,7 +39,7 @@ export default defineConfig(({ command }) => ({
   plugins: [classicScript(), sizeLimit()],
   resolve: {
     // While developing, the page talks to a fake server that serves the sample team.
-    alias: command === 'serve' ? [{ find: /^\.\.?\/bridge$/, replacement: fileURLToPath(new URL('./src/fakeBridge.ts', import.meta.url)) }] : [],
+    alias: command === 'serve' ? [{ find: /^\.\.?\/bridge$/, replacement: fileURLToPath(new URL('./src/fake/bridge.ts', import.meta.url)) }] : [],
   },
   build: {
     outDir: '../static/app',

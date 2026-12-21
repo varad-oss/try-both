@@ -21,7 +21,9 @@ export interface TestView {
   };
   may: { manage: boolean; create: boolean };
   /** Word for word from judge(). */
-  reading: Pick<Judgement, 'sentence' | 'detail' | 'why' | 'verdict' | 'canStop' | 'final'>;
+  reading: Pick<Judgement, 'sentence' | 'detail' | 'why' | 'verdict' | 'canStop' | 'final' | 'leader'>;
+  /** R16: said for good once an admin stopped the test early; null otherwise. */
+  stopped: string | null;
   lanes: Record<Way, Lane>;
   progress: Summary['progress'];
   checks: { good: boolean; text: string }[];
@@ -41,6 +43,9 @@ export interface TestRow {
   startedAt?: number;
   ended?: { at: number };
   decision?: { choice: Way | 'free'; at: number; showOnNew: boolean };
+  planned: number;
+  /** The engine's verdict as last kept; none for a draft. */
+  verdict?: Judgement['verdict'];
   /** The engine's sentence as last kept; null for a draft. */
   sentence: string | null;
 }
@@ -170,7 +175,10 @@ export function testView(i: PageInput): TestView {
       ...(t.sample && { sample: true as const }),
     },
     may: { manage: i.may.manage, create: i.may.create },
-    reading: { sentence: j.sentence, detail: j.detail, why: j.why, verdict: j.verdict, canStop: j.canStop, final: j.final },
+    reading: { sentence: j.sentence, detail: j.detail, why: j.why, verdict: j.verdict, canStop: j.canStop, final: j.final, leader: j.leader },
+    stopped: t.ended?.how === 'stopped'
+      ? `Stopped after ${t.ended.finished} of ${t.planned}${j.leader === null ? '' : ', while it was ahead'}. Stopping early makes an answer look surer than it is.`
+      : null,
     lanes: { A: lane('A'), B: lane('B') },
     progress: { ...s.progress },
     checks: checkLines({

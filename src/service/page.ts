@@ -60,6 +60,8 @@ export async function listTests(ctx: Ctx, projectId: string): Promise<Result<Tes
       ...(t.startedAt !== undefined && { startedAt: t.startedAt }),
       ...(t.ended && { ended: { at: t.ended.at } }),
       ...(t.decision && { decision: { choice: t.decision.choice, at: t.decision.at, showOnNew: t.decision.showOnNew } }),
+      planned: t.planned,
+      ...(sum && { verdict: sum.judgement.verdict }),
       sentence: sum?.judgement.sentence ?? null,
     });
   }

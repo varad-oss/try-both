@@ -84,3 +84,11 @@ it('lists each test with its work type', async () => {
   const r = await listTests(w.as('mina'), '10001');
   expect(r.ok && r.data.tests.find((x) => x.id === t.id)?.workTypeId).toBe('10042');
 });
+
+it('lists each started test with the engine’s verdict and its size', async () => {
+  const w = world(); const t = await w.running(good); const d = await w.draft({ ...good, workType: { id: '10043', name: 'Task' } });
+  const r = await listTests(w.as('mina'), '10001');
+  const rows = r.ok ? r.data.tests : [];
+  expect(rows.find((x) => x.id === t.id)).toMatchObject({ verdict: 'too-early', planned: 40 });
+  expect(rows.find((x) => x.id === d.id)?.verdict).toBeUndefined();
+});

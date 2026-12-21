@@ -4,6 +4,7 @@ import { summarise } from '../../src/core/summary';
 import sample from './sample-team.json' with { type: 'json' };
 
 const DAY = 86_400_000;
+const HOUR = 3_600_000;
 /** The sample team's first day. */
 export const T0 = Date.UTC(2026, 10, 2, 9);
 
@@ -18,7 +19,7 @@ export function sampleAt(n: number, status: Test['status'] = 'running', doneUpTo
   const test: Test = {
     ...sample.test, id: 'tsample000001', projectId: '10001', workType: { id: '10042', name: 'Brief' }, label: '',
     status, seed: 'S'.repeat(32), createdBy: 'mina', createdAt: T0 - DAY, startedAt: T0,
-    ...(status === 'ended' && { ended: { at: T0 + (lastDay(n) + 1) * DAY, how: 'complete' as const, finished: 0 } }),
+    ...(status === 'ended' && { ended: { at: T0 + lastDay(n) * DAY + HOUR, how: 'complete' as const, finished: 0 } }),
   };
   const pieces: Piece[] = [];
   const answers: (Answer | undefined)[] = [];
