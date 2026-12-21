@@ -20,7 +20,7 @@
     </div>
     <div>
       <button id="types">Load work types</button>
-      <select id="type"></select>
+      <input id="type" placeholder="work type ID" size="10" />
       <input id="label" placeholder="label (optional)" size="12" />
       <button id="publish">Check 1: publish kind (numbers)</button>
       <button id="publishText">publish kind (text)</button>
@@ -29,7 +29,7 @@
     </div>
     <div>
       <input id="key" placeholder="Item key, e.g. TB-1" size="12" />
-      <button id="open">Check 4: open item with router.open</button>
+      <button id="open">Check 4: router.open</button> <button id="nav">router.navigate</button>
     </div>
     <pre id="out"></pre>
     <script type="module" src="./src/main.ts"></script>

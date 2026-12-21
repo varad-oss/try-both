@@ -22,10 +22,11 @@ $('whoami').onclick = () => call('whoami');
 $('kvs').onclick = () => call('kvsCheck');
 $('types').onclick = async () => {
   const r = (await invoke('workTypes')) as { types: { id: string; name: string }[] };
-  $<HTMLSelectElement>('type').innerHTML = r.types.map((t) => `<option value="${t.id}">${t.name.replace(/[<&]/g, '')} (${t.id})</option>`).join('');
+  const task = r.types.find((t) => t.name === 'Task') ?? r.types[0];
+  if (task) $<HTMLInputElement>('type').value = task.id;
   show(r);
 };
-const typeId = () => $<HTMLSelectElement>('type').value;
+const typeId = () => $<HTMLInputElement>('type').value.trim();
 const label = () => $<HTMLInputElement>('label').value.trim();
 $('publish').onclick = () => call('publishKinds', { typeId: typeId(), label: label() });
 $('publishText').onclick = () => call('publishKinds', { typeId: typeId(), label: label(), asText: true });
@@ -34,5 +35,10 @@ $('count').onclick = () => call('countRecent', { typeId: typeId() });
 $('open').onclick = () => {
   const key = $<HTMLInputElement>('key').value.trim();
   if (/^[A-Z][A-Z0-9]+-\d+$/.test(key)) void router.open(`/browse/${key}`);
+  else show('Type a key like TB-1');
+};
+$('nav').onclick = () => {
+  const key = $<HTMLInputElement>('key').value.trim();
+  if (/^[A-Z][A-Z0-9]+-\d+$/.test(key)) void router.navigate(`/browse/${key}`);
   else show('Type a key like TB-1');
 };
