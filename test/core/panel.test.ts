@@ -98,7 +98,7 @@ describe('one view for each state of document 02', () => {
   });
   it('over while you work: the test has ended, and the way may now be told', () => {
     const ended = { ...test, status: 'ended' as const, ended: { at: T0 + 3_600_000, how: 'stopped' as const, finished: 20 } };
-    expect(panelView({ ...situation('drawn', 'ravi'), test: ended })).toEqual({ state: 'over', one: 'brief', drew: { name: test.ways.B.name }, chosen: null });
+    expect(panelView({ ...situation('drawn', 'ravi'), test: ended })).toEqual({ state: 'over', one: 'brief', many: 'briefs', drew: { name: test.ways.B.name }, chosen: null });
     const decided = { ...ended, decision: { choice: 'A' as const, by: 'owner', at: T0 + 4e6, showOnNew: true } };
     expect(panelView({ ...situation('drawn', 'mina'), test: decided })).toMatchObject({ state: 'over', chosen: { name: test.ways.A.name, how: test.ways.A.how } });
   });
