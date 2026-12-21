@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Try Both checks</title>
+    <style>
+      body { font: 14px/1.45 var(--ds-font-family-body, system-ui, sans-serif); color: var(--ds-text, #172b4d); background: var(--ds-surface, #fff); margin: 24px; }
+      button, select, input { font: inherit; margin: 2px 4px 2px 0; }
+      pre { background: var(--ds-background-neutral, #f1f2f4); padding: 8px; white-space: pre-wrap; word-break: break-all; }
+      .swatch { display: inline-block; width: 80px; height: 10px; background: var(--ds-text, red); }
+    </style>
+  </head>
+  <body>
+    <h1>Try Both platform checks (throwaway)</h1>
+    <p id="theme">Theme: <span class="swatch"></span> <span id="mode"></span></p>
+    <p id="timing"></p>
+    <div>
+      <button id="whoami">Who am I</button>
+      <button id="kvs">Check 2: store</button>
+    </div>
+    <div>
+      <button id="types">Load work types</button>
+      <select id="type"></select>
+      <input id="label" placeholder="label (optional)" size="12" />
+      <button id="publish">Check 1: publish kind (numbers)</button>
+      <button id="publishText">publish kind (text)</button>
+      <button id="clear">clear kinds</button>
+      <button id="count">Check 9: count last 28 days</button>
+    </div>
+    <div>
+      <input id="key" placeholder="Item key, e.g. TB-1" size="12" />
+      <button id="open">Check 4: open item with router.open</button>
+    </div>
+    <pre id="out"></pre>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
