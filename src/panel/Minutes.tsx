@@ -1,6 +1,9 @@
 import { useId, useState } from 'react';
 import { Box, Inline, Label, Pressable, Stack, Text, Textfield, xcss } from '@forge/react';
-import { minutes as say } from '../engine/read';
+import { minutes } from '../engine/read';
+
+/** A time as the design writes it: "45 min", "1 h", "1 h 30". The engine does the writing. */
+export const time = (m: number): string => minutes(m, m >= 60);
 
 const base = {
   borderStyle: 'solid',
@@ -25,7 +28,8 @@ const chosen = xcss({
 export interface MinutesProps {
   chips: number[];
   value: number | null;
-  onChange(minutes: number): void;
+  /** null while Other is open without a usable number. */
+  onChange(minutes: number | null): void;
   hint?: string | undefined;
   label: string;
 }
@@ -40,7 +44,7 @@ export function Minutes({ chips, value, onChange, hint, label }: MinutesProps) {
   const fromTyped = (text: string, u: 'min' | 'h') => {
     setTyped(text);
     const n = Number(text.replace(',', '.'));
-    if (Number.isFinite(n) && n > 0) onChange(Math.round(u === 'h' ? n * 60 : n));
+    onChange(Number.isFinite(n) && n > 0 ? Math.round(u === 'h' ? n * 60 : n) : null);
   };
 
   return (
@@ -49,10 +53,10 @@ export function Minutes({ chips, value, onChange, hint, label }: MinutesProps) {
       <Inline space="space.100" shouldWrap>
         {chips.map((m) => (
           <Pressable key={m} xcss={!other && value === m ? chosen : chip} onClick={() => { setOther(false); onChange(m); }}>
-            {say(m, m >= 60)}
+            {time(m)}
           </Pressable>
         ))}
-        <Pressable xcss={other ? chosen : chip} onClick={() => setOther(true)}>Other</Pressable>
+        <Pressable xcss={other ? chosen : chip} onClick={() => { setOther(true); fromTyped(typed, unit); }}>Other</Pressable>
       </Inline>
       {other && (
         <Inline space="space.100" alignBlock="end">

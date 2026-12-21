@@ -2,8 +2,7 @@ import { useState } from 'react';
 import { Box, Heading, LoadingButton, Pressable, Stack, Text, Textfield, UserPicker, xcss } from '@forge/react';
 import type { PanelView } from '../core/panel';
 import { isUnusual, MAKING_CHIPS } from '../core/time';
-import { minutes as say } from '../engine/read';
-import { Minutes } from './Minutes';
+import { Minutes, time as say } from './Minutes';
 
 /** What every state may do: call the server as the person, and say what is under way. */
 export interface Acts {
