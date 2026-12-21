@@ -15,7 +15,11 @@ function fakeKvs(code = 'KEY_CONFLICT') {
     async delete(key: string) { data.delete(key); },
     async batchGet<T>(items: { key: string }[]) {
       batches.push(items.length);
-      return { successfulKeys: items.filter((i) => data.has(i.key)).map((i) => ({ key: i.key, value: data.get(i.key) as T })), failedKeys: [] };
+      // As on the real site (21 December 2026): a missing key comes back as a failed key, KEY_NOT_FOUND.
+      return {
+        successfulKeys: items.filter((i) => data.has(i.key)).map((i) => ({ key: i.key, value: data.get(i.key) as T })),
+        failedKeys: items.filter((i) => !data.has(i.key)).map((i) => ({ key: i.key, error: { code: 'KEY_NOT_FOUND', message: 'Provided key does not exist' } })),
+      };
     },
     query: () => { throw new Error('not used here'); },
   };
@@ -47,8 +51,8 @@ it('reads many keys in groups of 25, in the order asked, with gaps as undefined'
 });
 it('throws when a batch read reports failed keys', async () => {
   const { k } = fakeKvs();
-  k.batchGet = async () => ({ successfulKeys: [], failedKeys: [{ key: 'a', error: { code: 'X', message: 'failed' } }] });
-  await expect(kvsStore(k).getMany(['a'])).rejects.toThrow('failed');
+  k.batchGet = async () => ({ successfulKeys: [], failedKeys: [{ key: 'a', error: { code: 'RATE_LIMIT_EXCEEDED', message: 'Too many requests' } }] });
+  await expect(kvsStore(k).getMany(['a'])).rejects.toThrow('RATE_LIMIT_EXCEEDED');
 });
 it('checks keys and sizes as the memory store does', async () => {
   const s = kvsStore(fakeKvs().k);

@@ -12,6 +12,7 @@ export interface KvsLike {
 
 /** The refusal codes for a taken key: what the real site gives (21 December 2026), and what doc 03 names. */
 const TAKEN = new Set(['KEY_CONFLICT', 'KEY_ALREADY_EXISTS']);
+const MISSING = 'KEY_NOT_FOUND';
 const GROUP = 25;
 const PAGES = 50;
 
@@ -28,7 +29,9 @@ export function kvsStore(k: KvsLike = kvs as unknown as KvsLike): Store {
       for (let from = 0; from < keys.length; from += GROUP) {
         const group = [...new Set(keys.slice(from, from + GROUP))];
         const r = await k.batchGet<T>(group.map((key) => ({ key })));
-        if (r.failedKeys.length > 0) throw new Error(`Reading the store failed: ${r.failedKeys[0]?.error?.message ?? 'unknown'}`);
+        // A missing key comes back as a failed key with KEY_NOT_FOUND (seen 21 December 2026). Any other failure throws.
+        const failed = r.failedKeys.find((f) => f.error?.code !== MISSING);
+        if (failed) throw new Error(`Reading the store failed: ${String(failed.error?.code)} ${String(failed.error?.message)}`);
         for (const s of r.successfulKeys) found.set(s.key, s.value);
       }
       return keys.map((key) => found.get(key));
