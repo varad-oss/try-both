@@ -1,11 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import type { Answer, Piece, Test } from '../../src/core/model';
-import { checkLines, testView, type CheckFacts, type PageInput } from '../../src/core/page';
-import { summarise } from '../../src/core/summary';
+import { checkLines, testView, type CheckFacts } from '../../src/core/page';
 import sample from '../sample/sample-team.json';
+import { sampleAt, T0 } from '../sample/sample-at';
 
 const DAY = 86_400_000;
-const T0 = Date.UTC(2026, 10, 2, 9);
 const names = { A: sample.test.ways.A.name, B: sample.test.ways.B.name };
 
 /** A finished test of 40 with nothing odd, plus the changes. */
@@ -19,34 +17,6 @@ function factsWith(changes: Partial<CheckFacts>): CheckFacts {
   };
 }
 
-/** The sample team (made-up data) with its first n pieces drawn, read on the day after the last one. Pieces after `doneUpTo` are still open. */
-function sampleAt(n: number, status: Test['status'] = 'running', doneUpTo = n): PageInput {
-  const test: Test = {
-    ...sample.test, id: 'tsample000001', projectId: '10001', workType: { id: '10042', name: 'Brief' }, label: '',
-    status, seed: 'S'.repeat(32), createdBy: 'mina', createdAt: T0 - DAY, startedAt: T0,
-    ...(status === 'ended' && { ended: { at: T0 + 60 * DAY, how: 'complete' as const, finished: 0 } }),
-  };
-  const pieces: Piece[] = [];
-  const answers: (Answer | undefined)[] = [];
-  for (const sp of sample.pieces.filter((p) => p.n <= n)) {
-    const drawnAt = T0 + sp.startDay * DAY;
-    const piece: Piece = { n: sp.n - 1, issueId: String(20000 + sp.n), issueKey: `MKT-${sp.n}`, way: sp.way as 'A' | 'B', maker: sp.maker, expected: sp.expected, drawnAt };
-    if (sp.otherWay) piece.otherWay = 'Sample';
-    if (sp.cancelled) piece.cancelled = drawnAt + 1;
-    else if (sp.finishDay !== null && sp.n <= doneUpTo) piece.handed = { at: T0 + sp.finishDay * DAY, minutes: sp.making, clock: null, to: sp.next };
-    pieces.push(piece);
-    answers.push(piece.handed ? { by: sp.next, at: piece.handed.at, use: sp.use as Answer['use'], minutes: sp.fixing } : undefined);
-  }
-  const last = Math.max(...pieces.map((p) => p.handed?.at ?? p.drawnAt));
-  const { closed: _closed, ...sum } = summarise(test, pieces, answers, last + DAY);
-  return {
-    test, summary: { rev: 7, at: last + DAY, ...sum },
-    may: { manage: true, create: true },
-    guesses: { mine: 'A', count: 8, totals: sample.guesses },
-    coverage: { through: 30, done: 32 },
-    me: 'nobody',
-  };
-}
 const runningTest = sampleAt(32);
 
 const pick = <T extends object, K extends keyof T>(o: T, ks: K[]) => Object.fromEntries(ks.map((k) => [k, o[k]]));

@@ -1,5 +1,5 @@
 import type { Draft, Test, Way } from './model';
-import type { TestRow, TestView } from './page';
+import type { TestList, TestView } from './page';
 
 /** What the server answers: data, or one plain sentence (and errors by field for a form). */
 export type Reply<T> = { ok: true; data: T; note?: string } | { ok: false; say: string; errors?: Record<string, string> };
@@ -16,7 +16,7 @@ export interface DraftView {
 
 /** Every function the page may call: what it sends and what comes back. One list for the page and the server. */
 export interface PageFunctions {
-  listTests: { in: Record<string, never>; out: TestRow[] };
+  listTests: { in: Record<string, never>; out: TestList };
   getTest: { in: { testId: string }; out: TestView };
   getRev: { in: { testId: string }; out: number };
   workTypes: { in: Record<string, never>; out: { id: string; name: string }[] };

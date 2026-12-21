@@ -10,11 +10,16 @@
   "scripts": {
     "test": "vitest run",
     "types": "tsc --noEmit",
-    "build:ui": "vite build --config ui/vite.config.ts"
+    "build:ui": "vite build --config ui/vite.config.ts",
+    "ui": "vite --config ui/vite.config.ts",
+    "test:ui": "playwright test"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "@types/react": "^18.3.33",
+    "@types/react-dom": "^18.3.7",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2",
     "vite": "^8.4.5",
@@ -26,6 +31,7 @@
     "@forge/kvs": "^2.1.5",
     "@forge/react": "^12.6.2",
     "@forge/resolver": "^2.0.2",
-    "react": "^18.3.1"
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
   }
 }

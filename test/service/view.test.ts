@@ -45,10 +45,11 @@ it('lists the project’s tests with their status and kept sentence, and nothing
   const w = world(); const t = await w.running(good); const d = await w.draft({ ...good, question: 'Should we pair on reviews?' });
   const r = await listTests(w.as('ravi'), '10001');
   if (!r.ok) throw new Error(r.say);
-  const byId = Object.fromEntries(r.data.map((x) => [x.id, x]));
+  expect(r.data.may).toEqual({ manage: false, create: true });
+  const byId = Object.fromEntries(r.data.tests.map((x) => [x.id, x]));
   expect(byId[d.id]).toMatchObject({ question: 'Should we pair on reviews?', status: 'draft', sentence: null });
   expect(byId[t.id]).toMatchObject({ question: good.question, status: 'running', one: 'brief', ways: { A: { name: good.ways.A.name } } });
   expect(typeof byId[t.id]!.sentence).toBe('string');
   expect(JSON.stringify(r.data)).not.toMatch(/seed|ravi|createdBy/);
-  expect(await listTests(w.as('ravi'), '10002')).toEqual({ ok: true, data: [] });
+  expect(await listTests(w.as('ravi'), '10002')).toMatchObject({ ok: true, data: { tests: [] } });
 });

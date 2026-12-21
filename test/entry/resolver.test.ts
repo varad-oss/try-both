@@ -93,7 +93,7 @@ it('counts the work of the last 28 days for the planning form', async () => {
 });
 it('serves the page its list of tests and one test, as the person in the context', async () => {
   const w = world(); const t = await w.running(good);
-  expect(await call(table(w), 'listTests', onPage('mina'))).toMatchObject({ ok: true, data: [{ id: t.id, status: 'running' }] });
+  expect(await call(table(w), 'listTests', onPage('mina'))).toMatchObject({ ok: true, data: { tests: [{ id: t.id, status: 'running' }], may: { manage: false, create: true } } });
   const r = await call(table(w), 'getTest', onPage('mina', { testId: t.id }));
   expect(r).toMatchObject({ ok: true, data: { test: { id: t.id }, may: { manage: false, create: true } } });
   expect(JSON.stringify(r)).not.toContain(t.seed);

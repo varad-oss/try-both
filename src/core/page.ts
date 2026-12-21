@@ -42,6 +42,9 @@ export interface TestRow {
   sentence: string | null;
 }
 
+/** The project's tests, and what this person may do in the project. */
+export interface TestList { tests: TestRow[]; may: { manage: boolean; create: boolean } }
+
 export interface PageInput {
   test: Test;
   summary: Summary;

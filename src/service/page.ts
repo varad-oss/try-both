@@ -1,5 +1,5 @@
 import type { Test } from '../core/model';
-import { testView, type PageInput, type TestRow, type TestView } from '../core/page';
+import { testView, type PageInput, type TestList, type TestRow, type TestView } from '../core/page';
 import type { Summary } from '../core/summary';
 import { SAY } from '../core/words';
 import { done, refuse, type Ctx, type Result } from './context';
@@ -42,8 +42,9 @@ export async function afterItemChange(ctx: Ctx, itemId: string): Promise<void> {
 }
 
 /** The tests of the project in the context. Listing may lag a few seconds; it only fills the screen. */
-export async function listTests(ctx: Ctx, projectId: string): Promise<Result<TestRow[]>> {
-  if (!(await ctx.jira.rights(projectId)).see) return refuse(SAY.cantOpen);
+export async function listTests(ctx: Ctx, projectId: string): Promise<Result<TestList>> {
+  const rights = await ctx.jira.rights(projectId);
+  if (!rights.see) return refuse(SAY.cantOpen);
   const ids = (await ctx.store.list(`in:${projectId}:`)).map((e) => e.key.slice(`in:${projectId}:`.length));
   const tests = await ctx.store.getMany<Test>(ids.map((id) => keys.test(id)));
   const sums = await ctx.store.getMany<Summary>(ids.map((id) => sumKeys.sum(id)));
@@ -61,7 +62,8 @@ export async function listTests(ctx: Ctx, projectId: string): Promise<Result<Tes
       sentence: sum?.judgement.sentence ?? null,
     });
   }
-  return done(rows.sort((a, b) => (b.startedAt ?? Infinity) - (a.startedAt ?? Infinity)));
+  rows.sort((a, b) => (b.startedAt ?? Infinity) - (a.startedAt ?? Infinity));
+  return done({ tests: rows, may: { manage: rights.manage, create: rights.create } });
 }
 
 /** One test as this person may see it. */
