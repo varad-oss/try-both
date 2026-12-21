@@ -83,7 +83,7 @@ function Sticks({ sticks, end, name, one, many, way, average, ticks }: SticksPro
   return (
     <div className="sticks" role="group" aria-label={`${sticks.length} ${sticks.length === 1 ? one : many}, ${way}`}>
       {ticks.map((left) => <span key={left} className="tick" style={{ left: `${left}%` }} aria-hidden="true" />)}
-      {average && <div className="average" style={{ left: `${average.left}%` }} aria-hidden="true"><span>{average.label}</span></div>}
+      {average && <div className={`average${average.left > 70 ? ' late' : ''}`} style={{ left: `${average.left}%` }} aria-hidden="true"><span>{average.label}</span></div>}
       {sticks.map((s, i) => {
         const p = place(s, end);
         const title = name(s);

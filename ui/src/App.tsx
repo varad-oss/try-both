@@ -33,12 +33,12 @@ export function App() {
         {list.kind === 'loading' && <Loading slow={list.slow} label={SAY.tests} />}
         {list.kind === 'error' && <Failed say={list.say} onRetry={list.reload} />}
         {list.kind === 'ok' && tab === 'works' && (
-          <WhatWorks list={list.data} onChanged={list.reload}
+          <WhatWorks list={list.data} onChanged={list.refresh}
             onNew={() => { setTab('tests'); setShown({ kind: 'plan' }); }}
-            onDraft={(id) => { list.reload(); setTab('tests'); setShown({ kind: 'plan', draftId: id }); }} />
+            onDraft={(id) => { setTab('tests'); setShown({ kind: 'plan', draftId: id }); }} />
         )}
         {list.kind === 'ok' && tab === 'tests' && (
-          <Tests list={list.data} shown={shown} show={setShown} changed={list.reload} saved={(id, started) => { list.reload(); setShown(started ? { kind: 'test', id } : { kind: 'list' }); }} />
+          <Tests list={list.data} shown={shown} show={setShown} changed={list.refresh} saved={(id, started) => { list.refresh(); setShown(started ? { kind: 'test', id } : { kind: 'list' }); }} />
         )}
       </main>
     </>
@@ -51,7 +51,7 @@ function Tests({ list, shown, show, saved, changed }: { list: Listed; shown: Sho
   const toList = () => show({ kind: 'list' });
   if (shown.kind === 'plan') {
     const plan = (draft?: Parameters<typeof NewTest>[0]['draft']) => (
-      <NewTest may={list.may} rows={rows} onDone={saved} onOpen={(id) => show({ kind: 'test', id })} {...(draft && { draft })} />
+      <NewTest may={list.may} rows={rows} onDone={saved} onSaved={changed} onOpen={(id) => show({ kind: 'test', id })} {...(draft && { draft })} />
     );
     return (
       <>
@@ -60,11 +60,14 @@ function Tests({ list, shown, show, saved, changed }: { list: Listed; shown: Sho
       </>
     );
   }
-  if (rows.length === 0) return <FirstVisit mayCreate={list.may.create} onPlan={() => show({ kind: 'plan' })} onSample={() => undefined} />;
+  // A test just started may not be in the list yet: Forge's listing can lag a few seconds.
+  if (shown.kind === 'test' && !rows.some((r) => r.id === shown.id)) return <TestPage key={shown.id} id={shown.id} onBack={toList} onChanged={changed} />;
+  if (rows.length === 0) return <FirstVisit mayCreate={list.may.create} onPlan={() => show({ kind: 'plan' })} />;
   const first = shown.kind === 'auto' && rows.length === 1 && rows[0]!.status !== 'draft' ? rows[0] : undefined;
   const row = shown.kind === 'test' ? rows.find((r) => r.id === shown.id) : first;
-  if (row && row.status !== 'draft') return <TestPage key={row.id} row={row} onBack={toList} onChanged={changed} />;
-  return <TestList rows={rows} mayCreate={list.may.create} onNew={() => show({ kind: 'plan' })}
+  if (row && row.status !== 'draft') return <TestPage key={row.id} id={row.id} question={row.question} onBack={toList} onChanged={changed} />;
+  // Someone who may not plan can do nothing with a draft, so drafts are not offered to them.
+  return <TestList rows={list.may.create ? rows : rows.filter((r) => r.status !== 'draft')} mayCreate={list.may.create} onNew={() => show({ kind: 'plan' })}
     onOpen={(id) => show(rows.find((r) => r.id === id)?.status === 'draft' ? { kind: 'plan', draftId: id } : { kind: 'test', id })} />;
 }
 

@@ -65,7 +65,9 @@ export async function listTests(ctx: Ctx, projectId: string): Promise<Result<Tes
       sentence: sum?.judgement.sentence ?? null,
     });
   }
-  rows.sort((a, b) => (b.startedAt ?? Infinity) - (a.startedAt ?? Infinity));
+  // Drafts first, then newest started; ties keep a fixed order by id.
+  const started = (r: TestRow) => r.startedAt ?? Number.MAX_SAFE_INTEGER;
+  rows.sort((a, b) => started(b) - started(a) || a.id.localeCompare(b.id));
   return done({ tests: rows, may: { manage: rights.manage, create: rights.create } });
 }
 

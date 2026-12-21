@@ -1,3 +1,4 @@
+import type { Way } from '../../../src/core/model';
 import type { TestList } from '../../../src/core/page';
 import { call } from '../bridge';
 import { choiceLine, moreOf, useAct } from '../parts/Decide';
@@ -40,6 +41,13 @@ export function WhatWorks({ list, onNew, onDraft, onChanged }: {
                   <h2 className="quiet small-head">{r.question}</h2>
                   <p className="big">{choiceLine(d.choice, (w) => r.ways[w].name).replace(/\.$/, '')}</p>
                   <p className="quiet">{r.sentence !== null && `${r.sentence} `}Decided on {dayMonth(d.at)}.</p>
+                  {d.choice !== 'free' && list.may.manage && (
+                    <label className="switch">
+                      <input type="checkbox" role="switch" checked={d.showOnNew} aria-disabled={busy}
+                        onChange={(e) => !busy && void act(() => call('decide', { testId: r.id, choice: d.choice as Way, showOnNew: e.target.checked }))} />
+                      Show on new {r.many}
+                    </label>
+                  )}
                   {now - tested >= SIX_MONTHS && <p className="careline">{SAY.oldNote}</p>}
                 </div>
                 {unsettled ? (

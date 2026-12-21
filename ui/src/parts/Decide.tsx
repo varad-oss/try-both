@@ -72,8 +72,8 @@ export function Decide({ view, onDone }: { view: TestView; onDone: () => void })
         <p><b>{choiceLine(chosen.choice, name)}</b> <button type="button" className="link" onClick={() => setChanging(true)}>{SAY.change}</button></p>
         {chosen.choice !== 'free' && (
           <label className="switch">
-            <input type="checkbox" role="switch" checked={chosen.showOnNew} disabled={busy}
-              onChange={(e) => void decide(chosen.choice as Way, e.target.checked)} />
+            <input type="checkbox" role="switch" checked={chosen.showOnNew} aria-disabled={busy}
+              onChange={(e) => !busy && void decide(chosen.choice as Way, e.target.checked)} />
             Show on new {test.many}
           </label>
         )}

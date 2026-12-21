@@ -6,7 +6,7 @@ const ART: [number, number][][] = [
   [[38, 0], [30, 4], [44, 0], [34, 0]],
 ];
 
-export function FirstVisit({ mayCreate, onPlan, onSample }: { mayCreate: boolean; onPlan: () => void; onSample: () => void }) {
+export function FirstVisit({ mayCreate, onPlan, onSample }: { mayCreate: boolean; onPlan: () => void; onSample?: () => void }) {
   return (
     <div className="empty">
       <div>
@@ -14,7 +14,7 @@ export function FirstVisit({ mayCreate, onPlan, onSample }: { mayCreate: boolean
         <p>{SAY.firstText}</p>
         <div className="buttons">
           {mayCreate && <button type="button" className="go" onClick={onPlan}>{SAY.plan}</button>}
-          <button type="button" onClick={onSample}>{SAY.seeSample}</button>
+          {onSample && <button type="button" onClick={onSample}>{SAY.seeSample}</button>}
         </div>
         {!mayCreate && <p className="quiet">{SAY.mayNotPlan}</p>}
       </div>

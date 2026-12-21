@@ -12,6 +12,7 @@ import { scenes } from './scenes';
  * What is done during a visit (guess, stop, decide, draw more, plan) is kept until the page reloads.
  */
 const show = new URLSearchParams(location.search).get('show') ?? 'running';
+const lag = new URLSearchParams(location.search).has('lag');
 
 type Out<K extends PageFunction> = Reply<PageFunctions[K]['out']>;
 
@@ -63,7 +64,8 @@ export async function call<K extends PageFunction>(name: K, payload: PageFunctio
   const found = all.find((i) => i.test.id === p.testId);
   const may = { manage: show !== 'cannot-manage' && show !== 'planner', create: show !== 'cannot-manage' };
   const answers: { [N in PageFunction]?: () => Out<N> } = {
-    listTests: () => ({ ok: true, data: { tests: [...[...saved.values()].map(draftRow), ...all.map(row)], may } }),
+    // `?lag` acts like Forge's listing, which may lag a few seconds behind a save.
+    listTests: () => ({ ok: true, data: { tests: [...(lag ? [] : [...saved.values()].map(draftRow)), ...all.map(row)], may } }),
     getTest: () => {
       const mine = saved.get(p.testId ?? '');
       // A test started in this visit: nothing drawn yet.

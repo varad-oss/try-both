@@ -27,11 +27,15 @@ function kept(draft?: DraftView): Form {
     planned: (SIZES.find((s) => s === draft.planned) ?? 40), ways: { A: { ...draft.ways.A }, B: { ...draft.ways.B } } };
 }
 
-export function NewTest({ may, draft, rows, onDone, onOpen }: {
+export function NewTest({ may, draft, rows, onDone, onOpen, onSaved }: {
   may: { manage: boolean; create: boolean }; draft?: DraftView; rows: TestRow[];
-  onDone: (id: string, started: boolean) => void; onOpen: (id: string) => void;
+  onDone: (id: string, started: boolean) => void; onOpen: (id: string) => void; onSaved: () => void;
 }) {
-  const [form, setForm] = useState<Form>(() => kept(draft));
+  const [form, setFormNow] = useState<Form>(() => kept(draft));
+  // The id once this form was saved, so a later save changes that draft instead of making another.
+  const [savedId, setSavedId] = useState(draft?.id);
+  const [edited, setEdited] = useState(false);
+  const setForm = (f: (old: Form) => Form) => { setEdited(true); setFormNow(f); };
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [said, setSaid] = useState<{ text: string; open?: string } | null>(null);
   const [busy, setBusy] = useState(false);
@@ -45,7 +49,8 @@ export function NewTest({ may, draft, rows, onDone, onOpen }: {
 
   useEffect(() => { first.current?.querySelector('input')?.focus(); }, []);
 
-  useEffect(() => { try { sessionStorage.setItem(keyFor(draft?.id), JSON.stringify(form)); } catch { /* Kept in memory only. */ } }, [form, draft?.id]);
+  // Kept only once someone typed: a copy made on opening could later hide another admin's edit.
+  useEffect(() => { if (edited) try { sessionStorage.setItem(keyFor(draft?.id), JSON.stringify(form)); } catch { /* Kept in memory only. */ } }, [form, draft?.id, edited]);
 
   const type = types.kind === 'ok' ? types.data.find((t) => t.id === form.typeId) : undefined;
   const words = form.words ?? (type ? wordsFor(type.name) : { one: 'piece', many: 'pieces' });
@@ -75,10 +80,12 @@ export function NewTest({ may, draft, rows, onDone, onOpen }: {
     if (!local.ok) return show(local.errors);
     setBusy(true);
     try {
-      const saved = await call('saveDraft', { draft: local.value, ...(draft && { testId: draft.id }) });
+      const saved = await call('saveDraft', { draft: local.value, ...(savedId && { testId: savedId }) });
       if (!saved.ok) return show(saved.errors ?? {}, saved.say);
+      setSavedId(saved.data.id);
+      onSaved();
       if (andStart) {
-        const started = await call('startTest', { testId: saved.data.id });
+        const started = await call('startTest', { testId: saved.data.id }).catch(() => ({ ok: false as const, say: SAY.savedNotStarted }));
         if (!started.ok) {
           const other = rows.find((r) => r.status === 'running' && r.workTypeId === form.typeId && r.id !== saved.data.id);
           return show({}, started.say, other?.id);
@@ -131,7 +138,7 @@ export function NewTest({ may, draft, rows, onDone, onOpen }: {
                 <label htmlFor="workType">Work type</label>
                 <select id="workType" className="select" value={form.typeId} aria-invalid={errors.workType ? true : undefined}
                   aria-describedby={errors.workType ? 'workType-error' : undefined}
-                  onChange={(e) => setForm((f) => ({ ...f, typeId: e.target.value, words: null }))}>
+                  onChange={(e) => setForm((f) => ({ ...f, typeId: e.target.value, words: wordsOpen ? f.words : null }))}>
                   <option value="">{types.kind === 'loading' ? 'Loading…' : 'Choose a work type'}</option>
                   {types.kind === 'ok' && types.data.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
                 </select>
@@ -179,12 +186,12 @@ export function NewTest({ may, draft, rows, onDone, onOpen }: {
               const line = sizeLine(s, count ?? 0, words.many);
               return (
                 <label className="pick" key={s}>
-                  <input type="radio" name="planned" id={`planned-${s}`} checked={form.planned === s} onChange={() => set('planned', s)} />
+                  <input type="radio" name="planned" id={`planned-${s}`} aria-describedby={errors.planned ? 'planned-error' : undefined} checked={form.planned === s} onChange={() => set('planned', s)} />
                   <span><b>{line.title}</b><br />{line.text}</span>
                 </label>
               );
             })}
-            {errors.planned && <p className="error">{errors.planned}</p>}
+            {errors.planned && <p id="planned-error" className="error">{errors.planned}</p>}
           </fieldset>
 
           <div className="buttons">

@@ -12,10 +12,10 @@ const MINUTE = 60_000;
 const JSON_HEADERS = { Accept: 'application/json', 'Content-Type': 'application/json' };
 const PERMISSIONS = 'BROWSE_PROJECTS,EDIT_ISSUES,CREATE_ISSUES,DELETE_ISSUES,ADMINISTER_PROJECTS';
 
-/** JQL for one kind of work since a moment. IDs must be digits and a label may hold no quotes. */
 /** Item IDs per JQL count, to keep the query short. */
 const AMONG = 100;
 
+/** JQL for one kind of work since a moment. IDs must be digits and a label may hold no quotes. */
 export function kindJql(q: CountQuery, now: number): string | null {
   if (!DIGITS.test(q.projectId) || !DIGITS.test(q.workTypeId) || (q.label !== '' && !LABEL.test(q.label))) return null;
   if (q.among?.some((id) => !DIGITS.test(id))) return null;

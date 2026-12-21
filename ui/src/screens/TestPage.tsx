@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import type { TestRow, TestView } from '../../../src/core/page';
+import { useEffect, useRef, useState } from 'react';
+import type { TestView } from '../../../src/core/page';
 import { call } from '../bridge';
 import { copy, resultText } from '../parts/copy';
 import { Decide, StopAsk } from '../parts/Decide';
@@ -13,8 +13,8 @@ import { clock, SAY, statusLine } from '../words';
 import { Failed, Loading } from './States';
 
 /** One test. The question shows at once from the list; the rest when the server has answered. */
-export function TestPage({ row, onBack, onChanged }: { row: TestRow; onBack: () => void; onChanged: () => void }) {
-  const first = useLoad(() => call('getTest', { testId: row.id }), SAY.cantLoadTest);
+export function TestPage({ id, question, onBack, onChanged }: { id: string; question?: string; onBack: () => void; onChanged: () => void }) {
+  const first = useLoad(() => call('getTest', { testId: id }), SAY.cantLoadTest);
   const [view, setView] = useState<TestView | null>(null);
   const [shownAt, setShownAt] = useState(0);
   const [stale, setStale] = useState(false);
@@ -23,7 +23,7 @@ export function TestPage({ row, onBack, onChanged }: { row: TestRow; onBack: () 
   useEffect(() => { if (loaded) { setView(loaded); setShownAt(Date.now()); } }, [loaded]);
 
   const refresh = async () => {
-    const r = await call('getTest', { testId: row.id });
+    const r = await call('getTest', { testId: id });
     if (!r.ok) throw new Error(r.say);
     setView(r.data); setShownAt(Date.now());
   };
@@ -33,7 +33,7 @@ export function TestPage({ row, onBack, onChanged }: { row: TestRow; onBack: () 
   useEffect(() => {
     if (!running || startRev === undefined) return;
     return follow({
-      rev: async () => { const r = await call('getRev', { testId: row.id }); if (!r.ok) throw new Error(r.say); return r.data; },
+      rev: async () => { const r = await call('getRev', { testId: id }); if (!r.ok) throw new Error(r.say); return r.data; },
       load: refresh,
       visible: () => document.visibilityState === 'visible',
       wait: (ms) => new Promise((res) => setTimeout(res, ms)),
@@ -41,7 +41,7 @@ export function TestPage({ row, onBack, onChanged }: { row: TestRow; onBack: () 
       heard: (ok) => setStale(!ok),
     });
     // Follows from the view first shown; later loads move its own count on.
-  }, [running, row.id, startRev === undefined]);
+  }, [running, id, startRev === undefined]);
 
   const changed = () => { void refresh().catch(() => setStale(true)); onChanged(); };
 
@@ -50,8 +50,8 @@ export function TestPage({ row, onBack, onChanged }: { row: TestRow; onBack: () 
       <p className="back"><button type="button" className="link" onClick={onBack}>{SAY.back}</button></p>
       {view ? <Shown view={view} stale={stale ? SAY.noNews(clock(shownAt)) : null} onChanged={changed} /> : (
         <>
-          <div className="top"><h1>{row.question}</h1></div>
-          {first.kind === 'loading' && <Loading slow={first.slow} label={row.question} />}
+          <div className="top"><h1>{question ?? SAY.tests}</h1></div>
+          {first.kind === 'loading' && <Loading slow={first.slow} label={question ?? SAY.tests} />}
           {first.kind === 'error' && <Failed say={first.say} onRetry={first.reload} />}
         </>
       )}
@@ -62,6 +62,8 @@ export function TestPage({ row, onBack, onChanged }: { row: TestRow; onBack: () 
 function Shown({ view, stale, onChanged }: { view: TestView; stale: string | null; onChanged: () => void }) {
   const { test, reading, progress, may } = view;
   const [asking, setAsking] = useState(false);
+  const stopButton = useRef<HTMLButtonElement>(null);
+  const closeAsk = () => { setAsking(false); requestAnimationFrame(() => stopButton.current?.focus()); };
   const [copied, setCopied] = useState<string | null>(null);
   const ended = test.status === 'ended';
   const empty = progress.finished + progress.open + progress.missing === 0;
@@ -75,13 +77,13 @@ function Shown({ view, stale, onChanged }: { view: TestView; stale: string | nul
         </div>
         <div className="buttons">
           {!empty && <button type="button" className="plain" onClick={() => void copy(resultText(view)).then((ok) => setCopied(ok ? SAY.copied : SAY.copyFailed))}>{SAY.copy}</button>}
-          {test.status === 'running' && may.manage && !asking && <button type="button" className="plain" onClick={() => setAsking(true)}>{SAY.stop}</button>}
+          {test.status === 'running' && may.manage && <button type="button" className="plain" ref={stopButton} aria-expanded={asking} onClick={() => setAsking(true)}>{SAY.stop}</button>}
         </div>
       </div>
       <p className="visually-hidden" role="status">{copied ?? ''}</p>
       {copied && <p className="quiet copied" aria-hidden="true">{copied}</p>}
       {stale && <p className="careline" role="status">{stale}</p>}
-      {asking && <StopAsk view={view} onClose={() => setAsking(false)} onDone={() => { setAsking(false); onChanged(); }} />}
+      {asking && <StopAsk view={view} onClose={closeAsk} onDone={() => { setAsking(false); onChanged(); }} />}
 
       {empty ? <p className="state">{SAY.nothingYet(test.one, test.many)}</p> : (
         <>

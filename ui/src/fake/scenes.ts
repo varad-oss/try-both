@@ -50,6 +50,8 @@ export const scenes: Record<string, () => PageInput[]> = {
       }),
     ];
   },
+  // One finished piece: the average sits at the right end of the axis.
+  one: () => [sampleAt(1, 'ended')],
   empty: () => [],
   planner: () => [],
 };
