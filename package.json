@@ -1,0 +1,20 @@
+{
+  "name": "try-both",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A Jira app that compares two ways of doing the same work, by lot, and gives one honest sentence.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "types": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
