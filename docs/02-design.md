@@ -34,7 +34,7 @@ Type: five sizes and no more. Sentence 28 px, heading 20, strong 14, body 14, sm
 
 ## The lanes
 
-- One lane per way, the first way on top. Sticks in order of finishing, oldest on top. 7 px high, 4 px apart. With 80 pieces: 5 px and 2 px.
+- One lane per way, the first way on top. While a test runs, sticks are sorted by length, shortest on top, so the newest cannot be told apart (owner, 21 December 2026). Once it has ended, and in the sample, in order of finishing, oldest on top. 7 px high, 4 px apart. With 80 pieces: 5 px and 2 px.
 - One shared time axis from 0, in hours. It ends just after the longest stick. If one of ten or more sticks is over three times as long as the next one, cut the axis and let that stick run off the edge with its time written at the end.
 - The average line is the engine's corrected average, labelled "average 1 h 40". It is not the mean of the drawn sticks. The legend says so.
 - Hovering over or focusing on a stick shows making, fixing, expected time and "used as it was", "small fixes" or "redone". **Titles come only when the test has ended,** because a title in a lane tells which way a piece drew. Until then: "You will see which brief is which when the test ends." Titles are read as the viewer; without access it says "A brief you can't open". The sample shows titles from the start.

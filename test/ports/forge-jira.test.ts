@@ -24,6 +24,16 @@ it('writes JQL only from digits and a label without quotes', () => {
   expect(kindJql({ ...q, label: 'q4' }, NOW)).toBe('project = 10001 AND issuetype = 10042 AND labels = "q4" AND created >= -40320m');
   for (const bad of [{ projectId: '1 OR 1=1' }, { workTypeId: 'x' }, { label: 'a"b' }, { label: 'a b' }, { label: 'a\\b' }]) expect(kindJql({ ...q, ...bad }, NOW)).toBeNull();
 });
+it('can end the window and keep only some items, for the coverage line', () => {
+  const q = { projectId: '10001', workTypeId: '10042', label: '', since: NOW - 28 * 86_400_000 };
+  expect(kindJql({ ...q, until: NOW - 60 * 60_000, among: ['20001', '20002'] }, NOW)).toBe('project = 10001 AND issuetype = 10042 AND created >= -40320m AND created <= -60m AND id in (20001, 20002)');
+  expect(kindJql({ ...q, among: ['20001', '1) OR (1=1'] }, NOW)).toBeNull();
+});
+it('counts none among no items, without asking Jira', async () => {
+  const { api, calls } = fakeApi(() => ({ status: 200, json: { count: 17 } }));
+  expect(await forgeJira(api, () => NOW).countDone({ projectId: '10001', workTypeId: '10042', label: '', since: 0, among: [] })).toBe(0);
+  expect(calls).toHaveLength(0);
+});
 it('reads an item as the person, and gives null when they may not see it', async () => {
   const { api, calls } = fakeApi((c) => c.path.includes('/issue/20001')
     ? { status: 200, json: { id: '20001', key: 'MKT-1', fields: { project: { id: '10001' }, issuetype: { id: '10042' }, labels: ['q4'], created: '2026-12-01T10:00:00.000+0000' } } }

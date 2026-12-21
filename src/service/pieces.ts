@@ -105,7 +105,8 @@ export async function leaveOut(ctx: Ctx, itemId: string, reason: string): Promis
   if (!t) return refuse(SAY.notInTest);
   const out: ItemMark = { testId: t.id, out: { reason: why, by: ctx.me, at: ctx.now() } };
   if (!before && (await ctx.store.setNew(keys.item(item.id), out))) {
-    return (await undoIfGone(ctx, t.id, [keys.item(item.id)])) ? refuse(SAY.notInTest) : done(null);
+    await ctx.store.set(testKeys.out(t.id, item.id), ctx.now());
+    return (await undoIfGone(ctx, t.id, [keys.item(item.id), testKeys.out(t.id, item.id)])) ? refuse(SAY.notInTest) : done(null);
   }
 
   const now = await ctx.store.get<ItemMark>(keys.item(item.id));
@@ -121,5 +122,6 @@ export async function putBack(ctx: Ctx, itemId: string): Promise<Result<null>> {
   if (!mark || !t) return refuse(SAY.notInTest);
   if (!mark.out) return refuse(mark.n === undefined ? SAY.notLeftOut(t.one) : SAY.stays(t.one));
   await ctx.store.delete(keys.item(got.data.id));
+  await ctx.store.delete(testKeys.out(t.id, got.data.id));
   return done(null);
 }
