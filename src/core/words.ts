@@ -37,8 +37,12 @@ export const SAY = {
   chooseSize: 'Choose 24, 40 or 80.',
   chooseWay: 'Choose one of the two ways, or let people choose.',
   yoursAlready: 'This is yours already.',
-  handOverNote: (name: string, one: string) =>
-    `${name}, this ${one} is ready for you. When you have used it, open Try Both on this item and say whether you could use it as it was. Which way it was made stays hidden until the test ends, so your answer stays fair.`,
+  failed: "Couldn't save that. Your tap is still here.",
+  unknown: 'Try Both cannot do that.',
+  signIn: 'Sign in to Jira to use Try Both.',
+  /** Follows a mention of the next person: "@Asha, this brief is ready for you. …" */
+  handOverNote: (one: string) =>
+    `this ${one} is ready for you. When you have used it, open Try Both on this item and say whether you could use it as it was. Which way it was made stays hidden until the test ends, so your answer stays fair.`,
 } as const;
 
 /** Ends a phrase someone typed with a full stop, unless it already ends a sentence. */

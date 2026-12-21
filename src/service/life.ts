@@ -71,7 +71,7 @@ export async function handOver(ctx: Ctx, itemId: string, h: HandOver): Promise<R
   const timeZone = typeof h.timeZone === 'string' ? h.timeZone : 'UTC';
   const handed = { at: ctx.now(), minutes: minutes.value, clock: clockMinutes(piece.drawnAt, ctx.now(), timeZone), to: h.to };
   const r = await save(ctx, t, { ...piece, handed });
-  if (h.comment === true) await ctx.jira.comment(item.id, { id: h.to, name }, SAY.handOverNote(name, t.one));
+  if (h.comment === true) await ctx.jira.comment(item.id, { id: h.to, name }, SAY.handOverNote(t.one));
   return r;
 }
 
