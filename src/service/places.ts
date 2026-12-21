@@ -37,3 +37,13 @@ export async function readAll(ctx: Ctx, t: Test): Promise<{ pieces: Piece[]; ans
   const answers = await ctx.store.getMany<Answer>(pieces.map((p) => placeKeys.answer(t.id, p.n)));
   return { pieces, answers };
 }
+
+/**
+ * For a writer that may have raced a delete of its test: if the test is gone, removes the keys it
+ * wrote and says so. Called after the writes, so a delete that finished first is always seen.
+ */
+export async function undoIfGone(ctx: Ctx, testId: string, written: readonly string[]): Promise<boolean> {
+  if ((await ctx.store.get(`test:${testId}`)) !== undefined) return false;
+  for (const key of written) await ctx.store.delete(key);
+  return true;
+}

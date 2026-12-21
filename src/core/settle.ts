@@ -5,7 +5,7 @@ import { LATE_DAYS, SETTLED_DAYS } from './time';
 const DAY = 86_400_000;
 
 export interface Open { issueKey: string; since: number; waitingFor: 'maker' | 'next' }
-export interface Settled { rows: Finished[]; missing: Missing[]; open: Open[]; closed: boolean }
+export interface Settled { rows: Finished[]; missing: Missing[]; open: Open[]; closed: boolean; drawn: number }
 
 /** The engine's ID for a piece: its place, four digits, so the order is stable. */
 export const rowId = (n: number) => String(n).padStart(4, '0');
@@ -15,6 +15,8 @@ export const rowId = (n: number) => String(n).padStart(4, '0');
  * Open: drawn, not cancelled, no answer. Late: open for more than 7 days. Missing: cancelled or late.
  * Settled: answered, cancelled, or open for more than 14 days.
  * Over: ended, or every planned place drawn and settled.
+ * Once the test has ended, nothing dated after the end counts: a draw, hand-over, cancel or answer
+ * that passed its checks just before the end and landed just after it cannot move the answer.
  * `answers[i]` belongs to `pieces[i]`.
  */
 export function settle(test: Test, pieces: readonly Piece[], answers: readonly (Answer | undefined)[], now: number): Settled {
@@ -22,8 +24,16 @@ export function settle(test: Test, pieces: readonly Piece[], answers: readonly (
   const missing: Missing[] = [];
   const open: Open[] = [];
   let settled = 0;
-  pieces.forEach((p, i) => {
-    const a = answers[i];
+  let drawn = 0;
+  const end = test.ended?.at ?? Infinity;
+  pieces.forEach((whole, i) => {
+    if (whole.drawnAt > end) return;
+    drawn++;
+    const p = { ...whole };
+    if (p.handed && p.handed.at > end) delete p.handed;
+    if (p.cancelled !== undefined && p.cancelled > end) delete p.cancelled;
+    const given = answers[i];
+    const a = given && given.at <= end ? given : undefined;
     const lost: Missing = { id: rowId(p.n), way: p.way, maker: p.maker, expected: p.expected };
     if (p.cancelled !== undefined) {
       missing.push(lost);
@@ -38,6 +48,6 @@ export function settle(test: Test, pieces: readonly Piece[], answers: readonly (
       open.push(p.handed ? { issueKey: p.issueKey, since: p.handed.at, waitingFor: 'next' } : { issueKey: p.issueKey, since: p.drawnAt, waitingFor: 'maker' });
     }
   });
-  const closed = test.status === 'ended' || (pieces.length >= test.planned && settled === pieces.length);
-  return { rows, missing, open, closed };
+  const closed = test.status === 'ended' || (drawn >= test.planned && settled === drawn);
+  return { rows, missing, open, closed, drawn };
 }

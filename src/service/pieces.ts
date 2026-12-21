@@ -4,7 +4,7 @@ import { SAY } from '../core/words';
 import type { Item } from '../ports/jira';
 import { done, refuse, type Ctx, type Result } from './context';
 import { keys as testKeys, loadTest, removeKind } from './tests';
-import { placeKeys as keys, readPlaces, type ItemMark } from './places';
+import { placeKeys as keys, readPlaces, undoIfGone, type ItemMark } from './places';
 
 const REASON = 200;
 
@@ -51,7 +51,10 @@ export async function draw(ctx: Ctx, itemId: string, expected: number): Promise<
   }
   if (mark) {
     t = await loadTest(ctx, mark.testId);
-    if (!t) return refuse(SAY.notInTest);
+    if (!t) {
+      await undoIfGone(ctx, mark.testId, [keys.item(item.id)]);
+      return refuse(SAY.notInTest);
+    }
     if (mark.out) return refuse(SAY.leftOut(t.one, mark.out.reason));
     if (mark.n !== undefined) {
       const piece = await ctx.store.get<Piece>(keys.piece(t.id, mark.n));
@@ -81,6 +84,7 @@ export async function draw(ctx: Ctx, itemId: string, expected: number): Promise<
   }
 
   await ctx.store.set(keys.item(item.id), { testId: t.id, n: piece.n } satisfies ItemMark);
+  if (await undoIfGone(ctx, t.id, [keys.item(item.id), keys.piece(t.id, piece.n)])) return refuse(SAY.notInTest);
   await ctx.jira.markDrawn(item.id);
   if (piece.n === t.planned - 1) await removeKind(ctx, t.id);
   return done(piece);
@@ -98,7 +102,9 @@ export async function leaveOut(ctx: Ctx, itemId: string, reason: string): Promis
   const t = before ? await loadTest(ctx, before.testId) : await testFor(ctx, item);
   if (!t) return refuse(SAY.notInTest);
   const out: ItemMark = { testId: t.id, out: { reason: why, by: ctx.me, at: ctx.now() } };
-  if (!before && (await ctx.store.setNew(keys.item(item.id), out))) return done(null);
+  if (!before && (await ctx.store.setNew(keys.item(item.id), out))) {
+    return (await undoIfGone(ctx, t.id, [keys.item(item.id)])) ? refuse(SAY.notInTest) : done(null);
+  }
 
   const now = await ctx.store.get<ItemMark>(keys.item(item.id));
   if (now?.out) return done(null);

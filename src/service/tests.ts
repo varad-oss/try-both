@@ -1,6 +1,7 @@
 import { checkDraft, newId, type Test } from '../core/model';
 import { SAY } from '../core/words';
 import type { Kind } from '../ports/jira';
+import { readPlaces } from './places';
 import { done, refuse, type Ctx, type Result } from './context';
 
 /** The running tests and chosen ways, each with its test. The app property is a copy of this. */
@@ -99,26 +100,29 @@ export async function claimKind(ctx: Ctx, t: Test): Promise<Result<null>> {
 
 /**
  * Puts a running test's kind into the record `kinds`, replacing any other entry for the same kind
- * (a way chosen by an earlier test), then publishes. Opening a running test calls it to heal.
+ * (a way chosen by an earlier test), then publishes. A test whose lots are all drawn is taken out
+ * instead. Opening a test and every rebuild call it, so a lost write heals. With `always` false it
+ * publishes only when the record changed.
  */
-export async function ensureKind(ctx: Ctx, t: Test): Promise<void> {
+export async function ensureKind(ctx: Ctx, t: Test, always = true): Promise<void> {
   const from = t.resumedAt ?? t.startedAt;
-  if (t.status !== 'running' || from === undefined) return;
+  if (t.status !== 'running' || from === undefined || (await readPlaces(ctx, t)).firstEmpty >= t.planned) {
+    return publish(ctx, always);
+  }
   const entry: KindEntry = { p: Number(t.projectId), t: Number(t.workType.id), l: t.label, s: from, testId: t.id };
-  await setKind(ctx, entry);
+  await setKind(ctx, entry, always);
   const tip = keys.tip(t.projectId, t.workType.id);
   if ((await ctx.store.get(tip)) !== undefined) await ctx.store.delete(tip);
 }
 
 /** Makes `entry` the only entry for its kind, and publishes. */
-export async function setKind(ctx: Ctx, entry: KindEntry): Promise<void> {
+export async function setKind(ctx: Ctx, entry: KindEntry, always = true): Promise<void> {
   const kinds = (await ctx.store.get<KindEntry[]>(keys.kinds)) ?? [];
   const others = kinds.filter((k) => k.testId !== entry.testId && !(k.p === entry.p && k.t === entry.t));
   const same = kinds.find((k) => k.testId === entry.testId);
-  if (!same || same.s !== entry.s || same.l !== entry.l || others.length !== kinds.length - 1) {
-    await ctx.store.set(keys.kinds, [...others, entry]);
-  }
-  await publish(ctx);
+  const changed = !same || same.s !== entry.s || same.l !== entry.l || others.length !== kinds.length - 1;
+  if (changed) await ctx.store.set(keys.kinds, [...others, entry]);
+  await publish(ctx, always || changed);
 }
 
 /** Takes a test out of the app property: its lots are gone, or it has ended. */
@@ -130,10 +134,26 @@ export async function removeKind(ctx: Ctx, testId: string): Promise<void> {
   await publish(ctx);
 }
 
-/** Rewrites the app property from the record `kinds`. */
-export async function publish(ctx: Ctx): Promise<void> {
+/** Whether an entry still belongs in the app property: running with lots left, or a chosen way shown on new items. */
+async function belongsInKinds(ctx: Ctx, k: KindEntry): Promise<boolean> {
+  const t = await loadTest(ctx, k.testId);
+  if (!t) return false;
+  if (t.status === 'running') return (await readPlaces(ctx, t)).firstEmpty < t.planned;
+  const d = t.decision;
+  return t.status === 'ended' && d !== undefined && d.showOnNew && d.choice !== 'free' &&
+    (await ctx.store.get<string>(keys.tip(t.projectId, t.workType.id))) === t.id;
+}
+
+/**
+ * Checks the record `kinds` against the tests, drops what no longer belongs, and rewrites the app
+ * property: always, or with `always` false only when something was dropped.
+ */
+export async function publish(ctx: Ctx, always = true): Promise<void> {
   const kinds = (await ctx.store.get<KindEntry[]>(keys.kinds)) ?? [];
-  await ctx.jira.publishKinds(kinds.map(({ p, t, l, s }) => ({ p, t, l, s })));
+  const keep: KindEntry[] = [];
+  for (const k of kinds) if (await belongsInKinds(ctx, k)) keep.push(k);
+  if (keep.length !== kinds.length) await ctx.store.set(keys.kinds, keep);
+  if (always || keep.length !== kinds.length) await ctx.jira.publishKinds(keep.map(({ p, t, l, s }) => ({ p, t, l, s })));
 }
 
 /** The part of a test that may leave the server, built field by field. */

@@ -4,7 +4,7 @@
 
 Phase 0, task 2: first deploy and the ten checks. Seven of ten done (see `docs/VERIFIED.md`). Waiting for the owner on three: dark mode (check 4), MCP (check 6), a second account (check 8). The throwaway code lives on branch `phase0-checks` until those are done.
 
-Phase 1 (the rules) on branch `phase1-rules`, while the owner does checks 4, 6 and 8. Tasks 3 to 8 done. Gate 1: waiting for the owner's word after the final review.
+Phase 1 (the rules) on branch `phase1-rules`, while the owner does checks 4, 6 and 8. Tasks 3 to 8 done and reviewed (a fresh reviewer read the whole branch; four findings fixed, each with a test seen failing first). Gate 1: waiting for the owner's word.
 
 Test site: https://one-atlas-j1w7o.atlassian.net (free demo site, made with `forge site provision` on 21 December 2026, active, expires 21 March 2027).
 Code: https://github.com/varad-oss/try-both (private).
@@ -14,6 +14,7 @@ Code: https://github.com/varad-oss/try-both (private).
 | Task | Proof |
 |---|---|
 | 2. (in part) App registered in Developer Space "Try Both", deployed to development, installed on the test site | `docs/VERIFIED.md`: checks 1, 2, 3, 5, 7, 9, 10 pass; 4 partly |
+| Review of phase 1 | `test/service/review-fixes.test.ts`: 4 tests, each seen failing first. Fixed: a second start after the last lot put the panel back; writes landing after a stop moved the result; a kind that should go could stay in the app property; deleting a running test could leave records. Whole suite 133 passed, 8 runs in a row |
 | 8. From pieces to the answer (`src/core/settle.ts`, `src/service/results.ts`, `scripts/story.ts`) | `npx vitest run test/core/settle.test.ts test/service/results.test.ts`: 23 passed. Every one of the sample's 11 check steps comes out of the services with the engine's words, letter for letter. `npx tsx scripts/story.ts` prints the sample's story |
 | 7. The life of a piece (`src/service/life.ts`, `src/core/time.ts`) | `npx vitest run test/core/time.test.ts test/service/life.test.ts`: 16 passed, seen failing first. The hand-over comment names neither way nor its instruction. Work drawn at 17:00 and handed over at 07:00 gets no clock suggestion |
 | 6. The draw, leave out, put back (`src/service/pieces.ts`) | `npx vitest run test/service/draw.test.ts`: 14 passed. Hammer (`test/service/hammer.test.ts`): 3,000 rounds of 36 draws at once, and 1,000 rounds with draws dying after 0 to 4 writes, all pass. Starting the walk at the count instead made both fail at once; put back |

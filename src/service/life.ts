@@ -3,7 +3,7 @@ import { clockMinutes } from '../core/time';
 import { SAY } from '../core/words';
 import type { Item } from '../ports/jira';
 import { done, refuse, type Ctx, type Result } from './context';
-import { placeKeys, type ItemMark } from './places';
+import { placeKeys, undoIfGone, type ItemMark } from './places';
 import { loadTest } from './tests';
 
 const REASON = 200;
@@ -35,6 +35,7 @@ async function mine(ctx: Ctx, itemId: string): Promise<Result<Found>> {
 
 async function save(ctx: Ctx, t: Test, piece: Piece): Promise<Result<Piece>> {
   await ctx.store.set(placeKeys.piece(t.id, piece.n), piece);
+  if (await undoIfGone(ctx, t.id, [placeKeys.piece(t.id, piece.n)])) return refuse(SAY.notInTest);
   return done(piece);
 }
 
@@ -127,9 +128,10 @@ export async function answer(ctx: Ctx, itemId: string, a: { use: Use; minutes: n
   }
   const mineNow: Answer = { by: ctx.me, at: ctx.now(), use: a.use, minutes };
   const key = placeKeys.answer(t.id, piece.n);
-  if (await ctx.store.setNew(key, mineNow)) return done(null);
-  const before = await ctx.store.get<Answer>(key);
-  if (before?.by !== ctx.me) return refuse(SAY.answeredAlready);
-  await ctx.store.set(key, mineNow);
-  return done(null);
+  if (!(await ctx.store.setNew(key, mineNow))) {
+    const before = await ctx.store.get<Answer>(key);
+    if (before?.by !== ctx.me) return refuse(SAY.answeredAlready);
+    await ctx.store.set(key, mineNow);
+  }
+  return (await undoIfGone(ctx, t.id, [key])) ? refuse(SAY.notInTest) : done(null);
 }
