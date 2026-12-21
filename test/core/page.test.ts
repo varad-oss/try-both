@@ -105,6 +105,20 @@ describe('the view of a test', () => {
     expect(testView(runningTest).guesses).toEqual({ mine: 'A', count: 8 });
     expect(testView(sampleAt(40, 'ended')).guesses).toEqual({ mine: 'A', count: 8, totals: { A: 6, B: 2 } });
   });
+  it('orders sticks by finishing once the test has ended, oldest on top', () => {
+    const input = sampleAt(40, 'ended');
+    const days = new Map(sample.pieces.map((p) => [String(20000 + p.n), p.finishDay ?? 0]));
+    for (const w of ['A', 'B'] as const) {
+      const order = testView(input).lanes[w].sticks.map((s) => days.get(s.issueId!)!);
+      expect(order).toEqual([...order].sort((x, y) => x - y));
+    }
+  });
+  it('keeps the sample in finishing order while it plays, since its numbers are made up', () => {
+    const input = sampleAt(34, 'running', 32); input.test.sample = true;
+    const days = new Map(sample.pieces.map((p) => [String(20000 + p.n), p.finishDay ?? 0]));
+    const order = testView(input).lanes.A.sticks.map((s) => days.get(s.issueId!)!);
+    expect(order).toEqual([...order].sort((x, y) => x - y));
+  });
   it('names each stick by its item once the test has ended', () => {
     const ended = testView(sampleAt(40, 'ended'));
     expect(ended.lanes.A.sticks.every((s) => typeof s.issueId === 'string')).toBe(true);

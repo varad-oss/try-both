@@ -11,11 +11,14 @@ export const T0 = Date.UTC(2026, 10, 2, 9);
  * The sample team (made-up data) with its first n pieces drawn, read on the day after the last one.
  * Pieces after `doneUpTo` are still open. Used by the tests and by the page's fake bridge.
  */
+/** The last day on which one of the first n pieces finished. */
+const lastDay = (n: number) => Math.max(0, ...sample.pieces.filter((p) => p.n <= n).map((p) => p.finishDay ?? p.startDay));
+
 export function sampleAt(n: number, status: Test['status'] = 'running', doneUpTo = n): PageInput {
   const test: Test = {
     ...sample.test, id: 'tsample000001', projectId: '10001', workType: { id: '10042', name: 'Brief' }, label: '',
     status, seed: 'S'.repeat(32), createdBy: 'mina', createdAt: T0 - DAY, startedAt: T0,
-    ...(status === 'ended' && { ended: { at: T0 + 60 * DAY, how: 'complete' as const, finished: 0 } }),
+    ...(status === 'ended' && { ended: { at: T0 + (lastDay(n) + 1) * DAY, how: 'complete' as const, finished: 0 } }),
   };
   const pieces: Piece[] = [];
   const answers: (Answer | undefined)[] = [];

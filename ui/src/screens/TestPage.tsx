@@ -1,5 +1,6 @@
 import type { TestRow } from '../../../src/core/page';
 import { call } from '../bridge';
+import { Lanes, StickTable } from '../parts/Lanes';
 import { useLoad } from '../load';
 import { SAY, statusLine } from '../words';
 import { Failed, Loading } from './States';
@@ -25,6 +26,16 @@ export function TestPage({ row, onBack }: { row: TestRow; onBack?: () => void })
             <p>{[view.data.reading.detail, view.data.reading.why].filter((t) => t).join(' ')}</p>
           )}
         </div>
+      )}
+      {view.kind === 'ok' && (
+        <>
+          <Lanes lanes={view.data.lanes} ways={view.data.test.ways} one={view.data.test.one} many={view.data.test.many}
+            titles={view.data.titles ?? null} grow={view.data.test.sample === true} />
+          <details className="numbers">
+            <summary>See every {view.data.test.one} and the numbers</summary>
+            <StickTable lanes={view.data.lanes} ways={view.data.test.ways} one={view.data.test.one} titles={view.data.titles ?? null} />
+          </details>
+        </>
       )}
     </>
   );

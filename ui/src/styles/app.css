@@ -56,3 +56,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .top { flex-direction: column; align-items: flex-start; }
   .sentence { font-size: 22px; }
 }
+
+.numbers { margin-top: 24px; }
+.numbers summary { color: var(--link); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; width: max-content; }

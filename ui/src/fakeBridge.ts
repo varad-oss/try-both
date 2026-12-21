@@ -1,6 +1,7 @@
 import type { PageFunction, PageFunctions, Reply } from '../../src/core/functions';
 import { testView, type PageInput, type TestRow } from '../../src/core/page';
 import { sampleAt } from '../../test/sample/sample-at';
+import sample from '../../test/sample/sample-team.json';
 
 /**
  * Stands in for the server while developing. Serves the sample team (made-up data) through the real
@@ -47,7 +48,11 @@ export async function call<K extends PageFunction>(name: K, payload: PageFunctio
     listTests: () => ({ ok: true, data: { tests: all.map(row), may: show === 'cannot-manage' ? { manage: false, create: false } : { manage: true, create: true } } }),
     getTest: () => {
       const found = all.find((i) => i.test.id === (payload as { testId?: string }).testId);
-      return found ? { ok: true, data: testView(found) } : { ok: false, say: 'This test no longer exists.' };
+      if (!found) return { ok: false, say: 'This test no longer exists.' };
+      const view = testView(found);
+      // As the server does: titles only once the test has ended. The sample's titles are made up.
+      if (found.test.status === 'ended') view.titles = Object.fromEntries(sample.pieces.map((p) => [String(20000 + p.n), p.title]));
+      return { ok: true, data: view };
     },
     getRev: () => ({ ok: true, data: 7 }),
   };

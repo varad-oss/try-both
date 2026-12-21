@@ -29,6 +29,8 @@ export interface TestView {
   guesses: { mine: Way | 'skipped' | null; count: number; totals?: Record<Way, number> };
   open: Omit<Open, 'maker'>[];
   rev: number;
+  /** Titles of the sticks' items, read as the viewer, once the test has ended or in the sample. Items they may not open are left out. */
+  titles?: Record<string, string>;
 }
 
 /** One line in the list of a project's tests. */
@@ -142,9 +144,10 @@ export function testView(i: PageInput): TestView {
   const lane = (w: Way): Lane => {
     const sticks = s.pieces
       .filter((p) => p.way === w && p.state === 'finished')
+      .sort((x, y) => (x.answeredAt ?? 0) - (y.answeredAt ?? 0))
       .map((p): Stick => ({ expected: p.expected, making: p.making ?? 0, fixing: p.fixing ?? 0, use: p.use ?? 'asis', ...(named && { issueId: p.issueId }) }));
     // While it runs, the order of finishing would show which lane the newest piece went to.
-    if (!over) sticks.sort((x, y) => x.making + x.fixing - (y.making + y.fixing) || x.expected - y.expected);
+    if (!named) sticks.sort((x, y) => x.making + x.fixing - (y.making + y.fixing) || x.expected - y.expected);
     const avg = s.analysis.average[w];
     return { asIs: sticks.filter((x) => x.use === 'asis').length, count: s.analysis.finished[w], average: avg.total, making: avg.making, fixing: avg.fixing, sticks };
   };

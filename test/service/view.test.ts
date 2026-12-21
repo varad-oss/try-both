@@ -3,6 +3,7 @@ import { getTest, listTests } from '../../src/service/page';
 import { guess } from '../../src/service/guesses';
 import { draw } from '../../src/service/pieces';
 import { stopTest } from '../../src/service/results';
+import { answer, handOver } from '../../src/service/life';
 import { good, world } from '../helpers';
 
 it('shows a test only from its own project', async () => {
@@ -52,4 +53,18 @@ it('lists the project’s tests with their status and kept sentence, and nothing
   expect(typeof byId[t.id]!.sentence).toBe('string');
   expect(JSON.stringify(r.data)).not.toMatch(/seed|ravi|createdBy/);
   expect(await listTests(w.as('ravi'), '10002')).toMatchObject({ ok: true, data: { tests: [] } });
+});
+
+it('names the sticks only once the test has ended, and only what this person may open', async () => {
+  const w = world(); const t = await w.running(good);
+  const [a, b] = await w.drawMany(2);
+  for (const p of [a!, b!]) {
+    await handOver(w.as('ravi'), p.issueId, w.hand('asha', 30));
+    await answer(w.as('asha'), p.issueId, { use: 'asis', minutes: 0 });
+  }
+  const view = async () => { const r = await getTest(w.as('mina'), '10001', t.id); if (!r.ok) throw new Error(r.say); return r.data; };
+  expect((await view()).titles).toBeUndefined();
+  await stopTest(w.as('owner'), t.id);
+  w.jira.hide(b!.issueId, 'mina');
+  expect((await view()).titles).toEqual({ [a!.issueId]: `Item ${a!.issueKey}` });
 });

@@ -14,6 +14,8 @@ export interface SettledPiece {
   use?: Use;
   /** Minutes the clock showed between draw and hand-over, when it could tell. */
   clock?: number;
+  /** When the answer came, for finished pieces: the order of finishing. */
+  answeredAt?: number;
   otherWay: boolean;
   state: 'finished' | 'open' | 'missing';
 }
@@ -45,18 +47,18 @@ export function summarise(t: Test, pieces: readonly Piece[], answers: readonly (
     closed: s.closed,
     judgement,
     analysis,
-    pieces: pieces.filter((p) => p.drawnAt <= (t.ended?.at ?? Infinity)).map((p) => settledPiece(p, finished.get(rowId(p.n)), missing.has(rowId(p.n)))),
+    pieces: pieces.flatMap((p, i) => (p.drawnAt <= (t.ended?.at ?? Infinity) ? [settledPiece(p, finished.get(rowId(p.n)), missing.has(rowId(p.n)), answers[i]?.at)] : [])),
     progress: { finished: s.rows.length, open: s.open.length, missing: s.missing.length, toDraw: Math.max(0, t.planned - s.drawn) },
     open: s.open,
     leftOut,
   };
 }
 
-function settledPiece(p: Piece, row: { making: number; fixing: number; use: Use } | undefined, missing: boolean): SettledPiece {
+function settledPiece(p: Piece, row: { making: number; fixing: number; use: Use } | undefined, missing: boolean, answeredAt: number | undefined): SettledPiece {
   const base = { n: p.n, issueId: p.issueId, issueKey: p.issueKey, way: p.way, expected: p.expected, otherWay: p.otherWay !== undefined };
   if (row) {
     const clock = p.handed?.clock;
-    return { ...base, making: row.making, fixing: row.fixing, use: row.use, ...(typeof clock === 'number' && { clock }), state: 'finished' };
+    return { ...base, making: row.making, fixing: row.fixing, use: row.use, ...(typeof clock === 'number' && { clock }), ...(answeredAt !== undefined && { answeredAt }), state: 'finished' };
   }
   return { ...base, state: missing ? 'missing' : 'open' };
 }

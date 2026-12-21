@@ -81,7 +81,13 @@ export async function getTest(ctx: Ctx, projectId: string, testId: unknown): Pro
     coverage: await coverage(ctx, t, s),
     me: ctx.me,
   };
-  return done(testView(input));
+  const view = testView(input);
+  // A title in a lane tells which way its item drew, so titles come only once that is no secret.
+  if (input.test.status === 'ended' || input.test.sample) {
+    const ids = [...view.lanes.A.sticks, ...view.lanes.B.sticks].flatMap((st) => (st.issueId ? [st.issueId] : []));
+    view.titles = ids.length > 0 ? await ctx.jira.titles(ids) : {};
+  }
+  return done(view);
 }
 
 /** This person's own guess, and how many named a way. The split is passed on only once the test has ended. */
