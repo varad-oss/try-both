@@ -2,7 +2,9 @@
 
 ## Now
 
-Phase 0, task 2: first deploy and the ten checks.
+Phase 0, task 2: first deploy and the ten checks. Seven of ten done (see `docs/VERIFIED.md`). Waiting for the owner on three: dark mode (check 4), MCP (check 6), a second account (check 8). The throwaway code lives on branch `phase0-checks` until those are done.
+
+Phase 1 (the rules) on branch `phase1-rules`, while the owner does checks 4, 6 and 8. Task 3 done; task 4 next.
 
 Test site: https://one-atlas-j1w7o.atlassian.net (free demo site, made with `forge site provision` on 21 December 2026, active, expires 21 March 2027).
 Code: https://github.com/varad-oss/try-both (private).
@@ -11,6 +13,8 @@ Code: https://github.com/varad-oss/try-both (private).
 
 | Task | Proof |
 |---|---|
+| 2. (in part) App registered in Developer Space "Try Both", deployed to development, installed on the test site | `docs/VERIFIED.md`: checks 1, 2, 3, 5, 7, 9, 10 pass; 4 partly |
+| 3. Model and input checks (`src/core/model.ts`) | `npx vitest run test/core/model.test.ts`: 19 passed, seen failing first (module missing). Types clean |
 | 1. Repository with a working engine | `npx vitest run`: 33 passed. `npx tsc --noEmit`: clean. `speakFrom: 4` made 5 tests fail; put back. `src/engine` equals `reference/engine` apart from import paths (checked with diff) |
 
 ## Open
@@ -35,6 +39,12 @@ Raised in the first message, not answered yet. None is built. Ask again when its
 2. **Leave-outs and predictable lots.** Blocks of 4 or 6 let a frequent maker sometimes guess the next lot and leave a piece out before the draw. Proposal: a careful line in "How sure is this?" when many are left out. Due: task 12. Needs a test first.
 
 ## Decisions taken
+
+- Runtime `nodejs26.x` (Atlassian's recommendation today), not `nodejs24.x` from the reference manifest.
+- `tsconfig.json` has no `noEmit`, because Forge's bundler reads it; type checks run `npx tsc --noEmit`. Output would go to `build/` (ignored).
+- Development packages added: `vite` (page build, named in the plan's stack), `@types/react@18` (matches React 18 that `@forge/react` uses). Runtime packages: `@forge/api`, `@forge/kvs`, `@forge/resolver`, `@forge/react`, `@forge/bridge`, `react`, all allowed by the plan.
+- Test space on the site: "Try Both checks", key TB, team-managed, made by Claude for the checks.
+- From check 2: the store's refusal code is `KEY_CONFLICT`. From check 4: open our own items with `router.navigate`, not `router.open`.
 
 - The blueprint arrived as a zip; unpacked into `try-both/`, which is the repository.
 - Machine: macOS 27.2.1 arm64, Node 26.15.1 (upgraded by the owner from 26.11.0, below the 26.12.1 floor), npm 11.21.3, Forge CLI 16.2.0, git 2.55.
