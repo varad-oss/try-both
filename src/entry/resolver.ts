@@ -92,6 +92,12 @@ export function handlers(ctxFor: (me: string) => Ctx): Table {
   return { ctxFor, fns: new Map(FUNCTIONS) };
 }
 
+/** For the developer's log: what failed, cut short. Holds no payload and no stored record. */
+export const describe = (e: unknown): string => {
+  const err = e as { name?: unknown; code?: unknown; message?: unknown };
+  return `${String(err?.name)} ${String(err?.code ?? '')} ${String(err?.message ?? '')}`.slice(0, 300);
+};
+
 export const isConsent = (e: unknown): boolean =>
   e instanceof Error && (e.name === 'NEEDS_AUTHENTICATION_ERR' || e.message.includes('NEEDS_AUTHENTICATION_ERR'));
 
@@ -111,7 +117,7 @@ export async function call(table: Table, name: string, req: Req): Promise<Result
     return await fn(table.ctxFor(me), input);
   } catch (e) {
     if (isConsent(e)) throw e;
-    console.error(`Try Both: ${name} failed (${e instanceof Error ? e.name : 'unknown'})`);
+    console.error(`Try Both: ${name} failed`, describe(e));
     return refuse(SAY.failed);
   }
 }

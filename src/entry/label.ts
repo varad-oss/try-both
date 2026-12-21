@@ -1,7 +1,7 @@
 import { label } from '../core/panel';
 import type { Ctx } from '../service/context';
 import { getPanel } from '../service/panel';
-import { isConsent } from './resolver';
+import { describe, isConsent } from './resolver';
 
 interface LabelPayload { extension?: { issue?: { id?: string | number } } }
 interface LabelContext { principal?: { accountId?: string }; accountId?: string; timezone?: string }
@@ -18,7 +18,7 @@ export async function panelLabel(ctxFor: (me: string) => Ctx, payload: LabelPayl
     return l ? { status: { type: 'lozenge', value: { label: l.text, type: l.type } } } : {};
   } catch (e) {
     if (isConsent(e)) throw e;
-    console.error(`Try Both: label failed (${e instanceof Error ? e.name : 'unknown'})`);
+    console.error('Try Both: label failed', describe(e));
     return {};
   }
 }
