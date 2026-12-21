@@ -4,7 +4,8 @@ import { LATE_DAYS, SETTLED_DAYS } from './time';
 
 const DAY = 86_400_000;
 
-export interface Open { issueKey: string; since: number; waitingFor: 'maker' | 'next' }
+/** `maker` stays on the server: the page shows an open piece only to its maker while the test runs. */
+export interface Open { issueKey: string; since: number; waitingFor: 'maker' | 'next'; maker: string }
 export interface Settled { rows: Finished[]; missing: Missing[]; open: Open[]; closed: boolean; drawn: number }
 
 /** The engine's ID for a piece: its place, four digits, so the order is stable. */
@@ -45,7 +46,7 @@ export function settle(test: Test, pieces: readonly Piece[], answers: readonly (
       const age = now - p.drawnAt;
       if (age > LATE_DAYS * DAY) missing.push(lost);
       if (age > SETTLED_DAYS * DAY) settled++;
-      open.push(p.handed ? { issueKey: p.issueKey, since: p.handed.at, waitingFor: 'next' } : { issueKey: p.issueKey, since: p.drawnAt, waitingFor: 'maker' });
+      open.push(p.handed ? { issueKey: p.issueKey, since: p.handed.at, waitingFor: 'next', maker: p.maker } : { issueKey: p.issueKey, since: p.drawnAt, waitingFor: 'maker', maker: p.maker });
     }
   });
   const closed = test.status === 'ended' || (drawn >= test.planned && settled === drawn);

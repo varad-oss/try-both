@@ -12,15 +12,15 @@ const names = { A: sample.test.ways.A.name, B: sample.test.ways.B.name };
 function factsWith(changes: Partial<CheckFacts>): CheckFacts {
   return {
     one: 'brief', many: 'briefs', names, ended: true,
-    finished: 40, missing: 0, verdict: 'probably', otherWay: 0, restsOn: null,
+    finished: 40, missing: 0, drawn: 40, leftOut: 0, verdict: 'probably', otherWay: 0, restsOn: null,
     clock: { A: { short: 2, of: 20 }, B: { short: 3, of: 20 } },
     coverage: { through: 40, done: 40 },
     ...changes,
   };
 }
 
-/** The sample team (made-up data) with its first n pieces drawn, read on the day after the last one. */
-function sampleAt(n: number, status: Test['status'] = 'running'): PageInput {
+/** The sample team (made-up data) with its first n pieces drawn, read on the day after the last one. Pieces after `doneUpTo` are still open. */
+function sampleAt(n: number, status: Test['status'] = 'running', doneUpTo = n): PageInput {
   const test: Test = {
     ...sample.test, id: 'tsample000001', projectId: '10001', workType: { id: '10042', name: 'Brief' }, label: '',
     status, seed: 'S'.repeat(32), createdBy: 'mina', createdAt: T0 - DAY, startedAt: T0,
@@ -33,7 +33,7 @@ function sampleAt(n: number, status: Test['status'] = 'running'): PageInput {
     const piece: Piece = { n: sp.n - 1, issueId: String(20000 + sp.n), issueKey: `MKT-${sp.n}`, way: sp.way as 'A' | 'B', maker: sp.maker, expected: sp.expected, drawnAt };
     if (sp.otherWay) piece.otherWay = 'Sample';
     if (sp.cancelled) piece.cancelled = drawnAt + 1;
-    else if (sp.finishDay !== null) piece.handed = { at: T0 + sp.finishDay * DAY, minutes: sp.making, clock: null, to: sp.next };
+    else if (sp.finishDay !== null && sp.n <= doneUpTo) piece.handed = { at: T0 + sp.finishDay * DAY, minutes: sp.making, clock: null, to: sp.next };
     pieces.push(piece);
     answers.push(piece.handed ? { by: sp.next, at: piece.handed.at, use: sp.use as Answer['use'], minutes: sp.fixing } : undefined);
   }
@@ -44,6 +44,7 @@ function sampleAt(n: number, status: Test['status'] = 'running'): PageInput {
     may: { manage: true, create: true },
     guesses: { mine: 'A', count: 8, totals: sample.guesses },
     coverage: { through: 30, done: 32 },
+    me: 'nobody',
   };
 }
 const runningTest = sampleAt(32);
@@ -85,6 +86,14 @@ describe('How sure is this?', () => {
     expect(checkLines(factsWith({ otherWay: 3 }))).toContainEqual({ good: false, text: '3 briefs were done another way. They still count for the way they drew.' });
     expect(checkLines(factsWith({}))).toContainEqual({ good: true, text: 'Every brief was done the way it drew.' });
   });
+  it.each([
+    [0, 40, true, 'No brief was left out before its draw.'],
+    [1, 40, true, '1 brief was left out before its draw.'],
+    [2, 40, true, '2 briefs were left out before their draw.'],
+    [12, 40, false, '12 briefs were left out before their draw. If people chose which ones, the ways may have had different work.'],
+  ])('%i left out of %i drawn', (leftOut, drawn, good, text) => {
+    expect(checkLines(factsWith({ leftOut, drawn }))).toContainEqual({ good, text });
+  });
   it('leaves out the coverage line when Jira could not count', () => {
     expect(checkLines(factsWith({ coverage: null })).some((l) => l.text.includes('since the start'))).toBe(false);
   });
@@ -97,6 +106,27 @@ describe('the view of a test', () => {
     const sticks = [...testView(runningTest).lanes.A.sticks, ...testView(runningTest).lanes.B.sticks];
     expect(sticks).toHaveLength(31);
     for (const s of sticks) expect(Object.keys(s).sort()).toEqual(['expected', 'fixing', 'making', 'use']);
+  });
+  it('shows an open piece only to its maker while the test runs, and every open piece once it has ended', () => {
+    const half = sampleAt(32, 'running', 24);
+    const mine = { ...half, me: 'ravi' };
+    const keysOf = (open: { issueKey: string }[]) => open.map((o) => o.issueKey);
+    const ravis = half.summary.open.filter((o) => o.maker === 'ravi');
+    expect(ravis.length).toBeGreaterThan(0);
+    expect(ravis.length).toBeLessThan(half.summary.open.length);
+    expect(keysOf(testView(mine).open)).toEqual(keysOf(ravis));
+    expect(testView(half).open).toEqual([]);
+    expect(testView(half).progress.open).toBe(half.summary.open.length);
+    for (const o of testView(mine).open) expect(Object.keys(o).sort()).toEqual(['issueKey', 'since', 'waitingFor']);
+    const ended = sampleAt(32, 'ended', 24);
+    expect(ended.summary.open.length).toBeGreaterThan(0);
+    expect(testView(ended).open).toHaveLength(ended.summary.open.length);
+  });
+  it('orders sticks by length while the test runs, so the newest cannot be told apart', () => {
+    for (const w of ['A', 'B'] as const) {
+      const lengths = testView(runningTest).lanes[w].sticks.map((s) => s.making + s.fixing);
+      expect(lengths).toEqual([...lengths].sort((x, y) => x - y));
+    }
   });
   it('passes the engine’s words on untouched', () => {
     expect(testView(runningTest).reading).toMatchObject(pick(runningTest.summary.judgement, ['sentence', 'detail', 'why', 'verdict', 'canStop', 'final']));

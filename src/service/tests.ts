@@ -13,6 +13,8 @@ export const keys = {
   kind: (projectId: string, workTypeId: string) => `kind:${projectId}:${workTypeId}`,
   tip: (projectId: string, workTypeId: string) => `tip:${projectId}:${workTypeId}`,
   kinds: 'kinds',
+  /** One per item left out of a test. Counted for "How sure is this?" only; it decides nothing. */
+  out: (testId: string, issueId: string) => `out:${testId}:${issueId}`,
 };
 
 const TEST_ID = /^t[0-9a-z]{12}$/;

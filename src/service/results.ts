@@ -18,7 +18,9 @@ export async function rebuild(ctx: Ctx, testId: string): Promise<Summary> {
   const t = await loadTest(ctx, testId);
   if (!t) throw new Error(`No test ${testId}`);
   const { pieces, answers } = await readAll(ctx, t);
-  const { closed, ...sum } = summarise(t, pieces, answers, ctx.now());
+  // Listing here only counts leave-outs for a sentence; it decides nothing. It may lag a few seconds.
+  const leftOut = (await ctx.store.list(`out:${t.id}:`)).length;
+  const { closed, ...sum } = summarise(t, pieces, answers, ctx.now(), leftOut);
 
   if (t.status === 'running' && closed && (await loadTest(ctx, testId))?.status === 'running') {
     t.status = 'ended';
@@ -161,6 +163,7 @@ async function sweep(ctx: Ctx, t: Test): Promise<void> {
   // a left-out mark it misses points at a test that no longer exists, which reads as "not in a test".
   for (const { key, value } of await ctx.store.list<ItemMark>('item:')) if (value.testId === t.id) keysToGo.add(key);
   for (const { key } of await ctx.store.list(`guess:${t.id}:`)) keysToGo.add(key);
+  for (const { key } of await ctx.store.list(`out:${t.id}:`)) keysToGo.add(key);
   for (const key of keysToGo) await ctx.store.delete(key);
   // The item property keeps the panel on drawn items; with the test gone it would show an empty panel.
   for (const p of seen) if (p) await ctx.jira.unmarkDrawn(p.issueId);

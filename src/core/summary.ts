@@ -25,8 +25,10 @@ export interface Summary {
   analysis: Analysis;
   pieces: SettledPiece[];
   progress: { finished: number; open: number; missing: number; toDraw: number };
-  /** Pieces still waiting, by item key. No way and no person. */
+  /** Pieces still waiting, by item key, with their maker. Never sent as it is. */
   open: Open[];
+  /** Items left out of the test before their draw. */
+  leftOut: number;
 }
 
 export function wordsOf(t: Test, closed: boolean): TestWords {
@@ -34,7 +36,7 @@ export function wordsOf(t: Test, closed: boolean): TestWords {
 }
 
 /** Settles the pieces by their dates and asks the engine. Pure: the caller keeps the result. */
-export function summarise(t: Test, pieces: readonly Piece[], answers: readonly (Answer | undefined)[], now: number): Omit<Summary, 'rev' | 'at'> & { closed: boolean } {
+export function summarise(t: Test, pieces: readonly Piece[], answers: readonly (Answer | undefined)[], now: number, leftOut = 0): Omit<Summary, 'rev' | 'at'> & { closed: boolean } {
   const s = settle(t, pieces, answers, t.ended?.at ?? now);
   const { analysis, ...judgement } = judge(s.rows, s.missing, wordsOf(t, s.closed));
   const finished = new Map(s.rows.map((r) => [r.id, r]));
@@ -46,6 +48,7 @@ export function summarise(t: Test, pieces: readonly Piece[], answers: readonly (
     pieces: pieces.filter((p) => p.drawnAt <= (t.ended?.at ?? Infinity)).map((p) => settledPiece(p, finished.get(rowId(p.n)), missing.has(rowId(p.n)))),
     progress: { finished: s.rows.length, open: s.open.length, missing: s.missing.length, toDraw: Math.max(0, t.planned - s.drawn) },
     open: s.open,
+    leftOut,
   };
 }
 

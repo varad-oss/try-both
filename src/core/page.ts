@@ -27,7 +27,7 @@ export interface TestView {
   checks: { good: boolean; text: string }[];
   /** `totals` only once the test has ended. */
   guesses: { mine: Way | 'skipped' | null; count: number; totals?: Record<Way, number> };
-  open: Open[];
+  open: Omit<Open, 'maker'>[];
   rev: number;
 }
 
@@ -38,6 +38,8 @@ export interface PageInput {
   guesses: { mine: Way | 'skipped' | null; count: number; totals: Record<Way, number> };
   /** Items of this kind finished in Jira since the start, and how many of them went through the test. null when Jira could not count. */
   coverage: { through: number; done: number } | null;
+  /** Who is looking. Used only to show them their own open pieces; never sent back. */
+  me: string;
 }
 
 /** What "How sure is this?" is about. Counts of pieces, never people. */
@@ -48,6 +50,9 @@ export interface CheckFacts {
   ended: boolean;
   finished: number;
   missing: number;
+  /** Pieces that drew a way, and items left out before their draw. */
+  drawn: number;
+  leftOut: number;
   verdict: Verdict;
   otherWay: number;
   /** The item key the answer rests on, or null. Shown only once the test has ended. */
@@ -62,6 +67,9 @@ const SHORT = 0.8;
 const CLOCK_MIN = 5;
 const CLOCK_GAP = 0.3;
 const COVERED = 0.8;
+/** More than this share left out, and at least LEFT_MIN of them, gets the careful line. */
+const LEFT_SHARE = 0.1;
+const LEFT_MIN = 3;
 
 /** The lines of "How sure is this?" (document 01), each in its good or its careful version. */
 export function checkLines(f: CheckFacts): { good: boolean; text: string }[] {
@@ -82,6 +90,13 @@ export function checkLines(f: CheckFacts): { good: boolean; text: string }[] {
   else if (f.otherWay / Math.max(1, f.finished) > 0.25) lines.push({ good: false, text: 'Many were done another way, so the real difference may be bigger than it looks.' });
   else if (f.otherWay === 1) lines.push({ good: false, text: `1 ${f.one} was done another way. It still counts for the way it drew.` });
   else lines.push({ good: false, text: `${of(f.otherWay)} were done another way. They still count for the way they drew.` });
+
+  if (f.leftOut === 0) lines.push({ good: true, text: `No ${f.one} was left out before its draw.` });
+  else {
+    const text = f.leftOut === 1 ? `1 ${f.one} was left out before its draw.` : `${of(f.leftOut)} were left out before their draw.`;
+    const careful = f.leftOut >= LEFT_MIN && f.leftOut / (f.leftOut + f.drawn) > LEFT_SHARE;
+    lines.push(careful ? { good: false, text: `${text} If people chose which ones, the ways may have had different work.` } : { good: true, text });
+  }
 
   if (named) {
     if (f.restsOn === null) lines.push({ good: true, text: `No single ${f.one} decides the answer.` });
@@ -114,6 +129,8 @@ export function testView(i: PageInput): TestView {
     const sticks = s.pieces
       .filter((p) => p.way === w && p.state === 'finished')
       .map((p): Stick => ({ expected: p.expected, making: p.making ?? 0, fixing: p.fixing ?? 0, use: p.use ?? 'asis', ...(named && { issueId: p.issueId }) }));
+    // While it runs, the order of finishing would show which lane the newest piece went to.
+    if (!over) sticks.sort((x, y) => x.making + x.fixing - (y.making + y.fixing) || x.expected - y.expected);
     const avg = s.analysis.average[w];
     return { asIs: sticks.filter((x) => x.use === 'asis').length, count: s.analysis.finished[w], average: avg.total, making: avg.making, fixing: avg.fixing, sticks };
   };
@@ -141,11 +158,13 @@ export function testView(i: PageInput): TestView {
     checks: checkLines({
       one: t.one, many: t.many, names: { A: t.ways.A.name, B: t.ways.B.name }, ended: over,
       finished: s.progress.finished, missing: s.progress.missing, verdict: j.verdict,
+      drawn: s.pieces.length, leftOut: s.leftOut,
       otherWay: s.pieces.filter((p) => p.otherWay).length,
       restsOn: rests, clock: { A: clock('A'), B: clock('B') }, coverage: i.coverage,
     }),
     guesses: { mine: i.guesses.mine, count: i.guesses.count, ...(over && { totals: { A: i.guesses.totals.A, B: i.guesses.totals.B } }) },
-    open: s.open.map((o) => ({ issueKey: o.issueKey, since: o.since, waitingFor: o.waitingFor })),
+    // While it runs, an open key seen by all would leave the list as its stick lands in a lane.
+    open: s.open.filter((o) => over || o.maker === i.me).map((o) => ({ issueKey: o.issueKey, since: o.since, waitingFor: o.waitingFor })),
     rev: s.rev,
   };
 }

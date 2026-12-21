@@ -30,7 +30,7 @@ describe('settle', () => {
     expect(s.missing.map((m) => m.id)).toEqual(['0001', '0002', '0003']);
     expect(s.open.at(-1)!.waitingFor).toBe('next');
     expect(s.open.at(-1)!.since).toBe(now - 3 * DAY);
-    expect(s.open[0]).toEqual({ issueKey: 'MKT-0', since: now - DAY, waitingFor: 'maker' });
+    expect(s.open[0]).toMatchObject({ issueKey: 'MKT-0', since: now - DAY, waitingFor: 'maker' });
     expect(s.rows).toEqual([]);
   });
   it('is over when the last lot is settled, and not before', () => {

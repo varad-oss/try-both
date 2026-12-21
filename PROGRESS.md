@@ -45,12 +45,12 @@ Code: https://github.com/varad-oss/try-both (private).
 
 ## Proposals waiting for the owner
 
-Raised in the first message, not answered yet. None is built. Ask again when its phase comes.
-
-1. **Live page may give the way away (rule 3).** While a test runs, a watcher sees an item leave the open list and a stick appear in one lane within 10 seconds. Proposal: open item keys only to their maker; sticks sorted by length, not finishing order, while running; no single-stick animation while running. Due: phase 3, tasks 12 and 16.
-2. **Leave-outs and predictable lots.** Blocks of 4 or 6 let a frequent maker sometimes guess the next lot and leave a piece out before the draw. Proposal: a careful line in "How sure is this?" when many are left out. Due: task 12. Needs a test first.
+None. Both earlier proposals were accepted on 21 December ("yes to both") and are built (see Decisions).
 
 ## Decisions taken
+
+- Proposal 1 (accepted): while a test runs the page shows an open piece's key only to its maker, and sticks sorted by length, not by finishing order. The UI must not animate a single new stick while a test runs (task 14/16). Known small risk left: a watcher who sees a lane count rise and, at the same moment, one item move to Done in Jira could still guess that item's way. Batching lane updates would close it but make the page feel stale; not done. For the phase 3 review.
+- Proposal 2 (accepted): "How sure is this?" gains a line about items left out before their draw: "No brief was left out before its draw." / "2 briefs were left out before their draw." (good) / careful when at least 3 and more than 1 in 10 of drawn plus left out: "12 briefs were left out before their draw. If people chose which ones, the ways may have had different work." Each leave-out writes `out:{testId}:{issueId}`; putting back deletes it; the summary counts them with a prefix listing, which only feeds that sentence and decides nothing.
 
 - Task 12: the line about one deciding piece shows only when a way is named; with no way named it would say nothing useful. Several pieces done another way read "3 briefs were done another way. They still count for the way they drew." (doc 01 gives only the one-piece wording). The coverage line is left out when Jira could not count. The deciding piece is named as "…rests on one brief, MKT-12." once the test has ended.
 
