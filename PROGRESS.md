@@ -46,6 +46,16 @@ Raised in the first message, not answered yet. None is built. Ask again when its
 
 ## Decisions taken
 
+- Phase 1 rulings (full list in the phase 1 report, 21 December):
+  - Each way needs a short instruction. The names for one piece and several pieces ("brief", "briefs") are up to 30 characters. A label is at most 255 characters.
+  - A kind's claim held by a test that is still a draft counts as in the way. Only an ended or deleted test gives its claim up.
+  - The draw returns the piece to whoever asks. The views (tasks 9, 12) must hide the way from everyone but the maker. Tasks 9 and 10 must add a guard test that no answer from the server holds the seed, the coming lots, or another person's way while a test runs.
+  - The resolver (task 10) must rebuild the summary after every change that succeeds.
+  - Cancel only before hand-over. Taking a piece over keeps its place and way. Only the person who gave an answer may correct it. A hand-over needs a next person who can open the item.
+  - A stopped test counts pieces still open at the end as missing only if they were already late. Nothing dated after the end counts.
+  - After a test is deleted, its items keep their issue property: tasks 10 and 11 must handle a panel whose test is gone.
+- Deferred small points from the review: concurrent writes to one piece can drop a field; put back does not compare before deleting; two rebuilds can write the same rev; an emoji counts as two characters; the work type name comes from the input; editing a draft that holds a claim; three wordings. Pick up in tasks 9 to 11.
+
 - Runtime `nodejs26.x` (Atlassian's recommendation today), not `nodejs24.x` from the reference manifest.
 - `tsconfig.json` has no `noEmit`, because Forge's bundler reads it; type checks run `npx tsc --noEmit`. Output would go to `build/` (ignored).
 - Development packages added: `vite` (page build, named in the plan's stack), `@types/react@18` (matches React 18 that `@forge/react` uses). Runtime packages: `@forge/api`, `@forge/kvs`, `@forge/resolver`, `@forge/react`, `@forge/bridge`, `react`, all allowed by the plan.
