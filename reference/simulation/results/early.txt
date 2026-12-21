@@ -1,0 +1,7 @@
+Looking after every finished piece and stopping at the first offer. 600 made-up teams per row.
+planned 40, ordinary teams: offers to stop early in 13.5%, after 28 pieces on average; right 100.0%
+planned 40, real differences half as big: offers to stop early in 5.7%, after 29 pieces on average; right 94.1%
+planned 40, no difference at all: offers to stop early in 1.5%, after 33 pieces on average; right does not apply
+planned 80, ordinary teams: offers to stop early in 33.3%, after 45 pieces on average; right 99.0%
+planned 80, real differences half as big: offers to stop early in 16.0%, after 48 pieces on average; right 93.8%
+planned 80, no difference at all: offers to stop early in 3.8%, after 52 pieces on average; right does not apply

@@ -1,0 +1,9 @@
+If people report less time than they spent on the way they like. No real difference. 800 made-up teams per row.
+40 pieces, 0% too little for B: names B   21.0%, names A   22.3%
+40 pieces, 10% too little for B: names B   37.5%, names A   11.8%
+40 pieces, 20% too little for B: names B   53.6%, names A    4.6%
+40 pieces, 30% too little for B: names B   74.5%, names A    1.5%
+80 pieces, 0% too little for B: names B   23.3%, names A   21.5%
+80 pieces, 10% too little for B: names B   47.6%, names A    8.4%
+80 pieces, 20% too little for B: names B   69.3%, names A    2.4%
+80 pieces, 30% too little for B: names B   89.5%, names A    0.1%

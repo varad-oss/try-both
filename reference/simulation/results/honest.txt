@@ -1,0 +1,63 @@
+How often the named way really was better. 1000 made-up teams per row group, tests of 24, 40 and 80 pieces.
+
+ordinary teams. The stated range held the truth 87.7% of the time.
+  says "about 3 in 4"      right   77.0%   (479 tests)
+  says "about 8 in 10"     right   90.5%   (453 tests)
+  says "about 9 in 10"     right   95.9%   (606 tests)
+  says "about 19 in 20"    right   99.6%   (456 tests)
+  names no winner: too-close 33.5%
+
+real differences half as big. The stated range held the truth 90.7% of the time.
+  says "about 3 in 4"      right   70.7%   (605 tests)
+  says "about 8 in 10"     right   79.0%   (419 tests)
+  says "about 9 in 10"     right   90.2%   (427 tests)
+  says "about 19 in 20"    right   97.7%   (175 tests)
+  names no winner: too-close 45.7%, no-difference 0.1%
+
+one way is more of a gamble. The stated range held the truth 84.4% of the time.
+  says "about 3 in 4"      right   78.4%   (486 tests)
+  says "about 8 in 10"     right   87.8%   (467 tests)
+  says "about 9 in 10"     right   95.0%   (585 tests)
+  says "about 19 in 20"    right   98.5%   (330 tests)
+  names no winner: too-close 37.7%
+
+one way has rare disasters. The stated range held the truth 79.6% of the time.
+  says "about 3 in 4"      right   70.9%   (495 tests)
+  says "about 8 in 10"     right   80.3%   (463 tests)
+  says "about 9 in 10"     right   86.0%   (615 tests)
+  says "about 19 in 20"    right   94.8%   (387 tests)
+  names no winner: too-close 34.7%
+
+extreme pieces are common. The stated range held the truth 83.2% of the time.
+  says "about 3 in 4"      right   74.6%   (457 tests)
+  says "about 8 in 10"     right   82.2%   (381 tests)
+  says "about 9 in 10"     right   93.5%   (626 tests)
+  says "about 19 in 20"    right   99.0%   (525 tests)
+  names no winner: too-close 33.7%, no-difference 0.0%
+
+people differ a lot. The stated range held the truth 82.7% of the time.
+  says "about 3 in 4"      right   76.8%   (492 tests)
+  says "about 8 in 10"     right   86.5%   (408 tests)
+  says "about 9 in 10"     right   92.3%   (561 tests)
+  says "about 19 in 20"    right   98.9%   (456 tests)
+  names no winner: too-close 36.1%, no-difference 0.0%
+
+people learn B on the way. The stated range held the truth 86.0% of the time.
+  says "about 3 in 4"      right   79.1%   (493 tests)
+  says "about 8 in 10"     right   87.2%   (452 tests)
+  says "about 9 in 10"     right   95.2%   (585 tests)
+  says "about 19 in 20"    right   99.8%   (449 tests)
+  names no winner: too-close 34.0%, no-difference 0.0%
+
+everyone gets 30% faster. The stated range held the truth 86.0% of the time.
+  says "about 3 in 4"      right   79.0%   (495 tests)
+  says "about 8 in 10"     right   88.2%   (457 tests)
+  says "about 9 in 10"     right   94.6%   (606 tests)
+  says "about 19 in 20"    right   99.6%   (475 tests)
+  names no winner: too-close 32.2%
+
+All of them together
+  says "about 3 in 4"      right   75.7%   (4002 tests)
+  says "about 8 in 10"     right   85.3%   (3500 tests)
+  says "about 9 in 10"     right   92.9%   (4611 tests)
+  says "about 19 in 20"    right   98.6%   (3253 tests)

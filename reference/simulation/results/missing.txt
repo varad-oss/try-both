@@ -1,0 +1,14 @@
+What happens to the pieces that look like trouble. 40 finished or drawn, 500 made-up teams per row.
+"vanish": nobody ever reports them. "other way": done the B way, but still counted for A, as the app asks.
+B saves 0%, trouble in 0% of A (0.0 a test), -:                  without the rule names A   22.4% B   20.2% | with it A   22.4% B   20.2%
+B saves 0%, trouble in 15% of A (3.1 a test), vanish:            without the rule names A   57.4% B    2.8% | with it A   27.4% B    2.2%
+B saves 0%, trouble in 15% of A (3.1 a test), other way:         without the rule names A   17.8% B   23.8% | with it A   17.8% B   23.8%
+B saves 0%, trouble in 30% of A (6.0 a test), vanish:            without the rule names A   85.4% B    0.2% | with it A   14.4% B    0.0%
+B saves 0%, trouble in 30% of A (6.0 a test), other way:         without the rule names A   19.8% B   20.0% | with it A   19.8% B   20.0%
+B saves 30%, trouble in 0% of A (0.0 a test), -:                 without the rule names A    1.0% B   73.8% | with it A    1.0% B   73.8%
+B saves 30%, trouble in 15% of A (3.0 a test), vanish:           without the rule names A    9.8% B   37.0% | with it A    2.2% B   31.2%
+B saves 30%, trouble in 15% of A (3.0 a test), other way:        without the rule names A    2.2% B   64.2% | with it A    2.2% B   64.2%
+B saves 30%, trouble in 30% of A (6.0 a test), vanish:           without the rule names A   21.4% B   17.8% | with it A    1.6% B    2.2%
+B saves 30%, trouble in 30% of A (6.0 a test), other way:        without the rule names A    4.0% B   58.0% | with it A    4.0% B   58.0%
+B saves 0%, 8% vanish for no reason: names A   12.0% B   11.8%
+B saves 30%, 8% vanish for no reason: names A    0.2% B   56.0%

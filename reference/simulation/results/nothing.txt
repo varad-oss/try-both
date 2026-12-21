@@ -1,0 +1,4 @@
+What the app says when the two ways are exactly as good. 2000 made-up teams per size.
+24 pieces: too-close 63.9%, no-difference 0.0%, 3 in 4 20.4%, 8 in 10 10.0%, 9 in 10 5.3%, 19 in 20 0.4%
+40 pieces: too-close 55.5%, no-difference 0.0%, 3 in 4 21.9%, 8 in 10 13.5%, 9 in 10 8.6%, 19 in 20 0.6%
+80 pieces: too-close 52.9%, no-difference 0.0%, 3 in 4 20.1%, 8 in 10 14.4%, 9 in 10 11.2%, 19 in 20 1.5%

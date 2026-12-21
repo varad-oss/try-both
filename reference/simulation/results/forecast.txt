@@ -1,0 +1,5 @@
+What the tap before the draw is worth. 40 pieces, 1500 made-up teams per row.
+B saves 20%, with    the tap: better way ahead   82.7%, named   54.3%
+B saves 20%, without the tap: better way ahead   70.0%, named   37.1%
+B saves 30%, with    the tap: better way ahead   92.3%, named   74.4%
+B saves 30%, without the tap: better way ahead   80.6%, named   51.4%
