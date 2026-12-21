@@ -18,6 +18,7 @@ export interface DraftView {
 export interface PageFunctions {
   listTests: { in: Record<string, never>; out: TestList };
   getTest: { in: { testId: string }; out: TestView };
+  getDraft: { in: { testId: string }; out: DraftView };
   getRev: { in: { testId: string }; out: number };
   workTypes: { in: Record<string, never>; out: { id: string; name: string }[] };
   countRecent: { in: { workTypeId: string; label: string }; out: { count: number } };
@@ -34,7 +35,7 @@ export type PageFunction = keyof PageFunctions;
 
 /** Every page function by name. The type makes it complete; a test checks the server has each one. */
 const NAMES: Record<PageFunction, true> = {
-  listTests: true, getTest: true, getRev: true, workTypes: true, countRecent: true, saveDraft: true, startTest: true,
+  listTests: true, getTest: true, getDraft: true, getRev: true, workTypes: true, countRecent: true, saveDraft: true, startTest: true,
   stopTest: true, decide: true, drawMore: true, testAgain: true, deleteTest: true, guess: true,
 };
 export const PAGE_FUNCTIONS = Object.keys(NAMES) as PageFunction[];

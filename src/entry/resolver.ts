@@ -3,7 +3,7 @@ import { SAY } from '../core/words';
 import { refuse, type Ctx, type Result } from '../service/context';
 import { guess } from '../service/guesses';
 import { answer, anotherWay, cancel, changeTime, handOver, takeOver } from '../service/life';
-import { afterItemChange, countRecent, getRev, getTest, inProject, listTests, workTypes } from '../service/page';
+import { afterItemChange, countRecent, getDraft, getRev, getTest, inProject, listTests, workTypes } from '../service/page';
 import { getPanel } from '../service/panel';
 import { draw, leaveOut, putBack } from '../service/pieces';
 import { decide, deleteTest, drawMore, rebuild, stopTest, testAgain } from '../service/results';
@@ -92,6 +92,7 @@ const FUNCTIONS: [string, Fn][] = [
   ['getRev', (ctx, i) => getRev(ctx, i.projectId, i.p.testId)],
   ['listTests', (ctx, i) => listTests(ctx, i.projectId)],
   ['getTest', (ctx, i) => getTest(ctx, i.projectId, i.p.testId)],
+  ['getDraft', (ctx, i) => getDraft(ctx, i.projectId, i.p.testId)],
   ['countRecent', (ctx, i) => countRecent(ctx, i.projectId, str(i.p.workTypeId), str(i.p.label))],
   ['workTypes', (ctx, i) => workTypes(ctx, i.projectId)],
 ];

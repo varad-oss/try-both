@@ -6,11 +6,11 @@ import { SAY, statusLine } from '../words';
 import { Failed, Loading } from './States';
 
 /** One test. The question shows at once from the list; the rest when the server has answered. */
-export function TestPage({ row, onBack }: { row: TestRow; onBack?: () => void }) {
+export function TestPage({ row, onBack }: { row: TestRow; onBack: () => void }) {
   const view = useLoad(() => call('getTest', { testId: row.id }), SAY.cantLoadTest);
   return (
     <>
-      {onBack && <p className="back"><button type="button" className="link" onClick={onBack}>{SAY.back}</button></p>}
+      <p className="back"><button type="button" className="link" onClick={onBack}>{SAY.back}</button></p>
       <div className="top">
         <div>
           <h1>{row.question}</h1>

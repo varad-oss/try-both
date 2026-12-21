@@ -20,6 +20,8 @@ export const SAY = {
   back: 'All tests',
   nothingDecided: 'Nothing decided yet. When a test ends, its answer lands here.',
   newTest: 'New test',
+  failedSave: "Couldn't save that. Everything you typed is still here.",
+  onlyAdminsStart: 'Only project admins can start a test. Save it as a draft and ask one of them.',
 } as const;
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];

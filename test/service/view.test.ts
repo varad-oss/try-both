@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { getTest, listTests } from '../../src/service/page';
+import { getDraft, getTest, listTests } from '../../src/service/page';
 import { guess } from '../../src/service/guesses';
 import { draw } from '../../src/service/pieces';
 import { stopTest } from '../../src/service/results';
@@ -67,4 +67,20 @@ it('names the sticks only once the test has ended, and only what this person may
   await stopTest(w.as('owner'), t.id);
   w.jira.hide(b!.issueId, 'mina');
   expect((await view()).titles).toEqual({ [a!.issueId]: `Item ${a!.issueKey}` });
+});
+
+it('gives a draft back for editing to people who may plan, and only a draft', async () => {
+  const w = world(); const d = await w.draft(good); const t = await w.running({ ...good, workType: { id: '10043', name: 'Task' } });
+  const r = await getDraft(w.as('mina'), '10001', d.id);
+  expect(r).toMatchObject({ ok: true, data: { id: d.id, status: 'draft', workType: good.workType, ways: good.ways } });
+  expect(JSON.stringify(r)).not.toMatch(/seed|createdBy|ravi/);
+  expect(await getDraft(w.as('guest'), '10001', d.id)).toEqual({ ok: false, say: 'Only people who can create items here can plan a test.' });
+  expect(await getDraft(w.as('mina'), '10001', t.id)).toEqual({ ok: false, say: 'This test has started. Its plan can no longer change.' });
+  expect(await getDraft(w.as('mina'), '10002', d.id)).toEqual({ ok: false, say: 'This test no longer exists.' });
+});
+
+it('lists each test with its work type', async () => {
+  const w = world(); const t = await w.running(good);
+  const r = await listTests(w.as('mina'), '10001');
+  expect(r.ok && r.data.tests.find((x) => x.id === t.id)?.workTypeId).toBe('10042');
 });

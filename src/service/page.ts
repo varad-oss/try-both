@@ -1,4 +1,5 @@
 import type { Test } from '../core/model';
+import type { DraftView } from '../core/functions';
 import { testView, type PageInput, type TestList, type TestRow, type TestView } from '../core/page';
 import type { Summary } from '../core/summary';
 import { SAY } from '../core/words';
@@ -6,7 +7,7 @@ import { done, refuse, type Ctx, type Result } from './context';
 import { guessKey, type GuessRecord } from './guesses';
 import { placeKeys, type ItemMark } from './places';
 import { rebuild, summary, sumKeys } from './results';
-import { keys, loadTest } from './tests';
+import { keys, loadTest, publicTest } from './tests';
 
 const RECENT_DAYS = 28;
 const DAY = 86_400_000;
@@ -54,7 +55,7 @@ export async function listTests(ctx: Ctx, projectId: string): Promise<Result<Tes
     // A started test without a kept summary gets one now, once.
     const sum = t.status === 'draft' ? undefined : (sums[i] ?? (await summary(ctx, t.id)));
     rows.push({
-      id: t.id, question: t.question, status: t.status, one: t.one, many: t.many,
+      id: t.id, question: t.question, status: t.status, one: t.one, many: t.many, workTypeId: t.workType.id,
       ways: { A: { name: t.ways.A.name }, B: { name: t.ways.B.name } },
       ...(t.startedAt !== undefined && { startedAt: t.startedAt }),
       ...(t.ended && { ended: { at: t.ended.at } }),
@@ -108,4 +109,13 @@ async function coverage(ctx: Ctx, t: Test, s: Summary): Promise<PageInput['cover
   if (doneCount === 0) return null;
   const through = await ctx.jira.countDone({ ...q, among: s.pieces.map((p) => p.issueId) });
   return { through, done: doneCount };
+}
+
+/** A draft as its form needs it, for people who may plan tests here. */
+export async function getDraft(ctx: Ctx, projectId: string, testId: unknown): Promise<Result<DraftView>> {
+  const t = await loadTest(ctx, testId, projectId);
+  if (!t) return refuse(SAY.noTest);
+  if (!(await ctx.jira.rights(projectId)).create) return refuse(SAY.mayNotPlan);
+  if (t.status !== 'draft') return refuse(SAY.started);
+  return done(publicTest(t));
 }

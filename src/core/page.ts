@@ -36,6 +36,7 @@ export interface TestView {
 /** One line in the list of a project's tests. */
 export interface TestRow {
   id: string; question: string; status: Test['status']; one: string; many: string;
+  workTypeId: string;
   ways: Record<Way, { name: string }>;
   startedAt?: number;
   ended?: { at: number };

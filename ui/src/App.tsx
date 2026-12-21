@@ -3,6 +3,7 @@ import type { TestList as Listed } from '../../src/core/page';
 import { call } from './bridge';
 import { useLoad } from './load';
 import { FirstVisit } from './screens/FirstVisit';
+import { NewTest } from './screens/NewTest';
 import { Failed, Loading } from './screens/States';
 import { TestList } from './screens/TestList';
 import { TestPage } from './screens/TestPage';
@@ -10,17 +11,19 @@ import { WhatWorks } from './screens/WhatWorks';
 import { SAY } from './words';
 
 type Tab = 'tests' | 'works';
+/** What the Tests tab shows: chosen by the app at first (`auto`), then by the person. */
+export type Shown = { kind: 'auto' } | { kind: 'list' } | { kind: 'test'; id: string } | { kind: 'plan'; draftId?: string };
 
 export function App() {
   const [tab, setTab] = useState<Tab>('tests');
-  const [open, setOpen] = useState<string | null>(null);
+  const [shown, setShown] = useState<Shown>({ kind: 'auto' });
   const list = useLoad(() => call('listTests', {}), SAY.cantLoad);
 
   return (
     <>
       <nav className="tabs" aria-label="Try Both">
         {(['tests', 'works'] as const).map((t) => (
-          <button key={t} type="button" aria-current={tab === t ? 'page' : undefined} onClick={() => { setTab(t); setOpen(null); }}>
+          <button key={t} type="button" aria-current={tab === t ? 'page' : undefined} onClick={() => { setTab(t); setShown({ kind: 'list' }); }}>
             {t === 'tests' ? SAY.tests : SAY.works}
           </button>
         ))}
@@ -30,18 +33,40 @@ export function App() {
         {list.kind === 'loading' && <Loading slow={list.slow} label={SAY.tests} />}
         {list.kind === 'error' && <Failed say={list.say} onRetry={list.reload} />}
         {list.kind === 'ok' && tab === 'works' && <WhatWorks rows={list.data.tests} />}
-        {list.kind === 'ok' && tab === 'tests' && <Tests list={list.data} open={open} setOpen={setOpen} />}
+        {list.kind === 'ok' && tab === 'tests' && (
+          <Tests list={list.data} shown={shown} show={setShown} saved={(id, started) => { list.reload(); setShown(started ? { kind: 'test', id } : { kind: 'list' }); }} />
+        )}
       </main>
     </>
   );
 }
 
-/** One started test opens at once; several show as a list; none shows the first visit. */
-function Tests({ list, open, setOpen }: { list: Listed; open: string | null; setOpen: (id: string | null) => void }) {
+/** At first, one started test opens at once; several show as a list; none shows the first visit. */
+function Tests({ list, shown, show, saved }: { list: Listed; shown: Shown; show: (s: Shown) => void; saved: (id: string, started: boolean) => void }) {
   const rows = list.tests;
-  if (rows.length === 0) return <FirstVisit mayCreate={list.may.create} onPlan={() => undefined} onSample={() => undefined} />;
-  const only = rows.length === 1 && rows[0]!.status !== 'draft' ? rows[0]! : undefined;
-  const shown = rows.find((r) => r.id === open) ?? only;
-  if (shown) return <TestPage key={shown.id} row={shown} {...(rows.length > 1 && { onBack: () => setOpen(null) })} />;
-  return <TestList rows={rows} onOpen={setOpen} />;
+  const toList = () => show({ kind: 'list' });
+  if (shown.kind === 'plan') {
+    const plan = (draft?: Parameters<typeof NewTest>[0]['draft']) => (
+      <NewTest may={list.may} rows={rows} onDone={saved} onOpen={(id) => show({ kind: 'test', id })} {...(draft && { draft })} />
+    );
+    return (
+      <>
+        <p className="back"><button type="button" className="link" onClick={toList}>{SAY.back}</button></p>
+        {shown.draftId ? <Draft id={shown.draftId} render={plan} /> : plan()}
+      </>
+    );
+  }
+  if (rows.length === 0) return <FirstVisit mayCreate={list.may.create} onPlan={() => show({ kind: 'plan' })} onSample={() => undefined} />;
+  const first = shown.kind === 'auto' && rows.length === 1 && rows[0]!.status !== 'draft' ? rows[0] : undefined;
+  const row = shown.kind === 'test' ? rows.find((r) => r.id === shown.id) : first;
+  if (row && row.status !== 'draft') return <TestPage key={row.id} row={row} onBack={toList} />;
+  return <TestList rows={rows} mayCreate={list.may.create} onNew={() => show({ kind: 'plan' })}
+    onOpen={(id) => show(rows.find((r) => r.id === id)?.status === 'draft' ? { kind: 'plan', draftId: id } : { kind: 'test', id })} />;
+}
+
+function Draft({ id, render }: { id: string; render: (draft: Parameters<typeof NewTest>[0]['draft']) => JSX.Element }) {
+  const draft = useLoad(() => call('getDraft', { testId: id }), SAY.cantLoadTest);
+  if (draft.kind === 'loading') return <Loading slow={draft.slow} label="Draft test" />;
+  if (draft.kind === 'error') return <Failed say={draft.say} onRetry={draft.reload} />;
+  return render(draft.data);
 }
