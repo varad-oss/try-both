@@ -34,3 +34,19 @@ What we have seen work, where, and when. Site: https://one-atlas-j1w7o.atlassian
 - The Try Both tab sat under **More** in the space until opened once (trap 3 of document 06, seen).
 - Opening `/browse/TB-2` straight after sign-in showed Jira's one-time "What kind of work do you do?" page. Opening the item from the space's list avoided it.
 - Rovo chat is available on the free demo site.
+
+## Task 10: the real resolver on the real site, 21 December 2026
+
+Deployed from the throwaway branch `phase2-check-draw`: the phase 2 code plus a check page and four check functions.
+
+| What | Result | Notes |
+|---|---|---|
+| Twenty draws at the same moment | **pass** | Test on Task (planned 24) in space TB. Twenty items TB-5 to TB-24 were made, then the page sent twenty `draw` calls at once, each its own function run. Places: each of 0 to 19 exactly once. Every item key and every piece key point at each other. All twenty answered after 3.3 s; each draw took 0.65 to 1.65 s on the server |
+| Store: batch read of a missing key | **a change** | `kvs.batchGet` lists each missing key under `failedKeys` with code **`KEY_NOT_FOUND`** ("Provided key does not exist"). Document 03 expects it to be left out. The first start of a test failed on it. `getMany` now treats `KEY_NOT_FOUND` as a gap and throws on any other failed key |
+| A start that failed halfway | **healed by trying again** | The failed start had saved the test as running and claimed Task, but not published it. A second test on Task was refused ("already being tested"), as it should be. Starting the first test again finished the job |
+| Label for the person who looks | **pass** | The closed panel on TB-17 showed **Yours** for its maker: `panelLabel` reads the item as that person and builds the same view as the panel |
+| The maker's view | **pass** | Opening the panel on TB-17 gave `state: "yours"` with the way's name and how, the expected 30, the making chips and a clock suggestion |
+| A deleted test's item | **pass** | After `deleteTest`, TB-17 still has its item property, so the panel appears; it says `state: "none"` |
+| Dark mode in Jira | **seen** | The owner's Jira now shows dark. The check page stayed white because it did not call `view.theme.enable()`; the real page and panel must be checked in dark (check 4) |
+
+Left on the site: the twenty items "[Check] draw at once 1" to "20" (TB-5 to TB-24) in space TB, with the issue property of a deleted test.
