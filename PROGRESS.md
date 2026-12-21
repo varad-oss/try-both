@@ -4,7 +4,7 @@
 
 Phase 0, task 2: first deploy and the ten checks. Seven of ten done (see `docs/VERIFIED.md`). Waiting for the owner on three: dark mode (check 4), MCP (check 6), a second account (check 8). The throwaway code lives on branch `phase0-checks` until those are done.
 
-Phase 1 merged into main on 21 December (owner: "Merge and start"). Phase 2 (the panel) on branch `phase2-panel`. Tasks 9 and 10 done. Task 11 (the panel) built and seen on the real site as one person; the two-person run waits for a second account. Then the review of phase 2 and gate 2.
+Phase 1 merged into main on 21 December (owner: "Merge and start"). Phase 2 (the panel) on branch `phase2-panel`. Tasks 9 and 10 done. Tasks 9 to 11 done and the review of phase 2 fixed. Every panel state seen on the real site with two accounts; the keyboard is not checked yet. Gate 2 next.
 
 Test site: https://one-atlas-j1w7o.atlassian.net (free demo site, made with `forge site provision` on 21 December 2026, active, expires 21 March 2027).
 Code: https://github.com/varad-oss/try-both (private).
