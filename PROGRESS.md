@@ -4,7 +4,7 @@
 
 Phase 0, task 2: first deploy and the ten checks. Seven of ten done (see `docs/VERIFIED.md`). Waiting for the owner on three: dark mode (check 4), MCP (check 6), a second account (check 8). The throwaway code lives on branch `phase0-checks` until those are done.
 
-Phase 1 (the rules) on branch `phase1-rules`, while the owner does checks 4, 6 and 8. Tasks 3 to 6 done; task 7 (the life of a piece) next.
+Phase 1 (the rules) on branch `phase1-rules`, while the owner does checks 4, 6 and 8. Tasks 3 to 7 done; task 8 (from pieces to the answer) next.
 
 Test site: https://one-atlas-j1w7o.atlassian.net (free demo site, made with `forge site provision` on 21 December 2026, active, expires 21 March 2027).
 Code: https://github.com/varad-oss/try-both (private).
@@ -14,6 +14,7 @@ Code: https://github.com/varad-oss/try-both (private).
 | Task | Proof |
 |---|---|
 | 2. (in part) App registered in Developer Space "Try Both", deployed to development, installed on the test site | `docs/VERIFIED.md`: checks 1, 2, 3, 5, 7, 9, 10 pass; 4 partly |
+| 7. The life of a piece (`src/service/life.ts`, `src/core/time.ts`) | `npx vitest run test/core/time.test.ts test/service/life.test.ts`: 16 passed, seen failing first. The hand-over comment names neither way nor its instruction. Work drawn at 17:00 and handed over at 07:00 gets no clock suggestion |
 | 6. The draw, leave out, put back (`src/service/pieces.ts`) | `npx vitest run test/service/draw.test.ts`: 14 passed. Hammer (`test/service/hammer.test.ts`): 3,000 rounds of 36 draws at once, and 1,000 rounds with draws dying after 0 to 4 writes, all pass. Starting the walk at the count instead made both fail at once; put back |
 | 5. Plan and start a test (`src/service/tests.ts`, `src/core/words.ts`) | `npx vitest run test/service/tests.test.ts`: 11 passed, 40 runs in a row. The rough store found a race: two tests could start for one kind when the first was half-way through its start. Fixed: only an ended or deleted test gives its claim up |
 | 4. Store and Jira ports, memory store, fake Jira, test world (`test/helpers.ts`) | `npx vitest run test/ports test/world.test.ts`: 12 passed, seen failing first. Fake store follows Forge's limits (key 500, format, 240 KiB) read on 21 December |

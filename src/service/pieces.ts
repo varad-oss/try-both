@@ -3,35 +3,10 @@ import { checkMinutes, type Piece, type Test } from '../core/model';
 import { SAY } from '../core/words';
 import type { Item } from '../ports/jira';
 import { done, refuse, type Ctx, type Result } from './context';
-import { keys as testKeys, loadTest, publish, type KindEntry } from './tests';
+import { keys as testKeys, loadTest, removeKind } from './tests';
+import { placeKeys as keys, readPlaces, type ItemMark } from './places';
 
-/** What the key `item:{issueId}` holds. Without `n` and `out`, a draw has begun but has no place yet. */
-export interface ItemMark { testId: string; n?: number; out?: { reason: string; by: string; at: number } }
-
-export const keys = {
-  item: (issueId: string) => `item:${issueId}`,
-  piece: (testId: string, n: number) => `piece:${testId}:${String(n).padStart(4, '0')}`,
-};
-
-const GROUP = 25;
 const REASON = 200;
-
-/**
- * Reads the places from 0 up, in groups, until a group has a gap. Returns the pieces seen and the
- * first empty place seen. A group read is not one moment, so places after that one may be filled:
- * the walk must start at the first empty place, never at the number counted.
- */
-export async function readPlaces(ctx: Ctx, t: Test): Promise<{ seen: (Piece | undefined)[]; firstEmpty: number }> {
-  const seen: (Piece | undefined)[] = [];
-  for (let from = 0; from < t.planned; from += GROUP) {
-    const places = [...Array(Math.min(GROUP, t.planned - from)).keys()].map((i) => from + i);
-    const group = await ctx.store.getMany<Piece>(places.map((n) => keys.piece(t.id, n)));
-    seen.push(...group);
-    const gap = group.indexOf(undefined);
-    if (gap >= 0) return { seen, firstEmpty: from + gap };
-  }
-  return { seen, firstEmpty: t.planned };
-}
 
 /** Whether an item may enter this test: its kind, its label, and created after the start. */
 export function belongs(t: Test, item: Item): boolean {
@@ -109,15 +84,6 @@ export async function draw(ctx: Ctx, itemId: string, expected: number): Promise<
   await ctx.jira.markDrawn(item.id);
   if (piece.n === t.planned - 1) await removeKind(ctx, t.id);
   return done(piece);
-}
-
-/** Takes a test out of the app property: its lots are gone, or it has ended. */
-export async function removeKind(ctx: Ctx, testId: string): Promise<void> {
-  const kinds = (await ctx.store.get<KindEntry[]>(testKeys.kinds)) ?? [];
-  if (kinds.some((k) => k.testId === testId)) {
-    await ctx.store.set(testKeys.kinds, kinds.filter((k) => k.testId !== testId));
-  }
-  await publish(ctx);
 }
 
 export async function leaveOut(ctx: Ctx, itemId: string, reason: string): Promise<Result<null>> {

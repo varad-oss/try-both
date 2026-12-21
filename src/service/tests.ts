@@ -1,6 +1,7 @@
 import { checkDraft, newId, type Test } from '../core/model';
 import { SAY } from '../core/words';
 import type { Kind } from '../ports/jira';
+import { readAll } from './places';
 import { done, refuse, type Ctx, type Result } from './context';
 
 /** The running tests and chosen ways, each with its test. The app property is a copy of this. */
@@ -84,6 +85,30 @@ export async function startTest(ctx: Ctx, testId: string): Promise<Result<Test>>
   return done(t);
 }
 
+/** Ends a running test before its lots are settled. Project admins only. */
+export async function stopTest(ctx: Ctx, testId: string): Promise<Result<Test>> {
+  const t = await loadTest(ctx, testId);
+  if (!t) return refuse(SAY.noTest);
+  if (!(await ctx.jira.rights(t.projectId)).manage) return refuse(SAY.onlyAdminsChange);
+  if (t.status === 'draft') return refuse(SAY.notRunning);
+  if (t.status === 'running') {
+    const { pieces, answers } = await readAll(ctx, t);
+    const finished = pieces.filter((p, i) => answers[i] !== undefined && p.cancelled === undefined).length;
+    t.status = 'ended';
+    t.ended = { at: ctx.now(), how: 'stopped', finished };
+    await saveTest(ctx, t);
+  }
+  await letGo(ctx, t);
+  return done(t);
+}
+
+/** After the end: frees the kind's claim, if it is still this test's, and takes the kind out of the app property. */
+export async function letGo(ctx: Ctx, t: Test): Promise<void> {
+  const claim = keys.kind(t.projectId, t.workType.id);
+  if ((await ctx.store.get<string>(claim)) === t.id) await ctx.store.delete(claim);
+  await removeKind(ctx, t.id);
+}
+
 /** Puts a running test's kind into the record `kinds` if it is missing, then publishes. */
 export async function ensureKind(ctx: Ctx, t: Test): Promise<void> {
   if (t.status !== 'running' || t.startedAt === undefined) return;
@@ -91,6 +116,15 @@ export async function ensureKind(ctx: Ctx, t: Test): Promise<void> {
   if (!kinds.some((k) => k.testId === t.id)) {
     kinds.push({ p: Number(t.projectId), t: Number(t.workType.id), l: t.label, s: t.resumedAt ?? t.startedAt, testId: t.id });
     await ctx.store.set(keys.kinds, kinds);
+  }
+  await publish(ctx);
+}
+
+/** Takes a test out of the app property: its lots are gone, or it has ended. */
+export async function removeKind(ctx: Ctx, testId: string): Promise<void> {
+  const kinds = (await ctx.store.get<KindEntry[]>(keys.kinds)) ?? [];
+  if (kinds.some((k) => k.testId === testId)) {
+    await ctx.store.set(keys.kinds, kinds.filter((k) => k.testId !== testId));
   }
   await publish(ctx);
 }

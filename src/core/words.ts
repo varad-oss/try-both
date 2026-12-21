@@ -20,6 +20,21 @@ export const SAY = {
   stays: (one: string) => `This ${one} has drawn its way. It stays in the test.`,
   notLeftOut: (one: string) => `This ${one} is not left out.`,
   sayWhy: 'Say in a few words why.',
+  ended: 'The test has ended. You can stop counting.',
+  endedAnswer: 'The test has ended, so this answer no longer counts. Thank you all the same.',
+  onlyMaker: 'Only the person who drew this can do that.',
+  notMine: 'Pick someone else. The next person has to judge this for you.',
+  cantSee: (name: string) => `${name} can't open this item. Pick someone who can.`,
+  handedAlready: (one: string) => `This ${one} has been handed over already.`,
+  notHanded: (one: string) => `This ${one} has not been handed over yet.`,
+  cancelled: (one: string) => `This ${one} was cancelled.`,
+  notDrawn: (one: string) => `This ${one} has not drawn its way yet.`,
+  someoneElse: 'Someone else has to answer this.',
+  answeredAlready: 'Someone else has answered this already.',
+  chooseUse: 'Choose how you could use it.',
+  yoursAlready: 'This is yours already.',
+  handOverNote: (name: string, one: string) =>
+    `${name}, this ${one} is ready for you. When you have used it, open Try Both on this item and say whether you could use it as it was. Which way it was made stays hidden until the test ends, so your answer stays fair.`,
 } as const;
 
 /** Ends a phrase someone typed with a full stop, unless it already ends a sentence. */
