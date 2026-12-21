@@ -21,7 +21,13 @@ export interface Item {
 
 export interface Rights { see: boolean; edit: boolean; create: boolean; delete: boolean; manage: boolean }
 
-export interface CountQuery { projectId: string; workTypeId: string; label: string; since: number }
+export interface CountQuery {
+  projectId: string; workTypeId: string; label: string; since: number;
+  /** Only items created up to this moment. */
+  until?: number;
+  /** Only these item IDs. An empty list counts none. */
+  among?: readonly string[];
+}
 
 /** Jira, as the person who asks, except `markDrawn`, `unmarkDrawn` and `publishKinds`, which act as the app. */
 export interface Jira {

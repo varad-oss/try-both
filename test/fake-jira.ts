@@ -44,7 +44,7 @@ export class JiraState {
     const s = this;
     const plain = (i: Item): Item => ({ id: i.id, key: i.key, projectId: i.projectId, workTypeId: i.workTypeId, labels: [...i.labels], created: i.created });
     const count = (q: CountQuery, doneOnly: boolean) =>
-      [...s.items.values()].filter((i) => i.projectId === q.projectId && i.workTypeId === q.workTypeId && (q.label === '' || i.labels.includes(q.label)) && i.created >= q.since && (!doneOnly || i.done !== undefined)).length;
+      [...s.items.values()].filter((i) => i.projectId === q.projectId && i.workTypeId === q.workTypeId && (q.label === '' || i.labels.includes(q.label)) && i.created >= q.since && (q.until === undefined || i.created <= q.until) && (q.among === undefined || q.among.includes(i.id)) && (!doneOnly || i.done !== undefined)).length;
     return {
       async item(idOrKey) {
         const i = s.find(idOrKey);

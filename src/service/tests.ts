@@ -1,3 +1,4 @@
+import type { DraftView } from '../core/functions';
 import { checkDraft, newId, type Test } from '../core/model';
 import { SAY } from '../core/words';
 import type { Kind } from '../ports/jira';
@@ -159,7 +160,7 @@ export async function publish(ctx: Ctx, always = true): Promise<void> {
 }
 
 /** The part of a test that may leave the server, built field by field. */
-export function publicTest(t: Test) {
+export function publicTest(t: Test): DraftView {
   return {
     id: t.id,
     question: t.question,
@@ -176,4 +177,3 @@ export function publicTest(t: Test) {
     ...(t.sample && { sample: true as const }),
   };
 }
-export type PublicTest = ReturnType<typeof publicTest>;

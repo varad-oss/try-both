@@ -13,10 +13,16 @@ const JSON_HEADERS = { Accept: 'application/json', 'Content-Type': 'application/
 const PERMISSIONS = 'BROWSE_PROJECTS,EDIT_ISSUES,CREATE_ISSUES,DELETE_ISSUES,ADMINISTER_PROJECTS';
 
 /** JQL for one kind of work since a moment. IDs must be digits and a label may hold no quotes. */
+/** Item IDs per JQL count, to keep the query short. */
+const AMONG = 100;
+
 export function kindJql(q: CountQuery, now: number): string | null {
   if (!DIGITS.test(q.projectId) || !DIGITS.test(q.workTypeId) || (q.label !== '' && !LABEL.test(q.label))) return null;
-  const minutes = Math.max(1, Math.ceil((now - q.since) / MINUTE));
-  return `project = ${q.projectId} AND issuetype = ${q.workTypeId}${q.label ? ` AND labels = "${q.label}"` : ''} AND created >= -${minutes}m`;
+  if (q.among?.some((id) => !DIGITS.test(id))) return null;
+  const ago = (t: number) => Math.max(1, Math.ceil((now - t) / MINUTE));
+  const until = q.until === undefined ? '' : ` AND created <= -${Math.max(0, Math.floor((now - q.until) / MINUTE))}m`;
+  const among = q.among === undefined ? '' : ` AND id in (${q.among.join(', ')})`;
+  return `project = ${q.projectId} AND issuetype = ${q.workTypeId}${q.label ? ` AND labels = "${q.label}"` : ''} AND created >= -${ago(q.since)}m${until}${among}`;
 }
 
 /**
@@ -27,7 +33,13 @@ export function forgeJira(a: ApiLike = api as unknown as ApiLike, now: () => num
   const user = () => a.asUser();
   const body = async <T>(r: Reply): Promise<T | null> => (r.ok ? ((await r.json()) as T) : null);
   const post = (path: ReturnType<typeof route>, data: unknown) => user().requestJira(path, { method: 'POST', headers: JSON_HEADERS, body: JSON.stringify(data) });
-  const count = async (q: CountQuery, extra: string) => {
+  const count = async (q: CountQuery, extra: string): Promise<number> => {
+    if (q.among && q.among.length > AMONG) {
+      let sum = 0;
+      for (let from = 0; from < q.among.length; from += AMONG) sum += await count({ ...q, among: q.among.slice(from, from + AMONG) }, extra);
+      return sum;
+    }
+    if (q.among?.length === 0) return 0;
     const jql = kindJql(q, now());
     if (jql === null) return 0;
     const r = await body<{ count?: number }>(await post(route`/rest/api/3/search/approximate-count`, { jql: jql + extra }));

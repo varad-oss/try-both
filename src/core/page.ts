@@ -31,6 +31,17 @@ export interface TestView {
   rev: number;
 }
 
+/** One line in the list of a project's tests. */
+export interface TestRow {
+  id: string; question: string; status: Test['status']; one: string; many: string;
+  ways: Record<Way, { name: string }>;
+  startedAt?: number;
+  ended?: { at: number };
+  decision?: { choice: Way | 'free'; at: number; showOnNew: boolean };
+  /** The engine's sentence as last kept; null for a draft. */
+  sentence: string | null;
+}
+
 export interface PageInput {
   test: Test;
   summary: Summary;

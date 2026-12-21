@@ -2,6 +2,7 @@ import { expect, it } from 'vitest';
 import { call, handlers, who, type Req } from '../../src/entry/resolver';
 import type { Ctx } from '../../src/service/context';
 import { fail, good, world } from '../helpers';
+import { PAGE_FUNCTIONS } from '../../src/core/functions';
 
 const onItem = (me: string, issueId: string, payload: unknown = {}, project = '10001'): Req =>
   ({ payload, context: { accountId: me, timezone: 'UTC', extension: { issue: { id: issueId }, project: { id: project } } } });
@@ -89,4 +90,20 @@ it('counts the work of the last 28 days for the planning form', async () => {
   w.newItem(); w.newItem(); w.newItem({ type: '10043' });
   expect(await call(table(w), 'countRecent', onPage('mina', { workTypeId: '10042', label: '' }))).toEqual({ ok: true, data: { count: 2 } });
   expect(await call(table(w), 'workTypes', onPage('mina'))).toEqual({ ok: true, data: [{ id: '10042', name: 'Brief' }, { id: '10043', name: 'Task' }] });
+});
+it('serves the page its list of tests and one test, as the person in the context', async () => {
+  const w = world(); const t = await w.running(good);
+  expect(await call(table(w), 'listTests', onPage('mina'))).toMatchObject({ ok: true, data: [{ id: t.id, status: 'running' }] });
+  const r = await call(table(w), 'getTest', onPage('mina', { testId: t.id }));
+  expect(r).toMatchObject({ ok: true, data: { test: { id: t.id }, may: { manage: false, create: true } } });
+  expect(JSON.stringify(r)).not.toContain(t.seed);
+});
+it('takes a guess from the page, where there is no item', async () => {
+  const w = world(); const t = await w.running(good);
+  expect(await call(table(w), 'guess', onPage('mina', { testId: t.id, way: 'B' }))).toEqual({ ok: true, data: null });
+  expect(await w.store.get(`guess:${t.id}:mina`)).toMatchObject({ way: 'B' });
+});
+it('has every function the page knows of', () => {
+  const fns = table(world()).fns;
+  for (const name of PAGE_FUNCTIONS) expect(fns.has(name), name).toBe(true);
 });

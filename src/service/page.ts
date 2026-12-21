@@ -1,8 +1,12 @@
+import type { Test } from '../core/model';
+import { testView, type PageInput, type TestRow, type TestView } from '../core/page';
+import type { Summary } from '../core/summary';
 import { SAY } from '../core/words';
 import { done, refuse, type Ctx, type Result } from './context';
+import { guessKey, type GuessRecord } from './guesses';
 import { placeKeys, type ItemMark } from './places';
-import { rebuild, sumKeys } from './results';
-import { loadTest } from './tests';
+import { rebuild, summary, sumKeys } from './results';
+import { keys, loadTest } from './tests';
 
 const RECENT_DAYS = 28;
 const DAY = 86_400_000;
@@ -35,4 +39,65 @@ export async function workTypes(ctx: Ctx, projectId: string): Promise<Result<{ i
 export async function afterItemChange(ctx: Ctx, itemId: string): Promise<void> {
   const mark = await ctx.store.get<ItemMark>(placeKeys.item(itemId));
   if (mark && (await loadTest(ctx, mark.testId))) await rebuild(ctx, mark.testId);
+}
+
+/** The tests of the project in the context. Listing may lag a few seconds; it only fills the screen. */
+export async function listTests(ctx: Ctx, projectId: string): Promise<Result<TestRow[]>> {
+  if (!(await ctx.jira.rights(projectId)).see) return refuse(SAY.cantOpen);
+  const ids = (await ctx.store.list(`in:${projectId}:`)).map((e) => e.key.slice(`in:${projectId}:`.length));
+  const tests = await ctx.store.getMany<Test>(ids.map((id) => keys.test(id)));
+  const sums = await ctx.store.getMany<Summary>(ids.map((id) => sumKeys.sum(id)));
+  const rows: TestRow[] = [];
+  for (const [i, t] of tests.entries()) {
+    if (!t || t.projectId !== projectId) continue;
+    // A started test without a kept summary gets one now, once.
+    const sum = t.status === 'draft' ? undefined : (sums[i] ?? (await summary(ctx, t.id)));
+    rows.push({
+      id: t.id, question: t.question, status: t.status, one: t.one, many: t.many,
+      ways: { A: { name: t.ways.A.name }, B: { name: t.ways.B.name } },
+      ...(t.startedAt !== undefined && { startedAt: t.startedAt }),
+      ...(t.ended && { ended: { at: t.ended.at } }),
+      ...(t.decision && { decision: { choice: t.decision.choice, at: t.decision.at, showOnNew: t.decision.showOnNew } }),
+      sentence: sum?.judgement.sentence ?? null,
+    });
+  }
+  return done(rows.sort((a, b) => (b.startedAt ?? Infinity) - (a.startedAt ?? Infinity)));
+}
+
+/** One test as this person may see it. */
+export async function getTest(ctx: Ctx, projectId: string, testId: unknown): Promise<Result<TestView>> {
+  const t = await loadTest(ctx, testId, projectId);
+  if (!t) return refuse(SAY.noTest);
+  const rights = await ctx.jira.rights(projectId);
+  if (!rights.see) return refuse(SAY.noTest);
+  const s = await summary(ctx, t.id);
+  const input: PageInput = {
+    test: (await loadTest(ctx, t.id)) ?? t,
+    summary: s,
+    may: { manage: rights.manage, create: rights.create },
+    guesses: await guesses(ctx, t.id),
+    coverage: await coverage(ctx, t, s),
+    me: ctx.me,
+  };
+  return done(testView(input));
+}
+
+/** This person's own guess, and how many named a way. The split is passed on only once the test has ended. */
+async function guesses(ctx: Ctx, testId: string): Promise<PageInput['guesses']> {
+  const mine = await ctx.store.get<GuessRecord>(guessKey(testId, ctx.me));
+  // Counting for the screen only; the listing decides nothing.
+  const all = (await ctx.store.list<GuessRecord>(`guess:${testId}:`)).map((e) => e.value);
+  const totals = { A: 0, B: 0 };
+  for (const g of all) if ('way' in g) totals[g.way]++;
+  return { mine: mine === undefined ? null : 'way' in mine ? mine.way : 'skipped', count: totals.A + totals.B, totals };
+}
+
+/** Items of the kind finished in Jira since the start, and how many of them drew a way. */
+async function coverage(ctx: Ctx, t: Test, s: Summary): Promise<PageInput['coverage']> {
+  if (t.startedAt === undefined) return null;
+  const q = { projectId: t.projectId, workTypeId: t.workType.id, label: t.label, since: t.startedAt, ...(t.ended && { until: t.ended.at }) };
+  const doneCount = await ctx.jira.countDone(q);
+  if (doneCount === 0) return null;
+  const through = await ctx.jira.countDone({ ...q, among: s.pieces.map((p) => p.issueId) });
+  return { through, done: doneCount };
 }

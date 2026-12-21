@@ -3,7 +3,7 @@ import { SAY } from '../core/words';
 import { refuse, type Ctx, type Result } from '../service/context';
 import { guess } from '../service/guesses';
 import { answer, anotherWay, cancel, changeTime, handOver, takeOver } from '../service/life';
-import { afterItemChange, countRecent, getRev, inProject, workTypes } from '../service/page';
+import { afterItemChange, countRecent, getRev, getTest, inProject, listTests, workTypes } from '../service/page';
 import { getPanel } from '../service/panel';
 import { draw, leaveOut, putBack } from '../service/pieces';
 import { decide, deleteTest, drawMore, rebuild, stopTest, testAgain } from '../service/results';
@@ -66,7 +66,8 @@ const FUNCTIONS: [string, Fn][] = [
   ['guess', async (ctx, i) => {
     if (!(await inProject(ctx, i.projectId, i.p.testId))) return refuse(SAY.noTest);
     const r = await guess(ctx, str(i.p.testId), asWay(i.p.way));
-    return r.ok ? getPanel(ctx, i.itemId, i.timeZone) : r;
+    // From the page there is no item, so there is no panel to give back.
+    return r.ok && i.itemId !== '' ? getPanel(ctx, i.itemId, i.timeZone) : r;
   }],
   ['draw', onItem((ctx, i) => draw(ctx, i.itemId, num(i.p.expected)))],
   ['anotherWay', onItem((ctx, i) => anotherWay(ctx, i.itemId, str(i.p.reason)))],
@@ -89,6 +90,8 @@ const FUNCTIONS: [string, Fn][] = [
   ['testAgain', async (ctx, i) => (await inProject(ctx, i.projectId, i.p.testId)) ? shown(await testAgain(ctx, str(i.p.testId))) : refuse(SAY.noTest)],
   ['deleteTest', async (ctx, i) => (await inProject(ctx, i.projectId, i.p.testId)) ? deleteTest(ctx, str(i.p.testId)) : refuse(SAY.noTest)],
   ['getRev', (ctx, i) => getRev(ctx, i.projectId, i.p.testId)],
+  ['listTests', (ctx, i) => listTests(ctx, i.projectId)],
+  ['getTest', (ctx, i) => getTest(ctx, i.projectId, i.p.testId)],
   ['countRecent', (ctx, i) => countRecent(ctx, i.projectId, str(i.p.workTypeId), str(i.p.label))],
   ['workTypes', (ctx, i) => workTypes(ctx, i.projectId)],
 ];

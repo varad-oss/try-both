@@ -1,0 +1,54 @@
+import { expect, it } from 'vitest';
+import { getTest, listTests } from '../../src/service/page';
+import { guess } from '../../src/service/guesses';
+import { draw } from '../../src/service/pieces';
+import { stopTest } from '../../src/service/results';
+import { good, world } from '../helpers';
+
+it('shows a test only from its own project', async () => {
+  const w = world(); const t = await w.running(good);
+  expect(await getTest(w.as('ravi'), '10002', t.id)).toEqual({ ok: false, say: 'This test no longer exists.' });
+  expect(await getTest(w.as('ravi'), '10001', 'tnotatest0000')).toEqual({ ok: false, say: 'This test no longer exists.' });
+});
+
+it('says what this person may do, as Jira says', async () => {
+  const w = world(); const t = await w.running(good);
+  const may = async (who: string) => { const r = await getTest(w.as(who), '10001', t.id); return r.ok ? r.data.may : null; };
+  expect(await may('owner')).toEqual({ manage: true, create: true });
+  expect(await may('ravi')).toEqual({ manage: false, create: true });
+  expect(await may('guest')).toEqual({ manage: false, create: false });
+});
+
+it('tells each person their own guess and how many guessed, and the split only after the end', async () => {
+  const w = world(); const t = await w.running(good);
+  await guess(w.as('ravi'), t.id, 'A'); await guess(w.as('mina'), t.id, 'B'); await guess(w.as('asha'), t.id, null);
+  const view = async (who: string) => { const r = await getTest(w.as(who), '10001', t.id); if (!r.ok) throw new Error(r.say); return r.data; };
+  expect((await view('ravi')).guesses).toEqual({ mine: 'A', count: 2 });
+  expect((await view('asha')).guesses).toEqual({ mine: 'skipped', count: 2 });
+  expect((await view('tomas')).guesses).toEqual({ mine: null, count: 2 });
+  expect(JSON.stringify(await view('ravi'))).not.toContain('mina');
+  await stopTest(w.as('owner'), t.id);
+  expect((await view('tomas')).guesses).toEqual({ mine: null, count: 2, totals: { A: 1, B: 1 } });
+});
+
+it('counts the items of the kind finished since the start, and how many of them were drawn', async () => {
+  const w = world(); const t = await w.running(good);
+  w.later({ hours: 1 });
+  const a = w.newItem(), b = w.newItem(), c = w.newItem(); w.newItem({ type: '10043' });
+  await draw(w.as('ravi'), a.id, 60); await draw(w.as('ravi'), b.id, 60);
+  for (const i of [a, b, c]) w.jira.items.get(i.id)!.done = w.now();
+  const r = await getTest(w.as('ravi'), '10001', t.id);
+  expect(r.ok && r.data.checks).toContainEqual({ good: false, text: 'Only 2 of the 3 briefs finished since the start went through the test. The rest may be different.' });
+});
+
+it('lists the project’s tests with their status and kept sentence, and nothing more', async () => {
+  const w = world(); const t = await w.running(good); const d = await w.draft({ ...good, question: 'Should we pair on reviews?' });
+  const r = await listTests(w.as('ravi'), '10001');
+  if (!r.ok) throw new Error(r.say);
+  const byId = Object.fromEntries(r.data.map((x) => [x.id, x]));
+  expect(byId[d.id]).toMatchObject({ question: 'Should we pair on reviews?', status: 'draft', sentence: null });
+  expect(byId[t.id]).toMatchObject({ question: good.question, status: 'running', one: 'brief', ways: { A: { name: good.ways.A.name } } });
+  expect(typeof byId[t.id]!.sentence).toBe('string');
+  expect(JSON.stringify(r.data)).not.toMatch(/seed|ravi|createdBy/);
+  expect(await listTests(w.as('ravi'), '10002')).toEqual({ ok: true, data: [] });
+});
