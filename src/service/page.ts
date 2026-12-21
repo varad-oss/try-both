@@ -1,7 +1,7 @@
 import type { Test } from '../core/model';
 import type { DraftView } from '../core/functions';
 import { testView, type PageInput, type TestList, type TestRow, type TestView } from '../core/page';
-import type { Summary } from '../core/summary';
+import { SHAPE, type Summary } from '../core/summary';
 import { SAY } from '../core/words';
 import { done, refuse, type Ctx, type Result } from './context';
 import { guessKey, type GuessRecord } from './guesses';
@@ -53,7 +53,7 @@ export async function listTests(ctx: Ctx, projectId: string): Promise<Result<Tes
   for (const [i, t] of tests.entries()) {
     if (!t || t.projectId !== projectId) continue;
     // A started test without a kept summary gets one now, once.
-    const sum = t.status === 'draft' ? undefined : (sums[i] ?? (await summary(ctx, t.id)));
+    const sum = t.status === 'draft' ? undefined : (sums[i]?.v === SHAPE ? sums[i] : await summary(ctx, t.id));
     rows.push({
       id: t.id, question: t.question, status: t.status, one: t.one, many: t.many, workTypeId: t.workType.id,
       ways: { A: { name: t.ways.A.name }, B: { name: t.ways.B.name } },

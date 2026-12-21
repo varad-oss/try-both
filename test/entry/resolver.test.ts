@@ -50,8 +50,16 @@ it('lets the request for consent through unchanged', async () => {
 it('turns any other failure into a kind sentence that gives nothing away', async () => {
   const w = world(); await w.running(good); const item = w.newItem();
   const tab = table(w, (c) => ({ ...c, store: { ...c.store, get: async () => { throw new Error('secret internals 12345'); } } }));
-  const r = await call(tab, 'getPanel', onItem('ravi', item.id));
+  const r = await call(tab, 'draw', onItem('ravi', item.id, { expected: 60 }));
   expect(r).toEqual({ ok: false, say: "Couldn't save that. Your tap is still here." });
+});
+it('says a failed read could not load, not that a tap was lost', async () => {
+  const w = world(); const t = await w.running(good); const item = w.newItem();
+  const tab = table(w, (c) => ({ ...c, store: { ...c.store, get: async () => { throw new Error('secret internals 12345'); } } }));
+  const loadFailed = { ok: false, say: "Couldn't load this. Nothing is lost." };
+  expect(await call(tab, 'getPanel', onItem('ravi', item.id))).toEqual(loadFailed);
+  expect(await call(tab, 'getTest', onPage('mina', { testId: t.id }))).toEqual(loadFailed);
+  expect(await call(tab, 'listTests', onPage('mina'))).toEqual(loadFailed);
 });
 it('rebuilds the summary after a change, so the page follows along', async () => {
   const w = world(); const t = await w.running(good); const item = w.newItem();

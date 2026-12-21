@@ -109,6 +109,9 @@ export const describe = (e: unknown): string => {
   return `${String(err?.name)} ${String(err?.code ?? '')} ${String(err?.message ?? '')}`.slice(0, 300);
 };
 
+/** Functions that only read. When one fails, nothing the person did was lost. */
+const READS = new Set(['getPanel', 'getRev', 'listTests', 'getTest', 'getDraft', 'countRecent', 'workTypes']);
+
 export const isConsent = (e: unknown): boolean =>
   e instanceof Error && (e.name === 'NEEDS_AUTHENTICATION_ERR' || e.message.includes('NEEDS_AUTHENTICATION_ERR'));
 
@@ -129,6 +132,6 @@ export async function call(table: Table, name: string, req: Req): Promise<Result
   } catch (e) {
     if (isConsent(e)) throw e;
     console.error(`Try Both: ${name} failed`, describe(e));
-    return refuse(SAY.failed);
+    return refuse(READS.has(name) ? SAY.notLoaded : SAY.failed);
   }
 }

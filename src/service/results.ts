@@ -1,5 +1,5 @@
 import { SIZES, type Way } from '../engine/index';
-import { summarise, type Summary } from '../core/summary';
+import { SHAPE, summarise, type Summary } from '../core/summary';
 import type { Test } from '../core/model';
 import { SAY } from '../core/words';
 import { done, refuse, type Ctx, type Result } from './context';
@@ -43,7 +43,7 @@ export async function rebuild(ctx: Ctx, testId: string): Promise<Summary> {
 /** The kept summary, rebuilt when it is older than two minutes. An ended test's summary stays as it is. */
 export async function summary(ctx: Ctx, testId: string): Promise<Summary> {
   const kept = await ctx.store.get<Summary>(sumKeys.sum(testId));
-  if (kept) {
+  if (kept?.v === SHAPE) {
     const t = await loadTest(ctx, testId);
     if (t?.ended && kept.at >= t.ended.at) return kept;
     if (ctx.now() - kept.at <= STALE) return kept;

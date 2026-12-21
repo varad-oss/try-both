@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 import { getDraft, getTest, listTests } from '../../src/service/page';
 import { guess } from '../../src/service/guesses';
 import { draw } from '../../src/service/pieces';
-import { stopTest } from '../../src/service/results';
+import { stopTest, sumKeys } from '../../src/service/results';
 import { answer, handOver } from '../../src/service/life';
 import { good, world } from '../helpers';
 
@@ -91,4 +91,20 @@ it('lists each started test with the engine’s verdict and its size', async () 
   const rows = r.ok ? r.data.tests : [];
   expect(rows.find((x) => x.id === t.id)).toMatchObject({ verdict: 'too-early', planned: 40 });
   expect(rows.find((x) => x.id === d.id)?.verdict).toBeUndefined();
+});
+
+it('rebuilds a summary kept by an older version instead of trusting its shape', async () => {
+  const w = world(); const t = await w.running(good);
+  const item = w.newItem();
+  await draw(w.as('ravi'), item.id, 60);
+  await stopTest(w.as('owner'), t.id);
+  // As phase 2 kept it: no open list, no left-out count, no shape number.
+  const kept = await w.store.get<Record<string, unknown>>(sumKeys.sum(t.id));
+  const { open: _o, leftOut: _l, v: _v, ...old } = kept!;
+  await w.store.set(sumKeys.sum(t.id), old);
+  expect((await getTest(w.as('mina'), '10001', t.id)).ok).toBe(true);
+  await w.store.set(sumKeys.sum(t.id), old);
+  const list = await listTests(w.as('mina'), '10001');
+  expect(list.ok && list.data.tests.find((x) => x.id === t.id)?.sentence).toEqual(expect.any(String));
+  expect((await w.store.get<Record<string, unknown>>(sumKeys.sum(t.id)))?.open).toEqual(expect.any(Array));
 });

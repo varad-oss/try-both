@@ -20,7 +20,12 @@ export interface SettledPiece {
   state: 'finished' | 'open' | 'missing';
 }
 
+/** The shape of a kept summary. Raise it when the shape changes: older ones are then rebuilt, not trusted. */
+export const SHAPE = 2;
+
 export interface Summary {
+  /** The shape it was kept in; see SHAPE. */
+  v: number;
   rev: number;
   at: number;
   judgement: Omit<Judgement, 'analysis'>;
@@ -44,6 +49,7 @@ export function summarise(t: Test, pieces: readonly Piece[], answers: readonly (
   const finished = new Map(s.rows.map((r) => [r.id, r]));
   const missing = new Set(s.missing.map((m) => m.id));
   return {
+    v: SHAPE,
     closed: s.closed,
     judgement,
     analysis,
