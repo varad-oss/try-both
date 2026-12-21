@@ -56,3 +56,5 @@ document.getElementById('new')!.onclick = async () => {
   (document.getElementById('tid') as HTMLInputElement).value = saved.data.id;
   log(`Start ${saved.data.id}: ${JSON.stringify(await invoke('startTest', { testId: saved.data.id }))}`);
 };
+document.getElementById('stop')!.onclick = async () => log(`Stop ${tid()}: ${JSON.stringify(await invoke('stopTest', { testId: tid() }))}`);
+document.getElementById('decideA')!.onclick = async () => log(`Decide ${tid()}: ${JSON.stringify(await invoke('decide', { testId: tid(), choice: 'A', showOnNew: true }))}`);
