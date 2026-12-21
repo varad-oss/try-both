@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Try Both check</title>
+    <style>
+      body { font: 14px/1.45 var(--ds-font-family-body, system-ui, sans-serif); color: var(--ds-text, #172b4d); background: var(--ds-surface, #fff); margin: 24px; }
+      button, input { font: inherit; margin: 2px 4px 2px 0; }
+      pre { background: var(--ds-background-neutral, #f1f2f4); padding: 8px; white-space: pre-wrap; word-break: break-all; }
+    </style>
+  </head>
+  <body>
+    <h1>Task 10 check: 20 draws at the same moment (throwaway)</h1>
+    <button id="run">Run the check</button> <button id="clean">Clean up</button>
+    <div><input id="tid" placeholder="test id" size="16" /> <button id="start">Start this test</button> <button id="del">Delete this test</button></div>
+    <pre id="out"></pre>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
