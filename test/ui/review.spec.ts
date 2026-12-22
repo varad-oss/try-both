@@ -53,7 +53,8 @@ test('What works here has the switch for showing a chosen way on new work', asyn
 test('the first visit offers no button that does nothing', async ({ page }) => {
   await page.goto('/?show=empty');
   await expect(page.getByRole('button', { name: 'Plan a test' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'See it with a sample team' })).toHaveCount(0);
+  await page.getByRole('button', { name: 'See it with a sample team' }).click();
+  await expect(page.getByText('This is a sample team.')).toBeVisible();
 });
 
 test('an average at the right end of the axis keeps its label inside the page', async ({ page }) => {

@@ -1,4 +1,4 @@
-import team from '../sample/team.json';
+import team from '../sample/team.json' with { type: 'json' };
 import type { Way } from '../engine/index';
 import type { Answer, Piece, Test, Use } from './model';
 export { SAMPLE_LABEL } from './model';

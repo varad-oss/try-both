@@ -32,7 +32,8 @@ export function AnswerForm({ intro, chips, acts, onBack }: { intro: string; chip
 }
 
 export function Answer(v: Of<'answer'>) {
-  return <AnswerForm intro={`${v.from} handed you this ${v.one}.`} chips={v.chips} acts={v} />;
+  const intro = v.note ? `You handed this ${v.one} to yourself. ${v.note}` : `${v.from} handed you this ${v.one}.`;
+  return <AnswerForm intro={intro} chips={v.chips} acts={v} />;
 }
 
 export function Done(v: Of<'done'>) {

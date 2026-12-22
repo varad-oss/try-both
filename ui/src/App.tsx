@@ -4,6 +4,7 @@ import { call } from './bridge';
 import { useLoad } from './load';
 import { FirstVisit } from './screens/FirstVisit';
 import { NewTest } from './screens/NewTest';
+import { Sample } from './screens/Sample';
 import { Failed, Loading } from './screens/States';
 import { TestList } from './screens/TestList';
 import { TestPage } from './screens/TestPage';
@@ -12,7 +13,7 @@ import { SAY } from './words';
 
 type Tab = 'tests' | 'works';
 /** What the Tests tab shows: chosen by the app at first (`auto`), then by the person. */
-export type Shown = { kind: 'auto' } | { kind: 'list' } | { kind: 'test'; id: string } | { kind: 'plan'; draftId?: string };
+export type Shown = { kind: 'auto' } | { kind: 'list' } | { kind: 'test'; id: string } | { kind: 'plan'; draftId?: string } | { kind: 'sample' };
 
 export function App() {
   const [tab, setTab] = useState<Tab>('tests');
@@ -62,12 +63,13 @@ function Tests({ list, shown, show, saved, changed }: { list: Listed; shown: Sho
   }
   // A test just started may not be in the list yet: Forge's listing can lag a few seconds.
   if (shown.kind === 'test' && !rows.some((r) => r.id === shown.id)) return <TestPage key={shown.id} id={shown.id} onBack={toList} onChanged={changed} />;
-  if (rows.length === 0) return <FirstVisit mayCreate={list.may.create} onPlan={() => show({ kind: 'plan' })} />;
+  if (shown.kind === 'sample') return <Sample onGone={toList} />;
+  if (rows.length === 0) return <FirstVisit mayCreate={list.may.create} onPlan={() => show({ kind: 'plan' })} onSample={() => show({ kind: 'sample' })} />;
   const first = shown.kind === 'auto' && rows.length === 1 && rows[0]!.status !== 'draft' ? rows[0] : undefined;
   const row = shown.kind === 'test' ? rows.find((r) => r.id === shown.id) : first;
   if (row && row.status !== 'draft') return <TestPage key={row.id} id={row.id} question={row.question} onBack={toList} onChanged={changed} />;
   // Someone who may not plan can do nothing with a draft, so drafts are not offered to them.
-  return <TestList rows={list.may.create ? rows : rows.filter((r) => r.status !== 'draft')} mayCreate={list.may.create} onNew={() => show({ kind: 'plan' })}
+  return <TestList rows={list.may.create ? rows : rows.filter((r) => r.status !== 'draft')} mayCreate={list.may.create} onNew={() => show({ kind: 'plan' })} onSample={() => show({ kind: 'sample' })}
     onOpen={(id) => show(rows.find((r) => r.id === id)?.status === 'draft' ? { kind: 'plan', draftId: id } : { kind: 'test', id })} />;
 }
 
