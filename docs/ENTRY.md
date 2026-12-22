@@ -47,11 +47,11 @@ Walked through on 22 December 2026 on a free Jira site made that day, which had 
 4. **See it with a sample team**: the sample appears within a few seconds. Then **Play the next two weeks**: it plays to the end in under 30 seconds.
 5. **Try it on a work item.** It makes a work item (KAN-1 on our site) and links to it. Open it; the section **Which way** is in the right-hand column, below Details (open it if it is closed). Choose how long it should take, draw, hand over to yourself, and answer as the next person.
 6. Press **Ask Rovo**, choose the agent **Try Both** (search for it if it is not listed), and ask "Help me with" and the item's key. It looks up the item's way and answers within about half a minute.
-7. **Remove the sample** cleans up.
+7. **Remove the sample** cleans up: it deletes the item it made and takes the page back to the start screen. If you leave the page first, **See it with a sample team** brings the sample back where you left it; it is never listed among your tests.
 
 ## Still open for the entry
 
-- Done on 22 December: sharing on, installed from the link on a clean site, every step timed (above). Not done: a private window (the browser pane keeps one sign-in), and step 7 on the clean site.
+- Done on 22 December: sharing on, installed from the link on a clean site, every step timed (above). Not done: a private window (the browser pane keeps one sign-in).
 - Someone who did not build it follows the guide alone.
 - The MCP tools: a site admin turns them on in Atlassian Administration, and someone signs in from an outside assistant (check 6 in `docs/VERIFIED.md`).
 - The video, the form, the rules and the trademark search (document 09's checklist).

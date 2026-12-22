@@ -176,4 +176,5 @@ A free Jira site made that day by the owner's account (`try-both-clean.atlassian
 | Sample team | **works.** Sample within about 8 s; "Play the next two weeks" played to day 21 in under 30 s |
 | Try it on a work item | **works.** Made KAN-1 with the label `try-both-sample`. The panel **Which way** asked the time first, drew "Rovo drafts, we fix it", handed over, took the answer, and said "40 of 41 briefs finished" |
 | Rovo on a free site | **works.** Rovo is there; the agent is found by searching "Try Both". "Help me with KAN-1" read the skill, called Get way for item and answered "KAN-1 is finished", which was true |
-| Not checked | A private window; someone else following the guide; Remove the sample on this site |
+| Remove the sample | **works.** After leaving the page, it opened on the start screen (the sample is never listed); See it with a sample team brought it back at day 21 with KAN-1 counted (40 of 41). Remove the sample deleted KAN-1 (the space's search then found no items) and showed the start screen |
+| Not checked | A private window; someone else following the guide |
