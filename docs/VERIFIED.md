@@ -164,3 +164,16 @@ The only account ID in these answers is inside Forge's own context token for the
 | Check | What we saw |
 |---|---|
 | `permissions.content.styles: unsafe-inline` taken out of the manifest, deployed to development | **works.** As Varad Test, the running checklist test drew as before: the progress bar's segments, both lanes, the stick with its hatched fixing part and "average 49 min" in place. The console showed no Content Security Policy errors. The built `static/app/index.html` has no inline style; React sets style values through the DOM, which the policy allows |
+
+## Task 23: install from the link on a clean site, 22 December 2026
+
+A free Jira site made that day by the owner's account (`try-both-clean.atlassian.net`, a Kanban software space KAN), production version 2.3.0, from the shared install link.
+
+| Step | What we saw |
+|---|---|
+| Install link | **works.** "Try Both, by Varad Pandare (Try Both)", five permissions, Get app. The site list showed only sites the account administers. Pressing Install to "Up-to-date" in `forge install list`: about 35 s |
+| Page on a software space | **works.** Under **More**, at `/jira/software/projects/KAN/apps/<appId>/<envId>`. Start screen within about 12 s of the first opening. No "Allow access" prompt appeared for the installing admin |
+| Sample team | **works.** Sample within about 8 s; "Play the next two weeks" played to day 21 in under 30 s |
+| Try it on a work item | **works.** Made KAN-1 with the label `try-both-sample`. The panel **Which way** asked the time first, drew "Rovo drafts, we fix it", handed over, took the answer, and said "40 of 41 briefs finished" |
+| Rovo on a free site | **works.** Rovo is there; the agent is found by searching "Try Both". "Help me with KAN-1" read the skill, called Get way for item and answered "KAN-1 is finished", which was true |
+| Not checked | A private window; someone else following the guide; Remove the sample on this site |
