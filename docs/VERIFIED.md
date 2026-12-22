@@ -147,3 +147,14 @@ Timed in the browser pane as Varad Test, from Jira's own network timings (the ap
 | Just after a deploy | The first opening is slow: 7.3 s for the page and 6.2 s for the panel. Later ones are warm |
 
 Five and four openings, not ten each: Forge's spread between openings is wider than any gain we could still make.
+
+## Task 21: raw answers during a running test, 22 December 2026
+
+Read in the browser pane's network log as Varad Test (a teammate, not an admin, not the maker), on the running checklist test.
+
+| Answer | What it held |
+|---|---|
+| Panel of TB-37 (Varad Pandare's piece) | `{"state":"someoneElses","one":"task","maker":"Varad Pandare","canTakeOver":true}`. No way, no instruction |
+| The test page (`getTest`) | The question, both ways with their instructions (they are the test itself), the engine's sentence and detail, two lanes of sticks with minutes and use but no item and no person, counts, the five checks, `"guesses":{"mine":"skipped","count":1}`, and the open pieces as item key, time and "waiting for maker". No seed, no lots, no other person's guess, no account ID, no name next to a time |
+
+The only account ID in these answers is inside Forge's own context token for the person who asks. Seen once: with a single finished piece, someone who knows which item finished can tell its way from the lanes. That is how the page is designed (picture 1 shows the sticks while a test runs); it fades as more pieces finish.
