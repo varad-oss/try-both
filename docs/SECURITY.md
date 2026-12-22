@@ -12,7 +12,7 @@ Task 21, with the `forge-security-review` skill, on branch `phase6-quality`. The
 |---|---|---|
 | The skill's 46 Forge rules, run with Semgrep 1.179.0 (already installed; the rules are in OpenGrep's format, which Semgrep reads) | ran, 0 errors | 40 rules apply to TypeScript; 0 findings in 42 files of `src`, 69 with `ui/src` and the manifest |
 | gitleaks 8.30.1, whole git history | ran | 56 commits, no secrets |
-| FSRT (Atlassian's Forge scanner) | **not run** | The skill's script downloads it from GitHub; downloading needs the owner's yes, which was not asked while they were away. A coverage gap, not a clean result |
+| FSRT (Atlassian's Forge scanner) v0.1.1, run 22 December 2026 at the owner's request | ran, 0 findings, with a limit | Downloaded from `atlassian-labs/FSRT` and checked against the skill's pinned SHA-256. **On the repository as it is**, FSRT could not read six of the seven handlers ("Not a function"): resolver functions are registered in a loop and the five actions are taken from an object, which it does not follow, so it checked only `panelLabel`. **On a throwaway copy** where only `src/index.ts` writes each of the 28 resolver functions and five actions out by name, every checker ran with no errors and found nothing. What it may still not reach: each resolver function goes through a lookup table inside `call()`, and Jira is called through an injected port, so its data-flow checks may stop before the service code and the three `asApp()` calls. Those are covered by hand below and in `docs/AUDIT.md` |
 | OpenGrep itself | not run | Same reason; Semgrep ran the same rules instead |
 
 ## By hand

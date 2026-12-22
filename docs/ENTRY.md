@@ -52,7 +52,7 @@ What we checked, and where:
 | 3,000 rounds of 36 draws at once, and 1,000 rounds with draws dying half-way, all keep the lot | `test/service/hammer.test.ts` |
 | Nobody but the maker gets a piece's way while the test runs: checked in code for every function, and in the raw network answers on the site | `docs/AUDIT.md`, `docs/VERIFIED.md`, task 21 |
 | The agent answered document 05's forty questions on the site: 36 of the 38 that could be asked passed, and every question about a hidden way passed | `test/agent/results.md` |
-| Security review with Atlassian's Forge rules and a secrets scan of the whole history: nothing found | `docs/SECURITY.md` |
+| Security review with Atlassian's Forge rules, Atlassian's FSRT scanner and a secrets scan of the whole history: nothing found (FSRT's reach is limited; see the file) | `docs/SECURITY.md` |
 | Light, dark, keyboard and 400% zoom are checked on every screen of the page, and reduced motion on the screens that move; the panel was seen by eye on the site | `test/ui/*.spec.ts` with axe in each, `docs/VERIFIED.md` |
 | Installed from the link on a new free site and the whole guide followed, from install to clean-up, including the agent drawing an item | `docs/VERIFIED.md`, task 23 |
 | The whole month of building and testing used about 0.1% of Forge's free compute, and cost nothing | `docs/COST.md` |

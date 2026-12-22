@@ -9,7 +9,7 @@ Phase 7: what can be done without the owner is done. Gate 6 passed on 22 Decembe
 2. ~~Install on a clean site~~: done on 22 December on `try-both-clean.atlassian.net` (free site, software space), every step timed in `docs/VERIFIED.md`. Still needed: someone who did not build it follows `docs/ENTRY.md`'s guide alone.
 3. The real team of document 08 (task 22), and the by-hand week with a coin. "What we learned" in the entry waits for these.
 4. MCP: a site admin turns the tools on in Atlassian Administration, and someone signs in from an outside assistant (check 6).
-5. ~~The usage page~~: read on 22 December, $0 and about 0.1% of the free compute (`docs/COST.md`). Still open: FSRT, which needs a download the owner must allow (`docs/SECURITY.md`).
+5. ~~The usage page~~: read on 22 December, $0 and about 0.1% of the free compute (`docs/COST.md`). ~~FSRT~~: run on 22 December at the owner's request, 0 findings; it could read every handler only on a copy with the handlers written out by name, and may not follow calls into the service code (`docs/SECURITY.md`).
 6. ~~Trademark search~~: done for the US register and the Marketplace (`docs/ENTRY.md`). ~~Licences~~: `docs/LICENCES.md`. Still open: the voice for the video (or keep the captioned draft), uploading it, the submission form, the rules and the legal-age check (document 09).
 7. On the test site one-atlas: delete the three test-plan drafts saved by the agent runs (a project admin can), and TB-36 to TB-39 if they are not wanted. The clean site is empty again: Remove the sample took out both sample items on 22 December, including KAN-3, which the agent had drawn.
 
