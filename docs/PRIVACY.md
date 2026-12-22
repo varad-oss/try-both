@@ -15,11 +15,12 @@ For each test a team runs:
 - the question, the names of the two ways, a one-line instruction for each, the kind of work and the planned number of pieces;
 - for each piece of work in the test: the Jira item's ID and key, which way it drew, the minutes the person expected and spent, and the dates;
 - the Atlassian account IDs of the person who did the piece, the person it was handed to, the person who answered how usable it was, and the people who guessed which way would be quicker;
-- the team's decision at the end.
+- the team's decision at the end;
+- also: the account IDs of the person who planned the test and of the person who decided it; the minutes the clock suggested at hand-over; which pieces were left out of the test, and when; and, when a maker chose to work another way, the short reason they typed.
 
 It also sets a small marker on each Jira item in a test (an item property, `try-both`), and keeps the list of the kinds of work being tested in an app property, with no names or times.
 
-It does not keep names, email addresses or the content of your work items. Names are read from Jira when a screen needs them, as the person who is looking.
+It does not keep names, email addresses or the content of your work items. The only free text it keeps is what people type into Try Both itself: the question, the ways and their instructions, and a reason for working another way. Names are read from Jira when a screen needs them, as the person who is looking.
 
 ## Who sees what
 

@@ -23,6 +23,16 @@ Task 21, with the `forge-cost-optimizer` skill, against the costs planned in doc
 
 ## Needs measurement
 
-- **Memory.** Functions run with 512 MB. The work is small (at most 80 pieces in memory), so 256 MB would likely do and would halve the GB-seconds of each call, but it can also make calls slower. Try it once the usage page shows real numbers.
+- **Memory.** Functions run with 512 MB. The work is small (at most 80 pieces in memory), so 256 MB would likely do and would halve the GB-seconds of each call, but it can also make calls slower. **Decided 22 December: keep 512 MB.** The usage page (below) shows the whole build month used about 0.12% of the free compute, so halving it saves nothing anyone pays for, while slower calls would make the page and panel, already above document 08's targets, slower still.
 - **Forge Realtime** in place of polling would remove the polling calls entirely, but it needs a new package (`@forge/realtime`), which needs the owner's yes.
-- **The usage page** after a full sample and one real test, compared with document 03's estimate of about 10 KB per page visit and 20 KB per rebuild: for the owner, in the developer console.
+- **The usage page**, read on 22 December in the developer console (Usage and charges, 1 to 22 December, both environments, both sites; data may lag an hour). This month held all of the building: the forty questions twice, the twenty-draw check, both people's site checks, the timings and a clean install with a full sample.
+
+| Usage type | Included free | Used | Charge |
+|---|---|---|---|
+| Functions, compute | 200,000 GB-seconds | 245.67 GB-seconds | $0 |
+| Key-value store, reads | 0.1 GB | 0.0007 GB | $0 |
+| Key-value store, writes | 0.1 GB | 0.0001 GB | $0 |
+| Logs written | 1 GB | 0 GB (rounded) | $0 |
+| SQL, object store, containers, LLM credits | | 0 | $0 |
+
+  Reads of 0.7 MB for a month of heavy testing fit document 03's estimate. A real team still needs a real test before a per-team figure is claimed.

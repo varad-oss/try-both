@@ -6,3 +6,9 @@ static/app
 test-results
 playwright-report
 security-audit-artifacts/
+video/*.mp4
+video/demo/.hyperframes/
+video/demo/.thumbnails/
+video/demo/renders/
+video/.*hf-transaction*
+video/work-*/
