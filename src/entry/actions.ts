@@ -16,6 +16,8 @@ type Payload = Record<string, unknown> & { context?: { jira?: { projectKey?: unk
 export function actions(ctxFor: (me: string) => Ctx, pageUrl: (base: string, project: Project) => string) {
   const run = <T>(name: string, fn: (ctx: Ctx, links: Links, p: Payload) => Promise<T>) =>
     async (payload: unknown, context: ActionContext | undefined) => {
+      // The tool's name only: no input, no person. The forty questions check which tool ran.
+      console.info(`Try Both: tool ${name}`);
       const me = context?.principal?.accountId ?? context?.accountId;
       if (typeof me !== 'string' || me === '') return oops(SAY.signIn, 'Say that they need to sign in to Jira.');
       const p: Payload = payload !== null && typeof payload === 'object' ? (payload as Payload) : {};

@@ -2,9 +2,9 @@
 
 ## Now
 
-Phase 0, task 2: first deploy and the ten checks. Seven of ten done (see `docs/VERIFIED.md`). Waiting for the owner on three: dark mode (check 4), MCP (check 6), a second account (check 8). The throwaway code lives on branch `phase0-checks` until those are done.
+Phase 5, task 19: the forty questions in Rovo chat. Run 1 is half done (questions 1 to 17, saved in `test/agent/results.md`); question 8 failed and 37 and 12 were weak, so the agent's instructions were sharpened (development 2.23.0). On 22 December the Jira site signed this browser out; the rest of run 1 and all of run 2 wait until the owner signs in again. Meanwhile phase 6 work that needs no site goes on.
 
-Phase 1 merged into main on 21 December (owner: "Merge and start"). Phase 2 (the panel) passed gate 2 and was merged into main on 21 December (owner: "merge and start phase 3"). Phase 3 (the page) on branch `phase3-page`: tasks 12 to 16 done; gate 3 next (fresh review, deploy to development, two-browser check on the real site, then merge). On 22 December the owner added `System Design Rules/` (a universal playbook and web design rules) and asked for it to be followed, with visual references from its section 2.2: see `docs/REFERENCE_RESEARCH.md`. The owner is asleep and asked for steady work without questions (21 Dec, late): every call made meanwhile is under Decisions.
+Phases 1 to 4 are merged into main; production runs 2.1.0. Phase 5 is on branch `phase5-assistants`. The owner asked for steady work to the end without questions, with production deploys after checks: every call made meanwhile is under Decisions. Still with the owner: the MCP tools need an admin switch and a sign-in from an outside assistant.
 
 Test site: https://one-atlas-j1w7o.atlassian.net (free demo site, made with `forge site provision` on 21 December 2026, active, expires 21 March 2027).
 Code: https://github.com/varad-oss/try-both (private).
