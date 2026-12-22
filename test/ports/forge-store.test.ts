@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { kvsStore, type KvsLike } from '../../src/ports/forge-store';
 
-/** A stand-in for Forge's kvs that behaves as seen on the real site (docs/VERIFIED.md, check 2). */
+/** A stand-in for Forge's kvs that behaves as seen on the real site (docs/checks/VERIFIED.md, check 2). */
 function fakeKvs(code = 'KEY_CONFLICT') {
   const data = new Map<string, unknown>();
   const batches: number[] = [];

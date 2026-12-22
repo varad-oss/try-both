@@ -13,7 +13,7 @@ angle: show the real app, in the order of the story
 
 ## Intent
 
-A captioned draft of the Try Both entry video, with no voice and no music. It follows the "The video" table in `docs/ENTRY.md` and shows only real pictures of the live app on a clean site. Calm and plain, like the app itself. The owner may later record a voice over it or replace it.
+A captioned draft of the Try Both entry video, with no voice and no music. It follows the "The video" table in `docs/submission/ENTRY.md` and shows only real pictures of the live app on a clean site. Calm and plain, like the app itself. The owner may later record a voice over it or replace it.
 
 ## Assets
 

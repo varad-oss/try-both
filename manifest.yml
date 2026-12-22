@@ -51,7 +51,7 @@ modules:
   rovo:skill:
     - key: which-way
       source:
-        dir: skills/which-way
+        dir: agent/skills/which-way
       dependencies:
         tools:
           - start-item
@@ -197,7 +197,7 @@ resources:
   - key: icons
     path: static/icons
   - key: prompts
-    path: prompts
+    path: agent/prompts
 
 permissions:
   scopes:

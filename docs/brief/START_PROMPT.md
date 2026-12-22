@@ -41,7 +41,7 @@ Wait for my answer before you write code.
 - **Tests first.** Write the test from the plan, see it fail, write the code, see it pass, commit. One task, one commit or more, never half a task.
 - **Copy the engine, don't rewrite it.** It has been tested against an independent version and on thousands of made-up teams. If you believe it is wrong, show me with a test.
 - **Match the pictures.** After each screen, take a picture of your own, put it next to ours, and list the differences before you call it done.
-- **Atlassian changes often.** Before you use a module, a call or a limit for the first time, open its current documentation and compare it with `docs/06-platform-notes.md`. If they differ, the documentation wins; note it in `docs/VERIFIED.md`.
+- **Atlassian changes often.** Before you use a module, a call or a limit for the first time, open its current documentation and compare it with `docs/06-platform-notes.md`. If they differ, the documentation wins; note it in `docs/checks/VERIFIED.md`.
 - **Keep `PROGRESS.md`:** the current task, what is done with its proof (test count, picture, link), what is open, decisions you took and why. Update it before every commit. A new session must be able to go on from this file alone.
 - **At the end of each phase, stop.** Run every test. Go through the requirements of that phase one by one and write: met, with proof; not met; changed. Show me what the plan's gate table lists. Go on when I say so.
 - **Small decisions are yours.** Take them, write them down. Ask me when it changes what people see, what we store, who may do what, the permissions, or the schedule.

@@ -184,7 +184,7 @@ A free Jira site made that day by the owner's account (`try-both-clean.atlassian
 
 ## Task 23b: the judges' guide by a brand-new account, 22 December 2026
 
-A new Atlassian account the owner made and signed in (personal email domain), with no site of its own. I followed `docs/ENTRY.md` "Guide for judges" in the browser pane at 1440 by 900. I built the app and wrote the guide, so this checks the steps on a fresh account, not whether a stranger understands them.
+A new Atlassian account the owner made and signed in (personal email domain), with no site of its own. I followed `docs/submission/ENTRY.md` "Guide for judges" in the browser pane at 1440 by 900. I built the app and wrote the guide, so this checks the steps on a fresh account, not whether a stranger understands them.
 
 | Step | What happened | Time |
 |---|---|---|

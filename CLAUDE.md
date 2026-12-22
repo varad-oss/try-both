@@ -2,7 +2,7 @@
 
 A Jira app on Atlassian Forge. A team compares two ways of doing the same kind of work, by lot, counting the maker's time and the next person's fixing time, and gets one honest sentence.
 
-**Where things are:** in `docs/`: 01 product, 02 design, 03 architecture, 04 engine, 05 agent and MCP, 06 platform notes, 07 build plan, 08 tests and impact, 09 video and entry, 10 risks and decisions. `reference/` holds the tested engine, its tests, the simulations, the sample team, the screens, the module plan and the agent's texts. `PROGRESS.md` says where we are. `docs/VERIFIED.md` says what we have seen work on a real site.
+**Where things are:** in `docs/`: 01 product, 02 design, 03 architecture, 04 engine, 05 agent and MCP, 06 platform notes, 07 build plan, 08 tests and impact, 09 video and entry, 10 risks and decisions. `reference/` holds the tested engine, its tests, the simulations, the sample team, the screens, the module plan and the agent's texts. `PROGRESS.md` says where we are. `docs/checks/VERIFIED.md` says what we have seen work on a real site.
 
 **At the start of every session:** read `PROGRESS.md`, run `git status` and the tests, say in two sentences where we are, then go on with the next open step of `docs/07-build-plan.md`.
 

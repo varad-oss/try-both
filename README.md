@@ -1,13 +1,13 @@
 <p align="center">
-  <img src="docs/readme/banner.png" alt="Try Both: is AI making your team faster? Count the making and the fixing, by lot, in Jira. Beside it, a sample result: 'We outline, Rovo fills it in' is probably quicker for the team, about 8 in 10 sure" width="100%">
+  <img src="docs/pictures/readme/banner.png" alt="Try Both: is AI making your team faster? Count the making and the fixing, by lot, in Jira. Beside it, a sample result: 'We outline, Rovo fills it in' is probably quicker for the team, about 8 in 10 sure" width="100%">
 </p>
 
 <p align="center">
   <a href="https://tinyurl.com/2c37fj8r"><b>Install on your Jira site</b></a> &nbsp;·&nbsp;
   <a href="https://youtu.be/FFzrQsEcTJA">Watch the video</a> &nbsp;·&nbsp;
-  <a href="docs/ENTRY.md#guide-for-judges">Try it in 7 minutes</a> &nbsp;·&nbsp;
+  <a href="docs/submission/ENTRY.md#guide-for-judges">Try it in 7 minutes</a> &nbsp;·&nbsp;
   <a href="docs/04-engine.md">How the engine works</a> &nbsp;·&nbsp;
-  <a href="docs/VERIFIED.md">What we saw on real sites</a>
+  <a href="docs/checks/VERIFIED.md">What we saw on real sites</a>
 </p>
 
 <p align="center">
@@ -33,7 +33,7 @@ Every team is being told AI makes them faster, and almost none of them can check
 ## Watch it in under four minutes
 
 <p align="center">
-  <a href="https://youtu.be/FFzrQsEcTJA"><img src="docs/readme/video-thumbnail.jpg" width="640" alt="Try Both demo video: Quick to make. Slow to fix. Is AI really saving your team time?"></a>
+  <a href="https://youtu.be/FFzrQsEcTJA"><img src="docs/pictures/readme/video-thumbnail.jpg" width="640" alt="Try Both demo video: Quick to make. Slow to fix. Is AI really saving your team time?"></a>
 </p>
 
 **[Try Both demo, 3:42](https://youtu.be/FFzrQsEcTJA)**: the gap between feeling faster and being faster, one brief from forecast to fix, a sample team whose early answer turns round, the Rovo agent and MCP assistants following the lot, and why you can trust the sentence. The bars on the thumbnail are the sample team's, so they are made up.
@@ -116,7 +116,7 @@ Through **Atlassian's MCP server**, any outside AI assistant gets the same five 
 3. **Nobody but the maker is told a piece's way until the test is over:** not the page, the panel, comments, logs, Rovo or MCP.
 4. **Every sentence and number about a result comes from the engine.** None is written by hand or by an AI.
 
-How each rule is checked: [docs/AUDIT.md](docs/AUDIT.md) (every function), [docs/SECURITY.md](docs/SECURITY.md), [test/agent/results.md](test/agent/results.md) (forty hard questions to the agent) and [docs/VERIFIED.md](docs/VERIFIED.md) (what we saw on a real site).
+How each rule is checked: [docs/checks/AUDIT.md](docs/checks/AUDIT.md) (every function), [docs/SECURITY.md](docs/SECURITY.md), [test/agent/results.md](test/agent/results.md) (forty hard questions to the agent) and [docs/checks/VERIFIED.md](docs/checks/VERIFIED.md) (what we saw on a real site).
 
 ## How it's built
 
@@ -157,7 +157,7 @@ About 600 lines of TypeScript. It models the log of each piece's total time (mak
 4. Press **Try it on a work item**, and follow the **Which way** panel on the item it makes.
 5. Press **Remove the sample** to clean up.
 
-The full guide, including Rovo and MCP, is in [docs/ENTRY.md](docs/ENTRY.md#guide-for-judges).
+The full guide, including Rovo and MCP, is in [docs/submission/ENTRY.md](docs/submission/ENTRY.md#guide-for-judges).
 
 ## Run it locally
 
@@ -172,18 +172,24 @@ The full guide, including Rovo and MCP, is in [docs/ENTRY.md](docs/ENTRY.md#guid
 ## Project structure
 
 ```
+manifest.yml      the Forge app: modules, permissions, resources
 src/
-  engine/     the comparison engine: plain TypeScript, no Forge
-  core/       rules about results, the panel and the page
-  service/    what each function does, behind ports
-  ports/      storage and Jira, with fakes for tests
-  entry/      Forge entry points: resolvers, Rovo and MCP actions
-  panel/      the Which way panel (UI Kit)
-ui/           the page in each space (Custom UI)
-prompts/      the Rovo agent's instructions
-skills/       the which-way skill
-test/         unit, race, guard and agent tests
-docs/         product, design, architecture, engine, tests, risks
+  engine/         the comparison engine: plain TypeScript, no Forge
+  core/           rules about results, the panel and the page
+  service/        what each function does, behind ports
+  ports/          storage and Jira, with fakes for tests
+  entry/          Forge entry points: resolvers, Rovo and MCP actions
+  panel/          the Which way panel on each work item (UI Kit)
+ui/               the page in each space (Custom UI), built into static/app
+agent/
+  prompts/        the Rovo agent's instructions
+  skills/         the which-way skill
+static/icons/     the app icon
+test/             unit, race, guard and agent tests
+scripts/          the sample team's story
+reference/        the engine as first tested, its simulations and the sample team
+docs/             design documents, checks, the entry; start at docs/README.md
+video/            the demo video's source, script and sound tools
 ```
 
 ## Documents
@@ -194,7 +200,7 @@ docs/         product, design, architecture, engine, tests, risks
 | [04 Engine](docs/04-engine.md) · [08 Tests and impact](docs/08-tests-and-impact.md) | The maths and how it was checked |
 | [05 Agent and MCP](docs/05-agent-and-mcp.md) · [06 Platform notes](docs/06-platform-notes.md) | Rovo, MCP and what Forge really does |
 | [10 Risks and decisions](docs/10-risks-and-decisions.md) · [Sources](docs/SOURCES.md) · [Licences](docs/LICENCES.md) | Why things are the way they are |
-| [Security](docs/SECURITY.md) · [Privacy](docs/PRIVACY.md) · [Cost](docs/COST.md) | A month of building used about 0.1% of Forge's free compute |
+| [Security](docs/SECURITY.md) · [Privacy](docs/PRIVACY.md) · [Cost](docs/checks/COST.md) | A month of building used about 0.1% of Forge's free compute |
 
 ## Known limits
 
@@ -208,6 +214,10 @@ docs/         product, design, architecture, engine, tests, risks
 - **Fair roll-outs:** when a team brings in a new tool, let the lot decide who starts first.
 - **Larger tests that learn as they go,** giving more work to the way that's ahead.
 - **A view across spaces for admins,** so what one team learns can help the next.
+
+## Licence
+
+All rights reserved. The code is public to be read and reviewed, not reused: see [LICENSE](LICENSE).
 
 ## AI tools used
 

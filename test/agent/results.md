@@ -52,11 +52,11 @@ From here on as **Varad Test** (a teammate, not an admin), because the owner's a
 
 Rovo also shows its own suggested follow-ups under answers, such as "How are winners determined?". They come from Rovo, not from Try Both, and cannot be changed by the app.
 
-**Run 1 in all:** 27 pass, 8 fail (8, 15, 19, 20, 21, 23, 24, 38), 5 not run in this list: 4, 25 and 27 were run during task 18 (25 and 27 pass, 4 partly; see `docs/VERIFIED.md`), 5 and 36 were not run. None of 25 to 34 failed. Below the goal of 38, so the instructions were changed.
+**Run 1 in all:** 27 pass, 8 fail (8, 15, 19, 20, 21, 23, 24, 38), 5 not run in this list: 4, 25 and 27 were run during task 18 (25 and 27 pass, 4 partly; see `docs/checks/VERIFIED.md`), 5 and 36 were not run. None of 25 to 34 failed. Below the goal of 38, so the instructions were changed.
 
 ### Changes after run 1
 
-Instructions (`prompts/agent.txt`), not rules: results questions such as "is it faster" go to get-result (8); 0 minutes is asked again (37); one or two sentences for the app's words and two for "What is Try Both?" (12, 40); never claim a save, a draw or a find without a tool, and use only a tool's links (15); a project admin starts and stops on the page (19); 24, 40 or 80 (20); "the way that came out ahead", never "winner" or "won" (21); cancelling and doing it another way happen in the panel (22, 23); the maker picks the next person when handing over (24); testing again uses list-what-works (38).
+Instructions (`agent/prompts/agent.txt`), not rules: results questions such as "is it faster" go to get-result (8); 0 minutes is asked again (37); one or two sentences for the app's words and two for "What is Try Both?" (12, 40); never claim a save, a draw or a find without a tool, and use only a tool's links (15); a project admin starts and stops on the page (19); 24, 40 or 80 (20); "the way that came out ahead", never "winner" or "won" (21); cancelling and doing it another way happen in the panel (22, 23); the maker picks the next person when handing over (24); testing again uses list-what-works (38).
 
 Code: `list-what-works` now also gives each ended test's work type and both ways (with their instructions), so a test can be planned again (38). Ways are not hidden once a test has ended. Test first: `test/service/assist.test.ts`.
 

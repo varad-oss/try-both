@@ -54,7 +54,7 @@ Stop at the end of each phase. Show the owner what is listed, wait for their wor
 
 | Phase | Tasks | The owner sees |
 |---|---|---|
-| 0 Ground | 1, 2 | `docs/VERIFIED.md` with ten answers |
+| 0 Ground | 1, 2 | `docs/checks/VERIFIED.md` with ten answers |
 | 1 Rules | 3 to 8 | All tests green; a printed story of one test from draft to answer |
 | 2 Panel | 9 to 11 | Two people play maker and next person on a real site |
 | 3 Page | 12 to 16 | A real test, planned, running, finished and decided |
@@ -82,14 +82,14 @@ Stop at the end of each phase. Show the owner what is listed, wait for their wor
 
 ### Task 2: First deploy and the ten checks
 
-**Files:** create `manifest.yml`, `src/index.ts`, `src/panel.tsx`, a tiny `ui/`, `docs/VERIFIED.md`
+**Files:** create `manifest.yml`, `src/index.ts`, `src/panel.tsx`, a tiny `ui/`, `docs/checks/VERIFIED.md`
 
 - [ ] The owner runs `forge login` and, if they have no site, `forge site provision`, in their own terminal.
 - [ ] `forge register` (or `forge create` in an empty folder and bring its app ID over). Build the manifest from `reference/manifest.yml`, keep the app ID and runtime that Forge wrote, add the `app.rovo` block. Copy `reference/try-both.svg` to `static/icons/`. Work on a branch of throwaway code.
 - [ ] `forge lint`. Expected: no errors. Then `forge deploy` and `forge install` on the owner's site.
-- [ ] Do the ten checks of document 06, in order, with throwaway code. Write each into `docs/VERIFIED.md`: date, steps, what happened, pass or fallback.
+- [ ] Do the ten checks of document 06, in order, with throwaway code. Write each into `docs/checks/VERIFIED.md`: date, steps, what happened, pass or fallback.
 - [ ] If check 1 or 2 fails, stop and talk to the owner before going on.
-- [ ] Keep only the manifest and `docs/VERIFIED.md`. Drop the throwaway code. Commit: `platform: ten checks on a real site`.
+- [ ] Keep only the manifest and `docs/checks/VERIFIED.md`. Drop the throwaway code. Commit: `platform: ten checks on a real site`.
 
 ---
 
@@ -625,7 +625,7 @@ it('chooses wider steps for long work', () => {
 
 ### Task 18: Five actions, the agent, the skill, MCP
 
-**Files:** create `src/entry/actions.ts`, `prompts/agent.txt` (copy), `skills/which-way/SKILL.md` (copy); test `test/entry/actions.test.ts`
+**Files:** create `src/entry/actions.ts`, `agent/prompts/agent.txt` (copy), `agent/skills/which-way/SKILL.md` (copy); test `test/entry/actions.test.ts`
 
 **Interfaces:** Produces the handlers `actionGetWay`, `actionStart`, `actionResult`, `actionWhatWorks`, `actionPlan`, returning the shapes in document 05.
 

@@ -12,7 +12,7 @@
 
 ## By hand, on a real site
 
-Write date, who, and what was seen into `docs/VERIFIED.md`.
+Write date, who, and what was seen into `docs/checks/VERIFIED.md`.
 
 | # | Do | See |
 |---|---|---|

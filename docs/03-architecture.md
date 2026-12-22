@@ -56,8 +56,8 @@ src/
     label.ts       the lozenge on the closed panel
   panel/         UI Kit screens
 ui/              Custom UI source: React + Vite -> static/app
-prompts/agent.txt
-skills/which-way/SKILL.md
+agent/prompts/agent.txt
+agent/skills/which-way/SKILL.md
 test/            mirrors src
 ```
 
