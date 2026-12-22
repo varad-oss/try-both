@@ -163,7 +163,7 @@ Not legal advice; a quick look, so the owner can decide whether to search furthe
 - [x] Live version deployed (2.3.0), sharing on, licensing off, installed from the link on a clean site
 - [ ] Sample works for someone without admin rights: seen on the test site as Varad Test (phase 4); not yet on the clean site
 - [x] `app.rovo` in the manifest
-- [ ] No errors in the log during a full run: the console showed 0 of 2 sites sharing logs; check `forge logs -e production` after a recorded run
+- [x] No errors in the log during a full run: `forge logs -e production --since 1d` after the clean-site run on 22 December showed only the agent's tool lines and no errors
 - [x] No keys in code, history or pictures (gitleaks, `docs/SECURITY.md`; pictures cropped to the app)
 - [ ] Everything in the video can be done by a judge (once the video exists)
 
