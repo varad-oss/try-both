@@ -11,6 +11,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/varad-oss/try-both/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/varad-oss/try-both/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="Atlassian Forge" src="https://img.shields.io/badge/Atlassian%20Forge-runs%20on%20Atlassian-25476a?style=flat-square&logo=atlassian&logoColor=white">
   <img alt="Jira, Rovo and MCP" src="https://img.shields.io/badge/Jira%20%C2%B7%20Rovo%20%C2%B7%20MCP-one%20app-25476a?style=flat-square&logo=jira&logoColor=white">
   <img alt="TypeScript strict" src="https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat-square&logo=typescript&logoColor=white">

@@ -12,7 +12,7 @@ export type Verdict =
 /**
  * When the app may say what. The spoken chance is one step more careful than the calculated one,
  * because in simulated teams with small real differences the calculation was a little too sure.
- * See docs/design/04 for the table behind each number.
+ * See docs/04 for the table behind each number.
  */
 export const RULES = {
   /** Say nothing about a winner before each way has this many finished pieces. */
