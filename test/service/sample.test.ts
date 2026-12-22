@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { openSample, playSample, removeSample, sampleId, SAMPLE_LABEL, trySampleItem } from '../../src/service/sample';
-import { answer, handOver } from '../../src/service/life';
+import { answer, handOver, takeOver } from '../../src/service/life';
 import { draw } from '../../src/service/pieces';
 import { getPanel } from '../../src/service/panel';
 import { getTest, listTests } from '../../src/service/page';
@@ -99,6 +99,16 @@ it('removes every key and item it made', async () => {
   expect(await w.store.list('')).toEqual([]);
   expect(w.jira.find(key)).toBeUndefined();
   expect(ok(await openSample(w.as('owner'), P)).items).toEqual([]);
+});
+
+it('leaves no guess behind when someone else takes a sample item over', async () => {
+  const w = world();
+  const { key } = ok(await trySampleItem(w.as('ravi'), P));
+  const item = w.jira.find(key)!;
+  ok(await draw(w.as('ravi'), item.id, 60));
+  ok(await takeOver(w.as('mina'), item.id));
+  ok(await removeSample(w.as('owner'), P));
+  expect(await w.store.list('')).toEqual([]);
 });
 
 it('tells a person who may not delete items which ones to delete, and still clears the rest', async () => {

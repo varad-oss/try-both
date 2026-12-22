@@ -110,7 +110,9 @@ export function forgeJira(a: ApiLike = api as unknown as ApiLike, now: () => num
       return r ? this.item(String(r.id)) : null;
     },
     async deleteItem(itemId) {
-      return (await user().requestJira(route`/rest/api/3/issue/${itemId}`, { method: 'DELETE' })).ok;
+      const r = await user().requestJira(route`/rest/api/3/issue/${itemId}`, { method: 'DELETE' });
+      // Already gone, as after a removal that was cut short and then tried again.
+      return r.ok || r.status === 404;
     },
     async markDrawn(itemId) {
       const r = await a.asApp().requestJira(route`/rest/api/3/issue/${itemId}/properties/try-both`, { method: 'PUT', headers: JSON_HEADERS, body: JSON.stringify({ in: 1 }) });

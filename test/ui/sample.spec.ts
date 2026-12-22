@@ -29,7 +29,7 @@ test('can be paused, go on, and be skipped to the end', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Go on' })).toBeFocused();
   await page.getByRole('button', { name: 'Skip to the end' }).click();
   await expect(page.getByRole('heading', { name: END })).toBeVisible();
-  await expect(page.getByRole('status')).toContainText(END);
+  await expect(page.getByRole('status').last()).toContainText(END);
 });
 
 test('makes a sample item to try, and says where it is', async ({ page }) => {
@@ -62,4 +62,29 @@ test('a project with tests still reaches the sample from its list', async ({ pag
   await page.goto('/?show=list');
   await page.getByRole('button', { name: 'See it with a sample team' }).click();
   await expect(page.getByText('This is a sample team.')).toBeVisible();
+});
+
+test('keeps keyboard focus on the main button as it changes', async ({ page }) => {
+  await page.goto('/?show=empty');
+  await page.getByRole('button', { name: 'See it with a sample team' }).click();
+  await page.getByRole('button', { name: 'Play the next two weeks' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('button', { name: 'Pause' })).toBeFocused();
+  await expect(page.getByRole('status').last()).toHaveText('Playing the next two weeks.');
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('button', { name: 'Go on' })).toBeFocused();
+  await page.getByRole('button', { name: 'Skip to the end' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('button', { name: 'Play again' })).toBeFocused();
+});
+
+test('keeps focus when the play ends by itself, and says what was made', async ({ page }) => {
+  await page.goto('/?show=empty');
+  await page.getByRole('button', { name: 'See it with a sample team' }).click();
+  await page.getByRole('button', { name: 'Play the next two weeks' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('button', { name: 'Play again' })).toBeFocused({ timeout: 15_000 });
+  await expect(page.locator('#sample-said')).toHaveText('');
+  await page.getByRole('button', { name: 'Try it on a work item' }).click();
+  await expect(page.locator('#sample-said')).toContainText('Made MKT-41.');
 });

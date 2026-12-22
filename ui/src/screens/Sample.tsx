@@ -27,10 +27,12 @@ function Played({ start, onGone }: { start: SampleView; onGone: () => void }) {
   const [made, setMade] = useState<string | null>(null);
   const [said, setSaid] = useState<string | null>(null);
   const [status, setStatus] = useState('');
-  const goOn = useRef<HTMLButtonElement>(null);
+  const main = useRef<HTMLButtonElement>(null);
   const v = shown.view;
   const line = (f: SampleFrame) => SAY.dayLine(f.day, f.view.progress.finished, f.view.test.planned, f.view.test.many);
-  const tell = (f: SampleFrame) => setStatus(`${line(f)} ${f.view.reading.sentence}`);
+  /** Cleared first, so the same words said twice are read twice. */
+  const announce = (text: string) => { setStatus(''); requestAnimationFrame(() => setStatus(text)); };
+  const tell = (f: SampleFrame) => announce(`${line(f)} ${f.view.reading.sentence}`);
   const ended = frames === null ? start.day !== shown.day || start.view.progress.toDraw === 0 : at >= frames.length;
 
   useEffect(() => {
@@ -47,9 +49,12 @@ function Played({ start, onGone }: { start: SampleView; onGone: () => void }) {
       if (r.ok) then(r.data, r.note); else setSaid(r.say);
     } catch { setSaid(SAY.failedSave); } finally { setBusy(false); }
   };
-  const play = () => act(() => call('playSample', {}), (d) => { setTitles(d.titles); setFrames(d.frames); setAt(0); setPlaying(true); });
-  const pause = () => { setPlaying(false); tell(shown); requestAnimationFrame(() => goOn.current?.focus()); };
-  const skip = () => { if (!frames) return; const last = frames[frames.length - 1]!; setShown(last); setAt(frames.length); setPlaying(false); tell(last); };
+  const go = () => { setPlaying(true); announce(SAY.playing); };
+  const play = () => act(() => call('playSample', {}), (d) => { setTitles(d.titles); setFrames(d.frames); setAt(0); go(); });
+  const pause = () => { setPlaying(false); tell(shown); };
+  const skip = () => { if (!frames) return; const last = frames[frames.length - 1]!; setShown(last); setAt(frames.length); setPlaying(false); tell(last); main.current?.focus(); };
+  // One main button that changes its words, so keyboard focus stays on it.
+  const [mainLabel, onMain] = frames === null || ended ? [ended ? SAY.playAgain : SAY.play, () => void play()] : playing ? [SAY.pause, pause] : [SAY.goOn, go];
   const [gone, setGone] = useState<string | null>(null);
 
   if (gone) return <div className="say gone"><p className="careline" role="alert">{gone}</p><button type="button" onClick={onGone}>{SAY.back}</button></div>;
@@ -58,25 +63,16 @@ function Played({ start, onGone }: { start: SampleView; onGone: () => void }) {
       <div className="sample-note">
         <p><b>{SAY.sampleIs}</b> {SAY.sampleMadeUp}</p>
         <div className="buttons">
-          {frames === null || ended ? (
-            <button type="button" className="go" disabled={busy} onClick={() => void play()}>{ended ? SAY.playAgain : SAY.play}</button>
-          ) : (
-            <>
-              {playing ? <button type="button" className="go" onClick={pause}>{SAY.pause}</button>
-                : <button type="button" className="go" ref={goOn} onClick={() => setPlaying(true)}>{SAY.goOn}</button>}
-              <button type="button" onClick={skip}>{SAY.skipToEnd}</button>
-            </>
-          )}
+          <button type="button" className="go" ref={main} aria-disabled={busy} onClick={() => !busy && onMain()}>{mainLabel}</button>
+          {frames !== null && !ended && <button type="button" onClick={skip}>{SAY.skipToEnd}</button>}
           <button type="button" disabled={busy} onClick={() => void act(() => call('trySampleItem', {}), (d) => setMade(d.key))}>{SAY.tryItem}</button>
           <button type="button" className="plain" disabled={busy} onClick={() => void act(() => call('removeSample', {}), (_d, note) => (note ? setGone(note) : onGone()))}>{SAY.removeSample}</button>
         </div>
       </div>
-      {made && (
-        <div className="made">
-          <p role="status">{SAY.made(made)}</p>
-          <button type="button" className="link" onClick={() => void openItem(made)}>{SAY.openKey(made)}</button>
-        </div>
-      )}
+      <div className="made">
+        <p id="sample-said" role="status">{made && SAY.made(made)}</p>
+        {made && <button type="button" className="link" onClick={() => void openItem(made)}>{SAY.openKey(made)}</button>}
+      </div>
       {said && <p className="careline" role="alert">{said}</p>}
       <div className="top"><div><h1>{v.test.question}</h1><p className="quiet">{line(shown)}</p></div></div>
       <div className="say">

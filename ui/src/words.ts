@@ -16,6 +16,7 @@ export const SAY = {
   sampleMadeUp: 'The numbers are made up. The answer is worked out from them in the same way as for your own work.',
   play: 'Play the next two weeks',
   playAgain: 'Play again',
+  playing: 'Playing the next two weeks.',
   pause: 'Pause',
   goOn: 'Go on',
   skipToEnd: 'Skip to the end',

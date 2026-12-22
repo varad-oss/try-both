@@ -103,3 +103,8 @@ it('says someone can open an item only when Jira names that very person', async 
   expect(await j.canSee('acc-mina', 'MKT-1')).toBe(false);
   expect(calls[0]!.path).toMatch(/^\/rest\/api\/3\/user\/viewissue\/search\?/);
 });
+
+it('counts an item that is already gone as deleted, and a refusal as not', async () => {
+  expect(await forgeJira(fakeApi(() => ({ status: 404 })).api, () => NOW).deleteItem('20001')).toBe(true);
+  expect(await forgeJira(fakeApi(() => ({ status: 403 })).api, () => NOW).deleteItem('20001')).toBe(false);
+});

@@ -112,7 +112,8 @@ export async function takeOver(ctx: Ctx, itemId: string): Promise<Result<Piece>>
   if (piece.handed) return refuse(SAY.handedAlready(t.one));
   const r = await save(ctx, t, { ...piece, maker: ctx.me });
   // The new maker now knows the way, so a guess from them would no longer be a guess.
-  if (r.ok) await skipGuess(ctx, t.id);
+  // In the sample nobody guesses, and its removal clears no guesses.
+  if (r.ok && !t.sample) await skipGuess(ctx, t.id);
   return r;
 }
 
