@@ -172,6 +172,25 @@ it('lists finished tests and what the team decided, newest first', async () => {
   expect(r.tests[0]!.decided).toBeNull();
 });
 
+it('gives each ended test its work type and both ways, so it can be planned again', async () => {
+  const w = world();
+  await w.finished({ ...good, planned: 24 });
+  const r = await whatWorks(w.as('mina'), links, { project: 'MKT' });
+  if (!('tests' in r)) fail();
+  expect(r.tests[0]).toMatchObject({ workType: 'Brief', ways: [good.ways.A, good.ways.B] });
+  expect(r.do).toContain('plan-test');
+});
+
+it('says nothing about the ways of a test that still runs', async () => {
+  const w = world();
+  await w.running(good);
+  const r = await whatWorks(w.as('mina'), links, { project: 'MKT' });
+  for (const way of [good.ways.A, good.ways.B]) {
+    expect(JSON.stringify(r)).not.toContain(way.name);
+    expect(JSON.stringify(r)).not.toContain(way.how);
+  }
+});
+
 it('saves a plan as a draft and starts nothing', async () => {
   const w = world();
   const r = await planTest(w.as('ravi'), links, {

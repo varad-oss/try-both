@@ -6,7 +6,7 @@ import type { Ctx } from './context';
 import { getTest, listTests } from './page';
 import { getPanel } from './panel';
 import { draw } from './pieces';
-import { saveDraft } from './tests';
+import { loadTest, saveDraft } from './tests';
 
 /** Where links point. Built by the entry, which knows the site and the app. */
 export interface Links { item(key: string): string; page(project: Project): string }
@@ -20,7 +20,8 @@ export interface ResultAnswer {
 }
 
 export interface WhatWorksAnswer {
-  tests: { question: string; sentence: string; decided: string | null; link: string }[];
+  /** Only ended tests, so their ways are no longer hidden from anyone. */
+  tests: { question: string; sentence: string; decided: string | null; workType: string; ways: { name: string; how: string }[]; link: string }[];
   say?: string; do: string;
 }
 
@@ -96,11 +97,17 @@ export async function whatWorks(ctx: Ctx, links: Links, input: { project?: unkno
   const list = await listTests(ctx, p.id);
   if (!list.ok) return oops(ASK.cantFindProject(p.key), ASK.checkKey);
   const ended = list.data.tests.filter((t) => t.status === 'ended').sort((a, b) => (b.ended?.at ?? 0) - (a.ended?.at ?? 0) || a.id.localeCompare(b.id));
-  const tests = ended.map((t) => ({
-    question: t.question, sentence: t.sentence ?? '',
-    decided: t.decision && t.decision.choice !== 'free' ? t.ways[t.decision.choice].name : null,
-    link: links.page(p),
-  }));
+  const full = await Promise.all(ended.map((t) => loadTest(ctx, t.id, p.id)));
+  const tests = ended.map((t, i) => {
+    const f = full[i];
+    return {
+      question: t.question, sentence: t.sentence ?? '',
+      decided: t.decision && t.decision.choice !== 'free' ? t.ways[t.decision.choice].name : null,
+      workType: f?.workType.name ?? '',
+      ways: f ? [{ name: f.ways.A.name, how: f.ways.A.how }, { name: f.ways.B.name, how: f.ways.B.how }] : [],
+      link: links.page(p),
+    };
+  });
   return tests.length === 0 ? { tests, say: ASK.noneFinished, do: ASK.offerPlan } : { tests, do: ASK.listed };
 }
 

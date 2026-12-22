@@ -52,7 +52,7 @@ export const ASK = {
   askWhichWords: 'Ask which one, then call get-result with words from its question.',
   repeat: 'Repeat the sentence word for word, then the detail if it helps. Calculate nothing.',
   noneFinished: 'No test has finished in that project yet.',
-  listed: 'Repeat each sentence word for word. Say what the team decided where it did.',
+  listed: 'Repeat each sentence word for word. Say what the team decided where it did. To test one again, use its question, work type and ways in plan-test.',
   noType: (project: string, asked: string, names: string[]) => `${project} has no work type called ${asked}. It has: ${names.join(', ')}.`,
   askType: 'Ask which one they mean.',
   drafted: 'Saved as a draft. Nothing changes for the team until a project admin starts it.',

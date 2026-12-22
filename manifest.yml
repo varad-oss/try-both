@@ -122,7 +122,8 @@ modules:
       name: List what works
       function: action-what-works
       actionVerb: GET
-      description: Finished tests of a project and what the team decided, newest first.
+      description: Finished tests of a project, newest first, with what the team decided,
+        and each test's work type and ways so it can be planned again.
       inputs:
         project:
           title: Project
