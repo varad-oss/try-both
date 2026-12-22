@@ -52,10 +52,7 @@ Code: https://github.com/varad-oss/try-both (private).
 
 ## Open
 
-- Task 2: manifest, deploy, install, the ten checks of document 06, `docs/VERIFIED.md`.
-- Phase 1 (tasks 3 to 8) can go on while the site is not ready.
-- The owner's week by hand with a coin (document 08). Reminded on 21 December.
-- A second person on the test site (see below).
+See "Waiting for the owner" under Now: everything still open needs the owner.
 
 ## Answers from the owner (21 December 2026)
 

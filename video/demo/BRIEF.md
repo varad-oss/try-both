@@ -25,8 +25,9 @@ A captioned draft of the Try Both entry video, with no voice and no music. It fo
 
 ## Notes
 
-- Sentence case, no em dashes. Never: experiment, variant, winner, significant, proven.
-- The sample team is labelled "Sample team. The numbers are made up." on every scene that shows it.
-- Captions repeat no result number of the sample: the picture shows the engine's own sentence. The only numbers in captions are document 08's allowed ones (8,000 made-up teams, 93 in 100, METR's own result).
+- Sentence case, no em dashes. Never: experiment, variant, winner, significant, proven, compliance.
+- The sample is labelled on every scene that shows it: "Sample team. The numbers are made up." on the page scenes, "Sample item. The team is made up." on the panel scenes.
+- Captions repeat no result number of the sample: the picture shows the engine's own sentence. The only numbers in captions are document 08's allowed ones: Atlassian's survey (89% of executives say faster, 6% are sure of a return), 8,000 made-up teams, about 93 in 100, METR's own result.
 - Inter, to match the app's own fallback font: a deliberate match with the pictures.
 - Autonomous run (the owner asked for no questions): one monolithic composition with one clip per scene, since every scene is the same shape (caption column and picture).
+- `hyperframes init` also wrote AGENTS.md and CLAUDE.md with its own tool notes. They were removed so the repository's own CLAUDE.md is the only set of rules; `npx hyperframes docs` gives the same notes.

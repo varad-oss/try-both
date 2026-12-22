@@ -33,6 +33,16 @@ The `@forge/*` packages are Atlassian's, used under the Atlassian Developer Term
 | `vite` | ^8.4.5 |
 | `vitest` | ^5.1.2 |
 
+## Tools used for the draft video, not shipped
+
+The captioned draft in `video/demo/` is HTML rendered to MP4. Neither tool is part of the app or its `package.json`.
+
+| Tool | Version | Licence |
+|---|---|---|
+| `hyperframes` (HeyGen), run with `npx` | 0.8.157 | Apache-2.0 |
+| GSAP (GreenSock), loaded by the video page | 3.14.2 | GSAP standard no-charge licence, https://gsap.com/standard-license |
+| Inter typeface, embedded by `hyperframes` when it renders | bundled | SIL Open Font License 1.1 |
+
 ## AI tools
 
 - Claude (Anthropic), in Claude Code: planning, code, tests, reviews and the written texts.

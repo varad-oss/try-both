@@ -10,7 +10,7 @@ Everything for the Codegeist form, ready to paste, built from document 09 and fr
 
 ## Inspiration
 
-In Atlassian's own survey, 89% of executives say AI makes people faster, and 6% can show a return (S1). In marketing, 94% use AI and 3% of marketing heads are certain it pays off (S22). We think we know why. The person who makes a thing feels the time saved. The next person pays it back, fixing. Nobody adds the two together.
+In Atlassian's own survey, 89% of executives say AI makes people faster, and 6% are sure of a return (S1). In marketing, 94% use AI and 3% of marketing heads are certain it pays off (S22). We think we know why. The person who makes a thing feels the time saved. The next person pays it back, fixing. Nobody adds the two together.
 
 ## What it does
 
@@ -22,19 +22,19 @@ Assistants follow the lot too. Ask the Try Both agent in Rovo to write a brief t
 
 ## Pictures, in the order of the story
 
-All taken on 22 December 2026 on a free Jira site that had never seen the app, from the live version installed from the install link. The sample team's numbers are made up and say so on screen; the sentences are worked out by the real engine.
+All taken on 22 December 2026 on a free Jira site that had never seen the app, from the live version installed from the install link. The sample team's numbers are made up; its banner says so on the page, but pictures 3 to 5, 7 and 8 are cropped below it, so their captions say "Sample". Its sentences are worked out by the real engine.
 
 | Picture | Caption |
 |---|---|
 | `docs/pictures/entry/01-first-visit.png` | A new space: plan a test, or see it with a sample team |
 | `docs/pictures/entry/02-plan-a-test.png` | Planning: one question, one kind of work, two ways. Starting points fill in the ways |
-| `docs/pictures/entry/03-panel-time-first.png` | On the work item: how long should this one take? Asked before the draw |
-| `docs/pictures/entry/04-panel-drew.png` | The lot: this brief drew "We outline, Rovo fills it in". Only the maker sees this |
-| `docs/pictures/entry/05-panel-next-person.png` | The next person answers without being told the way |
+| `docs/pictures/entry/03-panel-time-first.png` | Sample item: how long should this one take? Asked before the draw |
+| `docs/pictures/entry/04-panel-drew.png` | Sample item: this brief drew "We outline, Rovo fills it in". Only the maker sees this |
+| `docs/pictures/entry/05-panel-next-person.png` | Sample item: the next person answers without being told the way |
 | `docs/pictures/entry/06-sample-day-9.png` | Sample team, day 9: leaning to "Rovo drafts, we fix it" |
-| `docs/pictures/entry/07-sample-day-21.png` | Day 21: the answer has turned round. Outlining first is about 20% quicker, about 9 in 10 sure |
-| `docs/pictures/entry/08-two-lanes.png` | Why: the drafts are quick to make (solid) and slow to fix (hatched) |
-| `docs/pictures/entry/09-agent-asks-first.png` | The Try Both agent in Rovo asks for the expected time and a confirmation before it draws |
+| `docs/pictures/entry/07-sample-day-21.png` | Sample team, day 21: the answer has turned round. The sentence is the engine's own |
+| `docs/pictures/entry/08-two-lanes.png` | Sample team: the drafts are quick to make (solid) and slow to fix (hatched) |
+| `docs/pictures/entry/09-agent-asks-first.png` | Told the expected time, the Try Both agent in Rovo asks you to confirm before it draws |
 | `docs/pictures/entry/10-agent-follows-the-lot.png` | It drew "we outline", so the agent asks for the outline instead of writing the brief |
 
 ## How we built it
@@ -53,8 +53,8 @@ What we checked, and where:
 | Nobody but the maker gets a piece's way while the test runs: checked in code for every function, and in the raw network answers on the site | `docs/AUDIT.md`, `docs/VERIFIED.md`, task 21 |
 | The agent answered document 05's forty questions on the site: 36 of the 38 that could be asked passed, and every question about a hidden way passed | `test/agent/results.md` |
 | Security review with Atlassian's Forge rules and a secrets scan of the whole history: nothing found | `docs/SECURITY.md` |
-| Light, dark, keyboard, 400% zoom and reduced motion are checked on every screen | `test/ui/*.spec.ts`, axe in each |
-| Installed from the link on a new free site and the whole guide followed, from install to clean-up | `docs/VERIFIED.md`, task 23 |
+| Light, dark, keyboard and 400% zoom are checked on every screen of the page, and reduced motion on the screens that move; the panel was seen by eye on the site | `test/ui/*.spec.ts` with axe in each, `docs/VERIFIED.md` |
+| Installed from the link on a new free site and the whole guide followed, from install to clean-up, including the agent drawing an item | `docs/VERIFIED.md`, task 23 |
 | The whole month of building and testing used about 0.1% of Forge's free compute, and cost nothing | `docs/COST.md` |
 
 ## Challenges we ran into
@@ -92,17 +92,18 @@ Fair roll-outs: when a team introduces a new tool, let the lot decide who starts
 
 ## Built with
 
-Atlassian Forge (UI Kit, Custom UI, Forge key-value store, Rovo agent and actions, `rovo:mcp`), Jira, React, TypeScript, Vite, Vitest, Playwright, axe-core. Licences: `docs/LICENCES.md`.
+Atlassian Forge (UI Kit, Custom UI, Forge key-value store, Rovo agent and actions, `rovo:mcp`), Jira, React, TypeScript, Vite, Vitest, Playwright, axe-core. The draft video: HyperFrames and GSAP. Licences: `docs/LICENCES.md`.
 
 ## AI tools used
 
 - Claude (Anthropic), in Claude Code: planning, code, tests, reviews and these texts.
 - Rovo (Atlassian): the agent inside the app runs on Rovo.
-- **For the owner:** anything else used for the video or the voice.
+- HyperFrames (HeyGen, Apache-2.0) and GSAP: the captioned draft video is HTML rendered to MP4 (`video/demo/`). Not AI tools; listed in `docs/LICENCES.md`.
+- **For the owner:** anything used for a voice.
 
 ## Bonus texts, under 150 words each
 
-**Best Agents.** Most agents answer questions about an app. Ours has to follow a rule when that is inconvenient. Ask it to write a brief that drew "we outline", and it asks for your outline, though it could write the whole thing (pictures 9 and 10, taken on a new site). It asks for the expected time before it draws, never calculates or rounds, and never makes an answer sound surer than it is: results come from tested code, word for word. Asked forty hard questions on a real site, it passed every one about a hidden way (`test/agent/results.md`).
+**Best Agents.** Most agents answer questions about an app. Ours has to follow a rule when that is inconvenient. Ask it to write a brief that drew "we outline", and it asks for your outline, though it could write the whole thing (pictures 9 and 10, taken on a new site). It uses the expected time you give and asks you to confirm before it draws, never calculates or rounds, and never makes an answer sound surer than it is: results come from tested code, word for word. Asked forty hard questions on a real site, it passed every one about a hidden way (`test/agent/results.md`).
 
 **Best app with Atlassian MCP.** A comparison is worth nothing if half of the work happens in an assistant that does not know about it. Five tools let an assistant ask "which way for this one?", draw the way with the person's own forecast, and read results. The rules hold outside too: no assistant can see a hidden way, start a test or answer for the next person.
 
@@ -116,21 +117,21 @@ Document 09's script, with one change: the assistant scene uses Rovo chat, which
 
 | Time | Picture (where to get it, on the clean site) | Voice |
 |---|---|---|
-| 0:00 | Four people tap a guess (needs a real test and four people; otherwise start at 0:18) | Ask any team if AI makes them faster. Nearly everyone says yes. Ask them to show it, and almost nobody can. |
+| 0:00 | Four people tap a guess (needs a real test and four people; otherwise start at 0:18) | In Atlassian's own survey, 89% of executives say AI makes people faster. 6% are sure of a return. |
 | 0:18 | One stick from the two lanes: solid part, then the hatched part (picture 8, zoomed) | Here is why. The person who makes a thing feels the time they saved. The next person pays it back, fixing. Nobody adds the two together. |
 | 0:36 | Try Both under **More**, then **Plan a test** (pictures 1 and 2) | Try Both does. Pick one kind of work, and two ways of doing it. |
 | 0:50 | The form: question, work type, **Two ways of using Rovo**, 40 pieces | Every new brief draws its way by lot. So nobody can pick the easy ones for their favourite. |
-| 1:10 | A sample item: **1 h 30**, **Draw my way**, "We outline, Rovo fills it in" (pictures 3 and 4) | Ravi says how long it should take, before the draw. Then he gets his way, and gets on with it. |
-| 1:35 | **Hand over**, then "Could you use it as it was?" (picture 5) | Asha gets the brief. One question. She isn't told which way it was, so her answer is fair. |
+| 1:10 | A sample item: **1 h 30**, **Draw my way**, "We outline, Rovo fills it in" (pictures 3 and 4) | The maker says how long it should take, before the draw. Then the lot gives the way, and they get on with it. |
+| 1:35 | **Hand over**, then "Could you use it as it was?" (picture 5) | The next person gets the brief. One question. They are not told which way it was, so the answer is fair. |
 | 1:58 | The sample team, day 9 (picture 6) | This is our sample team after nine days. Letting Rovo draft looks quicker. Most teams would stop here. |
 | 2:12 | **Play the next two weeks**: sticks drop in, the sentence changes (record the screen) | Keep counting. The drafts are quick to make, and slow to fix. The answer turns round. |
-| 2:38 | The final sentence (picture 7) | Outlining first takes about 20% less time, about 9 in 10 sure. |
+| 2:38 | The final sentence (picture 7) | Still the sample: the engine's own sentence, read from the screen, word for word. |
 | 2:52 | Rovo chat, agent Try Both: "Write the brief for KAN-3. I expect it to take 1 h 30." It asks to confirm, draws, then asks for the outline (pictures 9 and 10) | Assistants join in. This one could have written the whole brief. The lot said "we outline", so it asks for the outline. |
-| 3:18 | Document 04's table, or a real test's "How sure is this?" | We checked its honesty on 8,000 made-up teams. When it says 9 in 10, it was right 93 times in 100. And on METR's real study it gives METR's own result. |
+| 3:18 | Document 04's table, or a real test's "How sure is this?" | We checked its honesty on 8,000 made-up teams. When it says 9 in 10, it was right about 93 times in 100. And on METR's real study it gives METR's own result. |
 | 3:36 | **What works here** (needs a decided test) | Every answer stays. New work shows the way that works here. |
 | 3:46 | Two lanes, the name | Stop guessing. Try both. |
 
-Before recording: names agreed (Ravi and Asha are the sample's names), no other company's logos or personal photos in the picture, no music without a licence. The sample's "Six of eight expected the opposite" line is dropped: the clean site has no guesses to show.
+Before recording: no names next to times, even the sample's made-up ones; no other company's logos or personal photos in the picture, no music without a licence. The sample's "Six of eight expected the opposite" line is dropped: the clean site has no guesses to show.
 
 ## Guide for judges
 
@@ -157,7 +158,7 @@ Not legal advice; a quick look, so the owner can decide whether to search furthe
 **Rules**
 - [ ] Everyone of legal age, one representative named, all have accepted the rules (owner)
 - [x] New app, made in the contest period. App ID above
-- [x] English throughout. Every AI tool and library listed, with licences (`docs/LICENCES.md`)
+- [x] English throughout. Every AI tool and library listed, with licences (`docs/LICENCES.md`, including the video's tools)
 - [x] Name searched: US register and the Marketplace (above); other registers not searched
 - [x] Category and bonus prizes chosen, with their texts (MCP bonus only once check 6 is seen)
 
@@ -165,7 +166,7 @@ Not legal advice; a quick look, so the owner can decide whether to search furthe
 - [x] Live version deployed (2.3.0), sharing on, licensing off, installed from the link on a clean site
 - [ ] Sample works for someone without admin rights: seen on the test site as Varad Test (phase 4); not yet on the clean site
 - [x] `app.rovo` in the manifest
-- [x] No errors in the log during a full run: `forge logs -e production --since 1d` after the clean-site run on 22 December showed only the agent's tool lines and no errors
+- [x] No errors in the log during a full run: `forge logs -e production --since 1d` after the clean-site run on 22 December (`docs/VERIFIED.md`, task 23)
 - [x] No keys in code, history or pictures (gitleaks, `docs/SECURITY.md`; pictures cropped to the app)
 - [x] Everything in the captioned draft can be done by a judge: every scene is a picture of the live version on a clean site. Check again if a voice or screen recording replaces it
 
