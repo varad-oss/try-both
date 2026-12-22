@@ -5,7 +5,7 @@
 Phase 7: what can be done without the owner is done. Gate 6 passed on 22 December: phase 6 merged into main (fresh review: one real fault fixed, a quiet summary was rebuilt on every read), production runs 2.3.0. The entry is drafted from the record in `docs/ENTRY.md`.
 
 **Waiting for the owner, in this order:**
-1. Sign in as Varad Pandare in the developer console and turn sharing on for production (licensing off). That gives the install link. The privacy policy is published at https://gist.github.com/varad-oss/6ed32bebac715b3f176138b3073830c2 (source: `docs/PRIVACY.md`; change both together).
+1. ~~Turn sharing on~~: done by the owner on 22 December (sharing with anyone). Still needed from the Distribution page: the installation link for production and Jira. The privacy policy is published at https://gist.github.com/varad-oss/6ed32bebac715b3f176138b3073830c2 (source: `docs/PRIVACY.md`; change both together).
 2. Install from the link on a site that has never seen the app, in a private window, and time each step (task 23). Then someone who did not build it follows `docs/ENTRY.md`'s guide alone.
 3. The real team of document 08 (task 22), and the by-hand week with a coin. "What we learned" in the entry waits for these.
 4. MCP: a site admin turns the tools on in Atlassian Administration, and someone signs in from an outside assistant (check 6).
