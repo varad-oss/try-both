@@ -67,6 +67,15 @@ function Shown({ view, stale, onChanged }: { view: TestView; stale: string | nul
   const [copied, setCopied] = useState<string | null>(null);
   const ended = test.status === 'ended';
   const empty = progress.finished + progress.open + progress.missing === 0;
+  // News is said once, politely, when the count or the sentence moves; never when the page opens.
+  const [news, setNews] = useState('');
+  const said = useRef(`${progress.finished}|${reading.sentence}`);
+  useEffect(() => {
+    const now = `${progress.finished}|${reading.sentence}`;
+    if (now === said.current) return;
+    said.current = now;
+    setNews(`${statusLine(test, progress)} ${reading.sentence}`);
+  }, [progress.finished, reading.sentence]);
 
   return (
     <>
@@ -81,6 +90,7 @@ function Shown({ view, stale, onChanged }: { view: TestView; stale: string | nul
         </div>
       </div>
       <p className="visually-hidden" role="status">{copied ?? ''}</p>
+      <p className="visually-hidden" role="status" id="news">{news}</p>
       {copied && <p className="quiet copied" aria-hidden="true">{copied}</p>}
       {stale && <p className="careline" role="status">{stale}</p>}
       {asking && <StopAsk view={view} onClose={closeAsk} onDone={() => { setAsking(false); onChanged(); }} />}

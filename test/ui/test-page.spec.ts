@@ -93,6 +93,19 @@ test('keeps up with new answers about every 10 seconds', async ({ page }) => {
   await expect.poll(count).toBeGreaterThan(before);
 });
 
+test('tells a screen reader, politely, when news arrives, and not when the page opens', async ({ page }) => {
+  await page.clock.install();
+  await open(page, 'live');
+  const news = page.locator('#news');
+  await expect(page.locator('main .top .quiet')).toContainText('of 40 briefs finished');
+  await expect(news).toHaveAttribute('role', 'status');
+  await expect(news).toHaveText('');
+  await page.clock.runFor(17_000);
+  await expect(news).toContainText(/\d+ of 40 briefs finished/);
+  const sentence = await page.locator('h2.sentence').innerText();
+  await expect(news).toContainText(sentence);
+});
+
 test('keeps the last good view when it cannot check for news', async ({ page }) => {
   await page.clock.install({ time: new Date('2026-12-22T14:12:00') });
   await open(page, 'flaky');
