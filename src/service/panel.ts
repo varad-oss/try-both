@@ -6,6 +6,7 @@ import { guessKey, type GuessRecord } from './guesses';
 import { testFor } from './pieces';
 import { placeKeys, type ItemMark } from './places';
 import { summary } from './results';
+import { sampleProgress } from './sample';
 import { keys, loadTest } from './tests';
 
 /** The panel of one item, for the person who asks. Only the view leaves the server. */
@@ -39,7 +40,11 @@ export async function getPanel(ctx: Ctx, itemId: string, timeZone: string): Prom
       input = { ...base, test: tipped, place: 'tip', tip: { finished: s.progress.finished, sentence: s.judgement.sentence } };
     }
   }
-  if (input.test) {
+  if (input.test?.sample) {
+    // The sample asks for no guess, and counts the visitor's piece with the made-up ones.
+    input.myGuess = { skipped: true };
+    if (input.progress) input.progress = await sampleProgress(ctx, input.test.projectId);
+  } else if (input.test) {
     const g = await ctx.store.get<GuessRecord>(guessKey(input.test.id, ctx.me));
     input.myGuess = !g ? null : 'way' in g ? { way: g.way } : { skipped: true };
   }

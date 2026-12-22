@@ -1,5 +1,6 @@
 import type { Draft, Test, Way } from './model';
 import type { TestList, TestView } from './page';
+import type { SampleFrame, SampleView } from './sample';
 
 /** What the server answers: data, or one plain sentence (and errors by field for a form). */
 export type Reply<T> = { ok: true; data: T; note?: string } | { ok: false; say: string; errors?: Record<string, string> };
@@ -30,6 +31,10 @@ export interface PageFunctions {
   testAgain: { in: { testId: string }; out: DraftView };
   deleteTest: { in: { testId: string }; out: null };
   guess: { in: { testId: string; way: Way | null }; out: null };
+  openSample: { in: Record<string, never>; out: SampleView };
+  playSample: { in: Record<string, never>; out: { frames: SampleFrame[]; titles: Record<string, string> } };
+  trySampleItem: { in: Record<string, never>; out: { key: string } };
+  removeSample: { in: Record<string, never>; out: { left: string[] } };
 }
 export type PageFunction = keyof PageFunctions;
 
@@ -37,5 +42,6 @@ export type PageFunction = keyof PageFunctions;
 const NAMES: Record<PageFunction, true> = {
   listTests: true, getTest: true, getDraft: true, getRev: true, workTypes: true, countRecent: true, saveDraft: true, startTest: true,
   stopTest: true, decide: true, drawMore: true, testAgain: true, deleteTest: true, guess: true,
+  openSample: true, playSample: true, trySampleItem: true, removeSample: true,
 };
 export const PAGE_FUNCTIONS = Object.keys(NAMES) as PageFunction[];

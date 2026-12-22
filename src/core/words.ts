@@ -41,6 +41,10 @@ export const SAY = {
   notLoaded: "Couldn't load this. Nothing is lost.",
   commentFailed: (name: string) => `Handed over. The comment could not be added, so tell ${name} yourself.`,
   unknown: 'Try Both cannot do that.',
+  noProject: 'Try Both cannot open this project.',
+  maySample: 'Only people who can create items here can try the sample on one.',
+  sampleNote: 'In real use someone else answers.',
+  deleteYourself: (keys: readonly string[]) => `Delete ${keys.join(', ')} yourself, or ask someone who may delete work items.`,
   signIn: 'Sign in to Jira to use Try Both.',
   /** Follows a mention of the next person: "@Asha, this brief is ready for you. …" */
   handOverNote: (one: string) =>

@@ -1,4 +1,5 @@
 import api, { route } from '@forge/api';
+import { SAMPLE_LABEL } from '../core/model';
 import type { CountQuery, Item, Jira, Kind, Rights } from './jira';
 
 interface Reply { ok: boolean; status: number; json(): Promise<unknown> }
@@ -12,6 +13,9 @@ const MINUTE = 60_000;
 const JSON_HEADERS = { Accept: 'application/json', 'Content-Type': 'application/json' };
 const PERMISSIONS = 'BROWSE_PROJECTS,EDIT_ISSUES,CREATE_ISSUES,DELETE_ISSUES,ADMINISTER_PROJECTS';
 
+/** Sample items never count as real work. An empty label list must be asked for, since `!=` skips it. */
+const NOT_SAMPLE = ` AND (labels IS EMPTY OR labels != "${SAMPLE_LABEL}")`;
+
 /** Item IDs per JQL count, to keep the query short. */
 const AMONG = 100;
 
@@ -22,7 +26,7 @@ export function kindJql(q: CountQuery, now: number): string | null {
   const ago = (t: number) => Math.max(1, Math.ceil((now - t) / MINUTE));
   const until = q.until === undefined ? '' : ` AND created <= -${Math.max(0, Math.floor((now - q.until) / MINUTE))}m`;
   const among = q.among === undefined ? '' : ` AND id in (${q.among.join(', ')})`;
-  return `project = ${q.projectId} AND issuetype = ${q.workTypeId}${q.label ? ` AND labels = "${q.label}"` : ''} AND created >= -${ago(q.since)}m${until}${among}`;
+  return `project = ${q.projectId} AND issuetype = ${q.workTypeId}${q.label ? ` AND labels = "${q.label}"` : ''}${NOT_SAMPLE} AND created >= -${ago(q.since)}m${until}${among}`;
 }
 
 /**

@@ -22,7 +22,8 @@ export async function rebuild(ctx: Ctx, testId: string): Promise<Summary> {
   const leftOut = (await ctx.store.list(`out:${t.id}:`)).length;
   const { closed, ...sum } = summarise(t, pieces, answers, ctx.now(), leftOut);
 
-  if (t.status === 'running' && closed && (await loadTest(ctx, testId))?.status === 'running') {
+  // The sample never ends: it is a place to play, and ending would list it.
+  if (t.status === 'running' && !t.sample && closed && (await loadTest(ctx, testId))?.status === 'running') {
     t.status = 'ended';
     t.ended = { at: ctx.now(), how: 'complete', finished: sum.progress.finished };
     await saveTest(ctx, t);
