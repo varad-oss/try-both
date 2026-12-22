@@ -126,7 +126,7 @@ It follows the usual demo arc: a hook that makes the problem felt, the problem, 
 | 7 Trust | 8,000 made-up teams; about 93 in 100; METR's own result; Forge, no outside servers, 317 automatic tests |
 | 8 Try it | "Stop guessing. Try both." and the install line |
 
-**Voice:** a computer voice (macOS "Samantha") reads `video/SCRIPT.md`, eight parts made with `say`; `video/demo/retime.py` fits each chapter to its part (never below 80% of the designed length) and builds the voice track, and `mux.sh` joins it to the render. The voiced cut is about 3:43.
+**Voice:** a neural computer voice (Microsoft "Andrew", made with edge-tts) reads `video/SCRIPT.md` in eight parts, over soft music and animation sounds made from scratch (`video/demo/sound.py`); `video/demo/retime.py` fits each chapter to its part (never below 80% of the designed length) and builds the voice track, and `mux.sh` joins it to the render. The voiced cut is about 3:43.
 
 ## Guide for judges
 
