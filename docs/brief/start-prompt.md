@@ -16,7 +16,7 @@ The chosen way shows on new work, and AI assistants have to follow the lot too.
 ## Before anything else
 
 1. Check that you see `CLAUDE.md`, `docs/` with documents 01 to 10, and `reference/` with `engine`, `tests`, `screens`, `sample` and `manifest.yml`. If something is missing, stop and tell me. Don't rebuild it from this prompt.
-2. Read, in this order: `CLAUDE.md`, `docs/01-product.md`, `docs/02-design.md`, all eight pictures in `reference/screens/`, `docs/03-architecture.md`, `docs/04-engine.md`, `docs/06-platform-notes.md`, `docs/07-build-plan.md`. Skim 05, 08, 09 and 10 now; read each fully when its phase comes.
+2. Read, in this order: `CLAUDE.md`, `docs/design/01-product.md`, `docs/design/02-design.md`, all eight pictures in `reference/screens/`, `docs/design/03-architecture.md`, `docs/design/04-engine.md`, `docs/design/06-platform-notes.md`, `docs/design/07-build-plan.md`. Skim 05, 08, 09 and 10 now; read each fully when its phase comes.
 3. Look at my machine: operating system, Node, npm, git, and whether the Forge CLI is there. Tell me exactly what to install and how. Change nothing on my machine without asking.
 4. Can you reach Atlassian's sites from here, and is there a terminal where I can log in? If not, say so. We can still do phase 1, which needs neither.
 
@@ -37,12 +37,12 @@ Wait for my answer before you write code.
 
 ## How we work
 
-- **Follow `docs/07-build-plan.md` in order.** Phase 0 first: ten small checks on a real site decide whether the plan stands. Don't start phase 2 before they are written down.
+- **Follow `docs/design/07-build-plan.md` in order.** Phase 0 first: ten small checks on a real site decide whether the plan stands. Don't start phase 2 before they are written down.
 - **Tests first.** Write the test from the plan, see it fail, write the code, see it pass, commit. One task, one commit or more, never half a task.
 - **Copy the engine, don't rewrite it.** It has been tested against an independent version and on thousands of made-up teams. If you believe it is wrong, show me with a test.
 - **Match the pictures.** After each screen, take a picture of your own, put it next to ours, and list the differences before you call it done.
-- **Atlassian changes often.** Before you use a module, a call or a limit for the first time, open its current documentation and compare it with `docs/06-platform-notes.md`. If they differ, the documentation wins; note it in `docs/checks/VERIFIED.md`.
-- **Keep `PROGRESS.md`:** the current task, what is done with its proof (test count, picture, link), what is open, decisions you took and why. Update it before every commit. A new session must be able to go on from this file alone.
+- **Atlassian changes often.** Before you use a module, a call or a limit for the first time, open its current documentation and compare it with `docs/design/06-platform-notes.md`. If they differ, the documentation wins; note it in `docs/checks/verified.md`.
+- **Keep `docs/progress.md`:** the current task, what is done with its proof (test count, picture, link), what is open, decisions you took and why. Update it before every commit. A new session must be able to go on from this file alone.
 - **At the end of each phase, stop.** Run every test. Go through the requirements of that phase one by one and write: met, with proof; not met; changed. Show me what the plan's gate table lists. Go on when I say so.
 - **Small decisions are yours.** Take them, write them down. Ask me when it changes what people see, what we store, who may do what, the permissions, or the schedule.
 
@@ -60,7 +60,7 @@ If a feature, a shortcut or a request of mine would break one of these, stop and
 - Say "works" only for what you have seen work, and say where: in tests, on my site, in an outside assistant.
 - Never invent a result, a quote, a user, a number or a review. Made-up data always carries the word "sample" on screen.
 - If something fails, tell me what you tried, what happened and what you suggest. A clear "this does not work" is worth more than a hopeful "should work".
-- Claims in the video and the entry come only from the table in `docs/08-tests-and-impact.md`.
+- Claims in the video and the entry come only from the table in `docs/design/08-tests-and-impact.md`.
 
 ## Only I can do these
 
@@ -70,12 +70,12 @@ Tell me when one is due, with the exact step. Never ask me to paste a password, 
 - Creating the test site, adding the second account, installing the app and pressing **Allow access**.
 - Switching the MCP tools on in Atlassian's administration.
 - Being the second person when we try things out.
-- The week by hand with a coin (`docs/08-tests-and-impact.md`). Remind me of it today: it can run while you build phase 1, and it can tell us that the idea needs changing.
+- The week by hand with a coin (`docs/design/08-tests-and-impact.md`). Remind me of it today: it can run while you build phase 1, and it can tell us that the idea needs changing.
 - Deploying to production, sharing the link, recording the video, submitting.
 
 ## Words and looks
 
-Plain words, short sentences, also in code comments and in your messages to me. Use the word list in `docs/01-product.md`. No em dashes on screen. No medals, scores, dashboards or confetti. The app should feel calm, native to Jira, and honest.
+Plain words, short sentences, also in code comments and in your messages to me. Use the word list in `docs/design/01-product.md`. No em dashes on screen. No medals, scores, dashboards or confetti. The app should feel calm, native to Jira, and honest.
 
 ## Start now
 

@@ -54,7 +54,7 @@ Left on the site: the twenty items "[Check] draw at once 1" to "20" (TB-5 to TB-
 
 ## Task 11: the panel as two people, 21 December 2026
 
-Owner's account (dark) and a second account, "Varad Test" (light), on space TB, test `thjsko6dpv1wq` (Task, "Checklist first" or "Straight in"). Pictures in `docs/pictures/panel/`.
+Owner's account (dark) and a second account, "Varad Test" (light), on space TB, test `thjsko6dpv1wq` (Task, "Checklist first" or "Straight in"). Pictures in `docs/images/panel/`.
 
 | What | Result |
 |---|---|
@@ -177,14 +177,14 @@ A free Jira site made that day by the owner's account (`try-both-clean.atlassian
 | Try it on a work item | **works.** Made KAN-1 with the label `try-both-sample`. The panel **Which way** asked the time first, drew "Rovo drafts, we fix it", handed over, took the answer, and said "40 of 41 briefs finished" |
 | Rovo on a free site | **works.** Rovo is there; the agent is found by searching "Try Both". "Help me with KAN-1" read the skill, called Get way for item and answered "KAN-1 is finished", which was true |
 | Remove the sample | **works.** After leaving the page, it opened on the start screen (the sample is never listed); See it with a sample team brought it back at day 21 with KAN-1 counted (40 of 41). Remove the sample deleted KAN-1 (the space's search then found no items) and showed the start screen |
-| The agent draws, on a clean site | **works.** A second sample item, KAN-3. In Rovo chat with the Try Both agent: "Write the brief for KAN-3. I expect it to take 1 h 30." It showed Please review with Start item, 90 minutes, KAN-3; after Confirm selected it answered "KAN-3 drew the way: We outline, Rovo fills it in." and asked for the outline instead of writing the brief (pictures 9 and 10 in `docs/pictures/entry/`) |
+| The agent draws, on a clean site | **works.** A second sample item, KAN-3. In Rovo chat with the Try Both agent: "Write the brief for KAN-3. I expect it to take 1 h 30." It showed Please review with Start item, 90 minutes, KAN-3; after Confirm selected it answered "KAN-3 drew the way: We outline, Rovo fills it in." and asked for the outline instead of writing the brief (pictures 9 and 10 in `docs/images/entry/`) |
 | The production log after the run | **works.** `forge logs -e production --since 1d` showed only the agent's one-line tool records (get-way-for-item, start-item) and no error lines |
 | Remove the sample, again | **works.** Removed both sample items, KAN-2 (answered in the panel) and KAN-3 (drawn by the agent); the space's list then showed no work items |
 | Not checked | A private window; someone else following the guide |
 
 ## Task 23b: the judges' guide by a brand-new account, 22 December 2026
 
-A new Atlassian account the owner made and signed in (personal email domain), with no site of its own. I followed `docs/submission/ENTRY.md` "Guide for judges" in the browser pane at 1440 by 900. I built the app and wrote the guide, so this checks the steps on a fresh account, not whether a stranger understands them.
+A new Atlassian account the owner made and signed in (personal email domain), with no site of its own. I followed `docs/submission/entry.md` "Guide for judges" in the browser pane at 1440 by 900. I built the app and wrote the guide, so this checks the steps on a fresh account, not whether a stranger understands them.
 
 | Step | What happened | Time |
 |---|---|---|

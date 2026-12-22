@@ -6,7 +6,7 @@ Everything for the Codegeist form, ready to paste, built from document 09 and fr
 **Tagline:** Does AI really help your team? Try both ways on your own work, and see which one costs less time.
 **Category:** Apps for Business Teams. **Bonus prizes:** Best Agents, and Best app with Atlassian MCP.
 **App ID:** `fed3e1ab-8d65-4dac-b289-bf86857bd72a`
-**Install link:** in `PROGRESS.md`, item 1.
+**Install link:** in `docs/progress.md`, item 1.
 
 ## Inspiration
 
@@ -26,16 +26,16 @@ All taken on 22 December 2026 on a free Jira site that had never seen the app, f
 
 | Picture | Caption |
 |---|---|
-| `docs/pictures/entry/01-first-visit.png` | A new space: plan a test, or see it with a sample team |
-| `docs/pictures/entry/02-plan-a-test.png` | Planning: one question, one kind of work, two ways. Starting points fill in the ways |
-| `docs/pictures/entry/03-panel-time-first.png` | Sample item: how long should this one take? Asked before the draw |
-| `docs/pictures/entry/04-panel-drew.png` | Sample item: this brief drew "We outline, Rovo fills it in". Only the maker sees this |
-| `docs/pictures/entry/05-panel-next-person.png` | Sample item: the next person answers without being told the way |
-| `docs/pictures/entry/06-sample-day-9.png` | Sample team, day 9: leaning to "Rovo drafts, we fix it" |
-| `docs/pictures/entry/07-sample-day-21.png` | Sample team, day 21: the answer has turned round. The sentence is the engine's own |
-| `docs/pictures/entry/08-two-lanes.png` | Sample team: the drafts are quick to make (solid) and slow to fix (hatched) |
-| `docs/pictures/entry/09-agent-asks-first.png` | Told the expected time, the Try Both agent in Rovo asks you to confirm before it draws |
-| `docs/pictures/entry/10-agent-follows-the-lot.png` | It drew "we outline", so the agent asks for the outline instead of writing the brief |
+| `docs/images/entry/01-first-visit.png` | A new space: plan a test, or see it with a sample team |
+| `docs/images/entry/02-plan-a-test.png` | Planning: one question, one kind of work, two ways. Starting points fill in the ways |
+| `docs/images/entry/03-panel-time-first.png` | Sample item: how long should this one take? Asked before the draw |
+| `docs/images/entry/04-panel-drew.png` | Sample item: this brief drew "We outline, Rovo fills it in". Only the maker sees this |
+| `docs/images/entry/05-panel-next-person.png` | Sample item: the next person answers without being told the way |
+| `docs/images/entry/06-sample-day-9.png` | Sample team, day 9: leaning to "Rovo drafts, we fix it" |
+| `docs/images/entry/07-sample-day-21.png` | Sample team, day 21: the answer has turned round. The sentence is the engine's own |
+| `docs/images/entry/08-two-lanes.png` | Sample team: the drafts are quick to make (solid) and slow to fix (hatched) |
+| `docs/images/entry/09-agent-asks-first.png` | Told the expected time, the Try Both agent in Rovo asks you to confirm before it draws |
+| `docs/images/entry/10-agent-follows-the-lot.png` | It drew "we outline", so the agent asks for the outline instead of writing the brief |
 
 ## How we built it
 
@@ -48,21 +48,21 @@ What we checked, and where:
 | Claim | Proof |
 |---|---|
 | 323 unit tests and 99 browser checks pass | `npx vitest run`, `npx playwright test` |
-| Twenty draws sent at the same moment on a real site got twenty different places | `docs/checks/VERIFIED.md`, task 10 |
+| Twenty draws sent at the same moment on a real site got twenty different places | `docs/checks/verified.md`, task 10 |
 | 3,000 rounds of 36 draws at once, and 1,000 rounds with draws dying half-way, all keep the lot | `test/service/hammer.test.ts` |
-| Nobody but the maker gets a piece's way while the test runs: checked in code for every function, and in the raw network answers on the site | `docs/checks/AUDIT.md`, `docs/checks/VERIFIED.md`, task 21 |
+| Nobody but the maker gets a piece's way while the test runs: checked in code for every function, and in the raw network answers on the site | `docs/checks/audit.md`, `docs/checks/verified.md`, task 21 |
 | The agent answered document 05's forty questions on the site: 36 of the 38 that could be asked passed, and every question about a hidden way passed | `test/agent/results.md` |
-| Security review with Atlassian's Forge rules, Atlassian's FSRT scanner and a secrets scan of the whole history: nothing found (FSRT's reach is limited; see the file) | `docs/SECURITY.md` |
-| Light, dark, keyboard and 400% zoom are checked on every screen of the page, and reduced motion on the screens that move; the panel was seen by eye on the site | `test/ui/*.spec.ts` with axe in each, `docs/checks/VERIFIED.md` |
-| Installed from the link on a new free site and the whole guide followed, from install to clean-up, including the agent drawing an item | `docs/checks/VERIFIED.md`, task 23 |
-| The whole month of building and testing used about 0.1% of Forge's free compute, and cost nothing | `docs/checks/COST.md` |
+| Security review with Atlassian's Forge rules, Atlassian's FSRT scanner and a secrets scan of the whole history: nothing found (FSRT's reach is limited; see the file) | `SECURITY.md` |
+| Light, dark, keyboard and 400% zoom are checked on every screen of the page, and reduced motion on the screens that move; the panel was seen by eye on the site | `test/ui/*.spec.ts` with axe in each, `docs/checks/verified.md` |
+| Installed from the link on a new free site and the whole guide followed, from install to clean-up, including the agent drawing an item | `docs/checks/verified.md`, task 23 |
+| The whole month of building and testing used about 0.1% of Forge's free compute, and cost nothing | `docs/checks/cost.md` |
 
 ## Challenges we ran into
 
 - **Two people drawing at the same moment.** A lot is only fair if no piece can take another's place. Forge's store has no transactions, so each draw claims its place with a write that fails if the place is taken, then walks on. Tests with a store that delays and drops writes found a real race (two tests could start for the same kind of work) before any site did, and 3,000 rounds of simultaneous draws now pass.
 - **An agent that wants to help too much.** In the first run of the forty questions, the agent said it had saved a test plan when no tool had run, and gave a link to a page that does not exist. It also put a result's detail in its own words. Both were fixed in its instructions and passed in the second run.
 - **Hiding a way from everyone, including the app's own surfaces.** The panel, the page, Rovo, MCP, comments and logs all had to agree. Answers are built field by field, never from a stored record, and a guard test plays a whole test through the resolver checking every answer.
-- **Speed we do not control.** A warm page shows its first answer about 2.7 s after Jira starts loading, and the panel about 1.7 s after its click. Most of that is Jira's and Forge's own time before our code runs (`docs/checks/VERIFIED.md`, task 20).
+- **Speed we do not control.** A warm page shows its first answer about 2.7 s after Jira starts loading, and the panel about 1.7 s after its click. Most of that is Jira's and Forge's own time before our code runs (`docs/checks/verified.md`, task 20).
 
 ## Accomplishments we are proud of
 
@@ -92,13 +92,13 @@ Fair roll-outs: when a team introduces a new tool, let the lot decide who starts
 
 ## Built with
 
-Atlassian Forge (UI Kit, Custom UI, Forge key-value store, Rovo agent and actions, `rovo:mcp`), Jira, React, TypeScript, Vite, Vitest, Playwright, axe-core. The draft video: HyperFrames and GSAP. Licences: `docs/LICENCES.md`.
+Atlassian Forge (UI Kit, Custom UI, Forge key-value store, Rovo agent and actions, `rovo:mcp`), Jira, React, TypeScript, Vite, Vitest, Playwright, axe-core. The draft video: HyperFrames and GSAP. Licences: `docs/third-party-licences.md`.
 
 ## AI tools used
 
 - Claude (Anthropic), in Claude Code: planning, code, tests, reviews and these texts.
 - Rovo (Atlassian): the agent inside the app runs on Rovo.
-- HyperFrames (HeyGen, Apache-2.0) and GSAP: the captioned draft video is HTML rendered to MP4 (`video/demo/`). Not AI tools; listed in `docs/LICENCES.md`.
+- HyperFrames (HeyGen, Apache-2.0) and GSAP: the captioned draft video is HTML rendered to MP4 (`video/demo/`). Not AI tools; listed in `docs/third-party-licences.md`.
 - **For the owner:** anything used for a voice.
 
 ## Bonus texts, under 150 words each
@@ -107,7 +107,7 @@ Atlassian Forge (UI Kit, Custom UI, Forge key-value store, Rovo agent and action
 
 **Best app with Atlassian MCP.** A comparison is worth nothing if half of the work happens in an assistant that does not know about it. Five tools let an assistant ask "which way for this one?", draw the way with the person's own forecast, and read results. The rules hold outside too: no assistant can see a hidden way, start a test or answer for the next person.
 
-*Note:* seen working from an outside assistant (Claude Code) through MCP on 22 December, after a site admin turned the tools on (`docs/checks/VERIFIED.md`, check 6). A gap found there (get result could not see the sample team) was fixed in 2.4.0 and checked through MCP on 23 December: it now gives the sample's sentence word for word and says first that its numbers are made up.
+*Note:* seen working from an outside assistant (Claude Code) through MCP on 22 December, after a site admin turned the tools on (`docs/checks/verified.md`, check 6). A gap found there (get result could not see the sample team) was fixed in 2.4.0 and checked through MCP on 23 December: it now gives the sample's sentence word for word and says first that its numbers are made up.
 
 ## The video
 
@@ -130,7 +130,7 @@ It follows the usual demo arc: a hook that makes the problem felt, the problem, 
 
 ## Guide for judges
 
-Walked through on 22 December 2026 on a free Jira site made that day, which had never seen the app (`try-both-clean`, a Kanban software space), from the install link to the Rovo agent. Walked through again the same night by a brand-new account on its own new site (`docs/checks/VERIFIED.md`, task 23b): steps 1 to 5 and 8 (then numbered 7) took about 7 minutes from the install link; that site had no Rovo (see step 6). Times are what we saw, rounded; the site's owner did it, as a site admin.
+Walked through on 22 December 2026 on a free Jira site made that day, which had never seen the app (`try-both-clean`, a Kanban software space), from the install link to the Rovo agent. Walked through again the same night by a brand-new account on its own new site (`docs/checks/verified.md`, task 23b): steps 1 to 5 and 8 (then numbered 7) took about 7 minutes from the install link; that site had no Rovo (see step 6). Times are what we saw, rounded; the site's owner did it, as a site admin.
 
 1. If you are signed in to more than one Atlassian account, first switch to the one that is admin of your site (the install page uses whichever account Atlassian has active). Open the install link: [Install Try Both](https://developer.atlassian.com/console/install/fed3e1ab-8d65-4dac-b289-bf86857bd72a?signature=AYABeBhaVEZUrOeQIfELyeDUADMAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB2YKVmKwjG%2BFGpQxjcz6mVgAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDAzeP9pzST5r7mm%2FRgIBEIA7l1WgmN%2FoOgtV%2BLOYt7aAVippcrcRPO23rYMQddyI3fOLi%2Fv4dQZAaVi0wSVHiytxOzhfcAUDwUMahXYAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgH1iZg5t7qtk7ILwF3nZCz2AAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMa9RduWvOxY%2BKJEifAgEQgDviaZhYicx2TXfI6%2FY%2FObM9a6QqW4NGK6RzOcU704nXwiIIlWRSwIgcA%2F444iMbDBi4L5%2FXfM3wDfuSbAAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAbZ8zGERrBG8fAELUwd1s0EAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAy0OsxFSI4IL2qEzjUCARCAOwsqHNO81HLAJU9kCCXoTiIWyLj56PybTj5%2FhP9v77nVg2jHtmpAcUsCHDYlCh%2FygKOVUiwdYtMOu4tiAgAAAAAMAAAQAAAAAAAAAAAAAAAAAFPnbWR7KkoJwumL5XtkvAn%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADLtJqkNl45FG6WLa8WwMzYzpRjgwbgJD5u6cTG49HrfM1Fk8xHhl3OVS0PqXfWHKFUonBang0r7rRHdKLSlnA38%2B3Y%3D&product=jira). Press **Get app**, choose your site under "Select a site to install this app on" (only sites you are an admin of are listed), and press **Install**. Installing took about 35 seconds.
 2. Open any Jira space, then **Try Both** in its tabs (on a narrow window it is under **More**). The first opening showed the start screen within about 12 seconds.
@@ -154,7 +154,7 @@ Not legal advice; a quick look, so the owner can decide whether to search furthe
 **Rules**
 - [ ] Everyone of legal age, one representative named, all have accepted the rules (owner)
 - [x] New app, made in the contest period. App ID above
-- [x] English throughout. Every AI tool and library listed, with licences (`docs/LICENCES.md`, including the video's tools)
+- [x] English throughout. Every AI tool and library listed, with licences (`docs/third-party-licences.md`, including the video's tools)
 - [x] Name searched: US register and the Marketplace (above); other registers not searched
 - [x] Category and bonus prizes chosen, with their texts (check 6 seen on 22 December)
 
@@ -162,8 +162,8 @@ Not legal advice; a quick look, so the owner can decide whether to search furthe
 - [x] Live version deployed (2.4.0), sharing on, licensing off, installed from the link on a clean site
 - [ ] Sample works for someone without admin rights: seen on the test site as Varad Test (phase 4); not yet on the clean site
 - [x] `app.rovo` in the manifest
-- [x] No errors in the log during a full run: `forge logs -e production --since 1d` after the clean-site run on 22 December (`docs/checks/VERIFIED.md`, task 23)
-- [x] No keys in code, history or pictures (gitleaks, `docs/SECURITY.md`; pictures cropped to the app)
+- [x] No errors in the log during a full run: `forge logs -e production --since 1d` after the clean-site run on 22 December (`docs/checks/verified.md`, task 23)
+- [x] No keys in code, history or pictures (gitleaks, `SECURITY.md`; pictures cropped to the app)
 - [x] Everything in the captioned draft can be done by a judge: every scene is a picture of the live version on a clean site. Check again if a voice or screen recording replaces it
 
 **Page**

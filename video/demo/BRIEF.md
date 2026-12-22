@@ -13,7 +13,7 @@ angle: show the real app, in the order of the story
 
 ## Intent
 
-A captioned draft of the Try Both entry video, with no voice and no music. It follows the "The video" table in `docs/submission/ENTRY.md` and shows only real pictures of the live app on a clean site. Calm and plain, like the app itself. The owner may later record a voice over it or replace it.
+A captioned draft of the Try Both entry video, with no voice and no music. It follows the "The video" table in `docs/submission/entry.md` and shows only real pictures of the live app on a clean site. Calm and plain, like the app itself. The owner may later record a voice over it or replace it.
 
 ## Assets
 
@@ -39,7 +39,7 @@ Asked by the owner: "make the video more dynamic and filled with animations so i
 
 - **Length:** about 4:30 (owner's choice; the rules say under five minutes).
 - **Look:** product launch film. Deep dark stage, the real app screens in floating tilted windows with camera moves, kinetic type, the two-colour sticks drawn and animated in vector.
-- **Sound:** the owner's voice, eight recordings `video/voice/vo-01` to `vo-08`, from `video/SCRIPT.md`. A quiet licensed music bed, ducked under the voice; its licence goes in `docs/LICENCES.md`.
+- **Sound:** the owner's voice, eight recordings `video/voice/vo-01` to `vo-08`, from `video/SCRIPT.md`. A quiet licensed music bed, ducked under the voice; its licence goes in `docs/third-party-licences.md`.
 - **Review:** no storyboard; the owner gives notes on the full animated cut.
 - **Flow:** companion (inferred: built together, the voice arrives later). Scenes are timed to placeholder lengths until the recordings arrive, then retimed to the real voice.
 - Unchanged: the real pictures in `assets/`, the sample labelled every time, only document 08's numbers, no em dashes, none of the banned words.

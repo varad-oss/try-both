@@ -7,12 +7,12 @@ This folder is everything a new Claude needs to build **Try Both**, without our 
 1. **Use a computer.** Forge needs a terminal and your Atlassian login, so a phone or a plain chat is not enough. Use Claude Code with the new account: in the terminal, or in the **Code** tab of the Claude desktop app. It needs a paid Claude plan or an Anthropic Console account. How to install it: https://code.claude.com/docs/en/overview
 2. Unzip this folder where you keep your projects.
 3. Open Claude Code **inside the folder `try-both`**. It reads `CLAUDE.md` by itself.
-4. Open `docs/brief/START_PROMPT.md`, copy everything below the line, paste it, send it.
+4. Open `docs/brief/start-prompt.md`, copy everything below the line, paste it, send it.
 5. Answer its four questions. It stops after every phase and shows you what it has.
 
 **For every later session,** one line is enough:
 
-> Read CLAUDE.md and PROGRESS.md, run the tests, tell me in two sentences where we are, then go on with the next step of the build plan.
+> Read CLAUDE.md and docs/progress.md, run the tests, tell me in two sentences where we are, then go on with the next step of the build plan.
 
 Optional, and useful: Atlassian's own helper for coding assistants. In Claude Code: `/plugin install forge-skills@claude-plugins-official`.
 
@@ -31,7 +31,7 @@ Optional, and useful: Atlassian's own helper for coding assistants. In Claude Co
 
 | | |
 |---|---|
-| `docs/brief/START_PROMPT.md` | The prompt |
+| `docs/brief/start-prompt.md` | The prompt |
 | `CLAUDE.md` | Rules that hold in every session |
 | `docs/` | The blueprint: product, design, architecture, engine, agent, platform, build plan, tests, video, risks, sources |
 | `reference/engine`, `tests`, `simulation` | The maths, finished and tested. The app copies it |

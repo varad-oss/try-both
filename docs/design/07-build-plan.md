@@ -54,7 +54,7 @@ Stop at the end of each phase. Show the owner what is listed, wait for their wor
 
 | Phase | Tasks | The owner sees |
 |---|---|---|
-| 0 Ground | 1, 2 | `docs/checks/VERIFIED.md` with ten answers |
+| 0 Ground | 1, 2 | `docs/checks/verified.md` with ten answers |
 | 1 Rules | 3 to 8 | All tests green; a printed story of one test from draft to answer |
 | 2 Panel | 9 to 11 | Two people play maker and next person on a real site |
 | 3 Page | 12 to 16 | A real test, planned, running, finished and decided |
@@ -69,7 +69,7 @@ Stop at the end of each phase. Show the owner what is listed, wait for their wor
 
 ### Task 1: Repository with a working engine
 
-**Files:** create `package.json`, `tsconfig.json`, `vitest.config.ts`, `.gitignore`, `src/engine/*` (copy), `test/engine/*` (copy), `test/sample/sample-team.json` (copy), `PROGRESS.md`
+**Files:** create `package.json`, `tsconfig.json`, `vitest.config.ts`, `.gitignore`, `src/engine/*` (copy), `test/engine/*` (copy), `test/sample/sample-team.json` (copy), `docs/progress.md`
 
 **Interfaces:** Produces everything exported by `src/engine/index.ts`: `judge`, `analyse`, `read`, `drawLots`, `minutes`, `weeksFor`, `AHEAD`, `SIZES`, `RULES` and the types `Way`, `Finished`, `Missing`, `TestWords`, `Judgement`.
 
@@ -82,14 +82,14 @@ Stop at the end of each phase. Show the owner what is listed, wait for their wor
 
 ### Task 2: First deploy and the ten checks
 
-**Files:** create `manifest.yml`, `src/index.ts`, `src/panel.tsx`, a tiny `ui/`, `docs/checks/VERIFIED.md`
+**Files:** create `manifest.yml`, `src/index.ts`, `src/panel.tsx`, a tiny `ui/`, `docs/checks/verified.md`
 
 - [ ] The owner runs `forge login` and, if they have no site, `forge site provision`, in their own terminal.
 - [ ] `forge register` (or `forge create` in an empty folder and bring its app ID over). Build the manifest from `reference/manifest.yml`, keep the app ID and runtime that Forge wrote, add the `app.rovo` block. Copy `reference/try-both.svg` to `static/icons/`. Work on a branch of throwaway code.
 - [ ] `forge lint`. Expected: no errors. Then `forge deploy` and `forge install` on the owner's site.
-- [ ] Do the ten checks of document 06, in order, with throwaway code. Write each into `docs/checks/VERIFIED.md`: date, steps, what happened, pass or fallback.
+- [ ] Do the ten checks of document 06, in order, with throwaway code. Write each into `docs/checks/verified.md`: date, steps, what happened, pass or fallback.
 - [ ] If check 1 or 2 fails, stop and talk to the owner before going on.
-- [ ] Keep only the manifest and `docs/checks/VERIFIED.md`. Drop the throwaway code. Commit: `platform: ten checks on a real site`.
+- [ ] Keep only the manifest and `docs/checks/verified.md`. Drop the throwaway code. Commit: `platform: ten checks on a real site`.
 
 ---
 
@@ -486,7 +486,7 @@ it('asks for a guess once, before the first draw, and never shows other guesses'
 - [ ] `setNew` is `kvs.set(key, value, { keyPolicy: 'FAIL_IF_EXISTS' })`; it returns `false` on code `KEY_ALREADY_EXISTS` and throws everything else. `getMany` splits into groups of 25 and keeps the order.
 - [ ] **Failing tests** against the fakes: a person without `manage` cannot start, stop, decide or delete by calling the function directly; an item ID from another project is refused; an unknown function name gives a plain error; `NEEDS_AUTHENTICATION_ERR` thrown by the fake Jira comes out unchanged.
 - [ ] Implement. One function `who(req)` reads the account ID from the context, never from the payload.
-- [ ] Deploy to the development site and run a short script that draws 20 items at the same moment. Expected: places 0 to 19, each once. Add the result to `VERIFIED.md`.
+- [ ] Deploy to the development site and run a short script that draws 20 items at the same moment. Expected: places 0 to 19, each once. Add the result to `verified.md`.
 - [ ] Commit: `entry: resolver on real Jira and storage`.
 
 ### Task 11: The panel on a work item
@@ -498,7 +498,7 @@ it('asks for a guess once, before the first draw, and never shows other guesses'
 - [ ] Build the nine states of `3-work-item-panel.png` and the four without a picture. One component for each state; the state comes from the server, never worked out here.
 - [ ] Every button shows that it is working, and cannot be pressed twice. After an error the choice is still there.
 - [ ] Unusual time: ask once inside the panel, "You expected 1 h. Is 10 h right?"
-- [ ] With the owner, on a real site, as two people: draw, hand over, answer. Take a picture of each state into `docs/pictures/panel/`.
+- [ ] With the owner, on a real site, as two people: draw, hand over, answer. Take a picture of each state into `docs/images/panel/`.
 - [ ] Count the taps for one piece, maker and next person together. Goal: 8 or fewer. Write the number down.
 - [ ] Commit: `panel: from draw to answer`. **Gate 2.**
 

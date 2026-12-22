@@ -2,7 +2,7 @@ import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { defineConfig, type Plugin } from 'vite';
 
-// Forge runs the page bundle as one classic script (docs/03, "Building the page").
+// Forge runs the page bundle as one classic script (docs/design/03, "Building the page").
 const classicScript = (): Plugin => ({
   name: 'classic-script',
   apply: 'build',

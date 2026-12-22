@@ -1,13 +1,13 @@
 <p align="center">
-  <img src="docs/pictures/readme/banner.png" alt="Try Both: is AI making your team faster? Count the making and the fixing, by lot, in Jira. Beside it, a sample result: 'We outline, Rovo fills it in' is probably quicker for the team, about 8 in 10 sure" width="100%">
+  <img src="docs/images/readme/banner.png" alt="Try Both: is AI making your team faster? Count the making and the fixing, by lot, in Jira. Beside it, a sample result: 'We outline, Rovo fills it in' is probably quicker for the team, about 8 in 10 sure" width="100%">
 </p>
 
 <p align="center">
   <a href="https://tinyurl.com/2c37fj8r"><b>Install on your Jira site</b></a> &nbsp;·&nbsp;
   <a href="https://youtu.be/FFzrQsEcTJA">Watch the video</a> &nbsp;·&nbsp;
-  <a href="docs/submission/ENTRY.md#guide-for-judges">Try it in 7 minutes</a> &nbsp;·&nbsp;
-  <a href="docs/04-engine.md">How the engine works</a> &nbsp;·&nbsp;
-  <a href="docs/checks/VERIFIED.md">What we saw on real sites</a>
+  <a href="docs/submission/entry.md#guide-for-judges">Try it in 7 minutes</a> &nbsp;·&nbsp;
+  <a href="docs/design/04-engine.md">How the engine works</a> &nbsp;·&nbsp;
+  <a href="docs/checks/verified.md">What we saw on real sites</a>
 </p>
 
 <p align="center">
@@ -26,14 +26,14 @@ Every team is being told AI makes them faster, and almost none of them can check
 **Try Both lets a team find out on its own work, inside Jira.** Pick one kind of work and two ways of doing it, such as *"Rovo drafts, we fix it"* and *"We outline, Rovo fills it in"*. Each new piece draws its way by lot. Try Both counts the maker's time **and** the next person's fixing time, and ends with one plain sentence: which way costs the team less, and how sure it is. No statistics knowledge needed, and nothing leaves Atlassian.
 
 <p align="center">
-  <img src="docs/pictures/entry/07-sample-day-21.png" alt="The Try Both page for a sample team at day 21: 'We outline, Rovo fills it in' is probably quicker for the team, about 8 in 10 sure. One stick per brief, solid for making and hatched for fixing" width="85%">
+  <img src="docs/images/entry/07-sample-day-21.png" alt="The Try Both page for a sample team at day 21: 'We outline, Rovo fills it in' is probably quicker for the team, about 8 in 10 sure. One stick per brief, solid for making and hatched for fixing" width="85%">
   <br><sub>The sample team at day 21. Its numbers are made up and the page says so; the sentence is the real engine's own.</sub>
 </p>
 
 ## Watch it in under four minutes
 
 <p align="center">
-  <a href="https://youtu.be/FFzrQsEcTJA"><img src="docs/pictures/readme/video-thumbnail.jpg" width="640" alt="Try Both demo video: Quick to make. Slow to fix. Is AI really saving your team time?"></a>
+  <a href="https://youtu.be/FFzrQsEcTJA"><img src="docs/images/readme/video-thumbnail.jpg" width="640" alt="Try Both demo video: Quick to make. Slow to fix. Is AI really saving your team time?"></a>
 </p>
 
 **[Try Both demo, 3:42](https://youtu.be/FFzrQsEcTJA)**: the gap between feeling faster and being faster, one brief from forecast to fix, a sample team whose early answer turns round, the Rovo agent and MCP assistants following the lot, and why you can trust the sentence. The bars on the thumbnail are the sample team's, so they are made up.
@@ -54,9 +54,9 @@ Drawing lots is the fair way to compare two ways of working. Until now it needed
 
 <table>
   <tr>
-    <td width="33%" valign="top"><img src="docs/pictures/entry/03-panel-time-first.png" alt="The Which way panel asks: how long should this one take? Before the draw"></td>
-    <td width="33%" valign="top"><img src="docs/pictures/entry/04-panel-drew.png" alt="The panel says this brief drew 'We outline, Rovo fills it in'. Only the maker sees this"></td>
-    <td width="33%" valign="top"><img src="docs/pictures/entry/05-panel-next-person.png" alt="The next person answers: could you use it as it was, or how long did fixing take? They are not told the way"></td>
+    <td width="33%" valign="top"><img src="docs/images/entry/03-panel-time-first.png" alt="The Which way panel asks: how long should this one take? Before the draw"></td>
+    <td width="33%" valign="top"><img src="docs/images/entry/04-panel-drew.png" alt="The panel says this brief drew 'We outline, Rovo fills it in'. Only the maker sees this"></td>
+    <td width="33%" valign="top"><img src="docs/images/entry/05-panel-next-person.png" alt="The next person answers: could you use it as it was, or how long did fixing take? They are not told the way"></td>
   </tr>
   <tr>
     <td><sub><b>1. The time comes first.</b> The maker says how long it should take, before they know the way.</sub></td>
@@ -73,8 +73,8 @@ Every piece becomes one stick: solid for making, hatched for fixing. When enough
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/pictures/entry/01-first-visit.png" alt="A new Jira space with the Try Both tab: plan a test, or see it with a sample team"></td>
-    <td width="50%"><img src="docs/pictures/entry/02-plan-a-test.png" alt="Planning a test: one question, one kind of work, two ways, and how many pieces"></td>
+    <td width="50%"><img src="docs/images/entry/01-first-visit.png" alt="A new Jira space with the Try Both tab: plan a test, or see it with a sample team"></td>
+    <td width="50%"><img src="docs/images/entry/02-plan-a-test.png" alt="Planning a test: one question, one kind of work, two ways, and how many pieces"></td>
   </tr>
   <tr>
     <td><sub><b>A Try Both tab in every space.</b> Plan a test, or watch a sample team first.</sub></td>
@@ -90,8 +90,8 @@ The sample team plays two weeks in under 30 seconds. At day 9, letting Rovo draf
 
 <table>
   <tr>
-    <td width="50%" valign="top"><img src="docs/pictures/entry/09-agent-asks-first.png" alt="Told the expected time, the Try Both agent in Rovo asks you to confirm before it draws"></td>
-    <td width="50%" valign="top"><img src="docs/pictures/entry/10-agent-follows-the-lot.png" alt="The brief drew 'we outline', so the agent asks for your outline instead of writing the brief"></td>
+    <td width="50%" valign="top"><img src="docs/images/entry/09-agent-asks-first.png" alt="Told the expected time, the Try Both agent in Rovo asks you to confirm before it draws"></td>
+    <td width="50%" valign="top"><img src="docs/images/entry/10-agent-follows-the-lot.png" alt="The brief drew 'we outline', so the agent asks for your outline instead of writing the brief"></td>
   </tr>
   <tr>
     <td><sub><b>The Try Both agent in Rovo</b> asks for your expected time and confirms before it draws.</sub></td>
@@ -116,11 +116,11 @@ Through **Atlassian's MCP server**, any outside AI assistant gets the same five 
 3. **Nobody but the maker is told a piece's way until the test is over:** not the page, the panel, comments, logs, Rovo or MCP.
 4. **Every sentence and number about a result comes from the engine.** None is written by hand or by an AI.
 
-How each rule is checked: [docs/checks/AUDIT.md](docs/checks/AUDIT.md) (every function), [docs/SECURITY.md](docs/SECURITY.md), [test/agent/results.md](test/agent/results.md) (forty hard questions to the agent) and [docs/checks/VERIFIED.md](docs/checks/VERIFIED.md) (what we saw on a real site).
+How each rule is checked: [docs/checks/audit.md](docs/checks/audit.md) (every function), [SECURITY.md](SECURITY.md), [test/agent/results.md](test/agent/results.md) (forty hard questions to the agent) and [docs/checks/verified.md](docs/checks/verified.md) (what we saw on a real site).
 
 ## How it's built
 
-One Forge app, Jira only, with no outside servers and no outside addresses. Data stays in Forge's key-value store on the site ([privacy policy](docs/PRIVACY.md)).
+One Forge app, Jira only, with no outside servers and no outside addresses. Data stays in Forge's key-value store on the site ([privacy policy](docs/privacy.md)).
 
 | Part | Job | Where |
 |---|---|---|
@@ -134,7 +134,7 @@ One Forge app, Jira only, with no outside servers and no outside addresses. Data
 
 ### The engine, in one paragraph
 
-About 600 lines of TypeScript. It models the log of each piece's total time (making plus fixing) against the maker's own forecast, with a term for the way, a small term for the maker when more than one person makes pieces, and a separate spread for each way. It compares **average** time, not typical time, so a way that is usually quick but now and then causes a four-hour redo gets charged for the redo. It adds up the chance that one way costs less than the other and turns it into words that promise a little less than the maths: "about 3 in 4", "about 9 in 10". The lots come from a seeded generator; the analysis itself has no randomness, so the same pieces always give the same answer. Full write-up: [docs/04-engine.md](docs/04-engine.md).
+About 600 lines of TypeScript. It models the log of each piece's total time (making plus fixing) against the maker's own forecast, with a term for the way, a small term for the maker when more than one person makes pieces, and a separate spread for each way. It compares **average** time, not typical time, so a way that is usually quick but now and then causes a four-hour redo gets charged for the redo. It adds up the chance that one way costs less than the other and turns it into words that promise a little less than the maths: "about 3 in 4", "about 9 in 10". The lots come from a seeded generator; the analysis itself has no randomness, so the same pieces always give the same answer. Full write-up: [docs/design/04-engine.md](docs/design/04-engine.md).
 
 ## Honesty
 
@@ -157,7 +157,7 @@ About 600 lines of TypeScript. It models the log of each piece's total time (mak
 4. Press **Try it on a work item**, and follow the **Which way** panel on the item it makes.
 5. Press **Remove the sample** to clean up.
 
-The full guide, including Rovo and MCP, is in [docs/submission/ENTRY.md](docs/submission/ENTRY.md#guide-for-judges).
+The full guide, including Rovo and MCP, is in [docs/submission/entry.md](docs/submission/entry.md#guide-for-judges).
 
 ## Run it locally
 
@@ -172,35 +172,45 @@ The full guide, including Rovo and MCP, is in [docs/submission/ENTRY.md](docs/su
 ## Project structure
 
 ```
-manifest.yml      the Forge app: modules, permissions, resources
-src/
-  engine/         the comparison engine: plain TypeScript, no Forge
-  core/           rules about results, the panel and the page
-  service/        what each function does, behind ports
-  ports/          storage and Jira, with fakes for tests
-  entry/          Forge entry points: resolvers, Rovo and MCP actions
-  panel/          the Which way panel on each work item (UI Kit)
-ui/               the page in each space (Custom UI), built into static/app
-agent/
-  prompts/        the Rovo agent's instructions
-  skills/         the which-way skill
-static/icons/     the app icon
-test/             unit, race, guard and agent tests
-scripts/          the sample team's story
-reference/        the engine as first tested, its simulations and the sample team
-docs/             design documents, checks, the entry; start at docs/README.md
-video/            the demo video's source, script and sound tools
+.
+├── manifest.yml        the Forge app: modules, permissions, resources
+├── src/
+│   ├── engine/         the comparison engine: plain TypeScript, no Forge
+│   ├── core/           rules about results, the panel and the page
+│   ├── service/        what each function does, behind ports
+│   ├── ports/          storage and Jira, with fakes for tests
+│   ├── entry/          Forge entry points: resolvers, Rovo and MCP actions
+│   └── panel/          the Which way panel on each work item (UI Kit)
+├── ui/                 the page in each space (Custom UI), built into static/app
+├── agent/
+│   ├── prompts/        the Rovo agent's instructions
+│   └── skills/         the which-way skill
+├── static/icons/       the app icon
+├── test/               unit, race, guard, agent and browser tests
+├── scripts/            the sample team's story
+├── reference/          the engine as first tested, its simulations and the sample team
+├── docs/
+│   ├── design/         01 product to 10 risks and decisions
+│   ├── checks/         what was verified on real sites, the audit, the cost
+│   ├── submission/     the judges' guide and the Devpost text
+│   ├── brief/          the brief the project started from
+│   ├── images/         screens for the entry, the gallery and this README
+│   └── progress.md     where the work stands
+├── video/              the demo video's source, script and sound tools
+├── .github/workflows/  CI: types, unit tests and the page build on every push
+├── SECURITY.md
+└── LICENSE
 ```
 
 ## Documents
 
 | | |
 |---|---|
-| [01 Product](docs/01-product.md) · [02 Design](docs/02-design.md) · [03 Architecture](docs/03-architecture.md) | What it is, how it looks, how it fits together |
-| [04 Engine](docs/04-engine.md) · [08 Tests and impact](docs/08-tests-and-impact.md) | The maths and how it was checked |
-| [05 Agent and MCP](docs/05-agent-and-mcp.md) · [06 Platform notes](docs/06-platform-notes.md) | Rovo, MCP and what Forge really does |
-| [10 Risks and decisions](docs/10-risks-and-decisions.md) · [Sources](docs/SOURCES.md) · [Licences](docs/LICENCES.md) | Why things are the way they are |
-| [Security](docs/SECURITY.md) · [Privacy](docs/PRIVACY.md) · [Cost](docs/checks/COST.md) | A month of building used about 0.1% of Forge's free compute |
+| [01 Product](docs/design/01-product.md) · [02 Design](docs/design/02-design.md) · [03 Architecture](docs/design/03-architecture.md) | What it is, how it looks, how it fits together |
+| [04 Engine](docs/design/04-engine.md) · [08 Tests and impact](docs/design/08-tests-and-impact.md) | The maths and how it was checked |
+| [05 Agent and MCP](docs/design/05-agent-and-mcp.md) · [06 Platform notes](docs/design/06-platform-notes.md) | Rovo, MCP and what Forge really does |
+| [10 Risks and decisions](docs/design/10-risks-and-decisions.md) · [Sources](docs/sources.md) · [Licences](docs/third-party-licences.md) | Why things are the way they are |
+| [Security](SECURITY.md) · [Privacy](docs/privacy.md) · [Cost](docs/checks/cost.md) | A month of building used about 0.1% of Forge's free compute |
 
 ## Known limits
 

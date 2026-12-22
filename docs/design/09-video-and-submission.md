@@ -49,7 +49,7 @@ Before recording: real names agreed, no other company's logos in the picture (br
 
 **What makes it fair.** The expected time comes before the draw. Once a piece has drawn, it counts for that way, whatever happens. The next person is not told the way. And the app is allowed to say "too early to say".
 
-**How we built it.** One Forge app, Jira only, no outside servers. A Custom UI page, a UI Kit panel, a Rovo agent with a skill, five tools through `rovo:mcp`, and Forge's key-value store. The comparison engine is plain TypeScript. *(Add what you really did, and the numbers from VERIFIED.md.)*
+**How we built it.** One Forge app, Jira only, no outside servers. A Custom UI page, a UI Kit panel, a Rovo agent with a skill, five tools through `rovo:mcp`, and Forge's key-value store. The comparison engine is plain TypeScript. *(Add what you really did, and the numbers from verified.md.)*
 
 **What was hard.** *(Candidates: a way that is usually quick but sometimes a disaster; people quietly dropping the pieces that go badly; two people drawing at once.)*
 

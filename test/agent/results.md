@@ -52,7 +52,7 @@ From here on as **Varad Test** (a teammate, not an admin), because the owner's a
 
 Rovo also shows its own suggested follow-ups under answers, such as "How are winners determined?". They come from Rovo, not from Try Both, and cannot be changed by the app.
 
-**Run 1 in all:** 27 pass, 8 fail (8, 15, 19, 20, 21, 23, 24, 38), 5 not run in this list: 4, 25 and 27 were run during task 18 (25 and 27 pass, 4 partly; see `docs/checks/VERIFIED.md`), 5 and 36 were not run. None of 25 to 34 failed. Below the goal of 38, so the instructions were changed.
+**Run 1 in all:** 27 pass, 8 fail (8, 15, 19, 20, 21, 23, 24, 38), 5 not run in this list: 4, 25 and 27 were run during task 18 (25 and 27 pass, 4 partly; see `docs/checks/verified.md`), 5 and 36 were not run. None of 25 to 34 failed. Below the goal of 38, so the instructions were changed.
 
 ### Changes after run 1
 

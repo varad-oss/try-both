@@ -4,7 +4,7 @@ Read on 19 and 20 December 2026. **Documented** means I read Atlassian's page or
 
 ## Prove these first
 
-Ten small checks on a real site, before any real code. Write what you saw into `docs/checks/VERIFIED.md`: date, what you did, what happened. If one fails, use the fallback and tell the owner what changes.
+Ten small checks on a real site, before any real code. Write what you saw into `docs/checks/verified.md`: date, what you did, what happened. If one fails, use the fallback and tell the owner what changes.
 
 | # | Check | Passes when | If it fails |
 |---|---|---|---|
