@@ -56,3 +56,12 @@ it('links to the Try Both page with the path Jira uses for the project type', ()
   expect(at('software')).toBe('https://x.atlassian.net/jira/software/projects/TB/apps/app/env');
   expect(at('service_desk')).toBe('https://x.atlassian.net/jira/servicedesk/projects/TB/apps/app/env');
 });
+
+it('rebuilds the summary after the agent draws, as the panel does', async () => {
+  const w = world();
+  const t = await w.running(good);
+  const a = actions(w.as, page);
+  const before = (await w.store.get<number>(`rev:${t.id}`)) ?? 0;
+  await a.start({ item: w.newItem().key, expectedMinutes: 60 }, { principal: { accountId: 'ravi' } });
+  expect(await w.store.get<number>(`rev:${t.id}`)).toBe(before + 1);
+});

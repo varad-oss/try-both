@@ -6,7 +6,7 @@ import type { Ctx } from './context';
 import { getTest, listTests } from './page';
 import { getPanel } from './panel';
 import { draw } from './pieces';
-import { loadTest, saveDraft } from './tests';
+import { keys, loadTest, saveDraft } from './tests';
 
 /** Where links point. Built by the entry, which knows the site and the app. */
 export interface Links { item(key: string): string; page(project: Project): string }
@@ -43,22 +43,32 @@ export async function getWay(ctx: Ctx, links: Links, rawKey: unknown): Promise<W
   return wayAnswer(item.key, v.data, links.item(item.key));
 }
 
-/** The same draw as the panel. Once drawn, it answers with what is there, so a second call changes nothing. */
-export async function startItem(ctx: Ctx, links: Links, rawKey: unknown, minutes: unknown): Promise<WayAnswer | AssistError> {
-  if (!checkMinutes(minutes).ok) return oops(ASK.minutes, ASK.askMinutesAgain);
+/** Assistants may send a number as text, such as "90". Anything else is left for the check to refuse. */
+const asNumber = (v: unknown): unknown => (typeof v === 'string' && /^\s*\d+\s*$/.test(v) ? Number(v) : v);
+
+/**
+ * The same draw as the panel. Once drawn, it answers with what is there, so a second call changes nothing.
+ * `drew` hears the item's ID after a new draw, so the caller can rebuild the summary.
+ */
+export async function startItem(
+  ctx: Ctx, links: Links, rawKey: unknown, rawMinutes: unknown, drew?: (itemId: string) => Promise<void>,
+): Promise<WayAnswer | AssistError> {
+  const minutes = checkMinutes(asNumber(rawMinutes));
+  if (!minutes.ok) return oops(ASK.minutes, ASK.askMinutesAgain);
   const { key, item } = await itemOf(ctx, rawKey);
   if (!item) return oops(ASK.cantFind(key), ASK.checkKey);
   const before = await getWay(ctx, links, item.key);
   if ('error' in before || before.state !== 'not-started') return before;
-  const r = await draw(ctx, item.id, minutes as number);
+  const r = await draw(ctx, item.id, minutes.value);
   if (!r.ok) return oops(r.say, ASK.tryLater);
+  await drew?.(item.id);
   return getWay(ctx, links, item.key);
 }
 
 async function projectOf(ctx: Ctx, raw: unknown): Promise<Project | AssistError> {
-  const asked = cut(raw, KEY);
+  const asked = cut(typeof raw === 'number' ? String(raw) : raw, KEY);
   if (asked === '') return oops(ASK.whichProject, ASK.askProject);
-  const p = await ctx.jira.project(asked.toUpperCase() === asked || /^\d+$/.test(asked) ? asked : asked.toUpperCase());
+  const p = await ctx.jira.project(asked.toUpperCase());
   return p ?? oops(ASK.cantFindProject(asked), ASK.checkKey);
 }
 
@@ -111,6 +121,11 @@ export async function whatWorks(ctx: Ctx, links: Links, input: { project?: unkno
   return tests.length === 0 ? { tests, say: ASK.noneFinished, do: ASK.offerPlan } : { tests, do: ASK.listed };
 }
 
+/** The form's field names, as the plan-test inputs call them. */
+const FIELDS: Record<string, string> = {
+  question: 'Question', 'ways.A.name': 'Way A name', 'ways.A.how': 'Way A instruction', 'ways.B.name': 'Way B name', 'ways.B.how': 'Way B instruction',
+};
+
 export interface PlanInput {
   project?: unknown; workType?: unknown; question?: unknown;
   wayAName?: unknown; wayAHow?: unknown; wayBName?: unknown; wayBHow?: unknown;
@@ -130,8 +145,12 @@ export async function planTest(ctx: Ctx, links: Links, input: PlanInput): Promis
   };
   const r = await saveDraft(ctx, p.id, draft);
   if (!r.ok) {
-    const fields = Object.entries(r.errors ?? {}).map(([f, e]) => `${f}: ${e}`).join(' ');
+    const fields = Object.entries(r.errors ?? {}).map(([f, e]) => `${FIELDS[f] ?? f}: ${e}`).join(' ');
     return oops(fields ? `${r.say} ${fields}` : r.say, r.say === SAY.checkFields ? ASK.fixFields : ASK.tryLater);
   }
-  return { say: ASK.drafted, do: ASK.giveLink, link: links.page(p) };
+  // The draft is kept either way; a running test of the same work only stops it from starting.
+  const holderId = await ctx.store.get<string>(keys.kind(p.id, type.id));
+  const holder = holderId === undefined ? undefined : await loadTest(ctx, holderId);
+  const say = holder?.status === 'running' ? `${ASK.drafted} ${SAY.inTheWay(holder.workType.name, holder.question)}` : ASK.drafted;
+  return { say, do: ASK.giveLink, link: links.page(p) };
 }

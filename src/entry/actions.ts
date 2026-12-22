@@ -3,7 +3,7 @@ import { SAY } from '../core/words';
 import { getResult, getWay, planTest, startItem, whatWorks, type Links } from '../service/assist';
 import type { Project } from '../ports/jira';
 import type { Ctx } from '../service/context';
-import { describe, isConsent } from './resolver';
+import { describe, isConsent, settle } from './resolver';
 
 /** What Forge hands an action as its second argument. Who asks comes from here, never from the input. */
 export interface ActionContext { principal?: { accountId?: string }; accountId?: string }
@@ -37,7 +37,7 @@ export function actions(ctxFor: (me: string) => Ctx, pageUrl: (base: string, pro
 
   return {
     getWay: run('get-way-for-item', (ctx, links, p) => getWay(ctx, links, p.item)),
-    start: run('start-item', (ctx, links, p) => startItem(ctx, links, p.item, p.expectedMinutes)),
+    start: run('start-item', (ctx, links, p) => startItem(ctx, links, p.item, p.expectedMinutes, (id) => settle(ctx, id))),
     result: run('get-result', (ctx, links, p) => getResult(ctx, links, { test: p.test, project: project(p) })),
     whatWorks: run('list-what-works', (ctx, links, p) => whatWorks(ctx, links, { project: project(p) })),
     plan: run('plan-test', (ctx, links, p) => planTest(ctx, links, { ...p, project: project(p) })),

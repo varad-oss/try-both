@@ -98,8 +98,8 @@ modules:
           title: Expected minutes
           type: integer
           required: true
-          description: Minutes the person expects until it is ready to use, in their own
-            words
+          description: Whole minutes the person said they expect until it is ready to
+            use, such as 90. Ask them; never guess
     - key: get-result
       name: Get result
       function: action-result

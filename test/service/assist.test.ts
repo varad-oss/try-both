@@ -136,6 +136,7 @@ it('gives the running test word for word, with the careful lines', async () => {
   const t = await w.running(good);
   const r = await getResult(w.as('mina'), links, { project: 'MKT' });
   expect(r).toMatchObject({ question: good.question, sentence: 'Too early to say.', finished: 0, planned: 40, running: true, link: 'https://site.test/page/MKT' });
+  expect(r).toMatchObject({ do: 'Repeat the sentence and the detail word for word. Do not reword, shorten or join them. Calculate nothing.' });
   expect(await getResult(w.as('mina'), links, { project: 'MKT', test: t.id })).toEqual(r);
   expect(await getResult(w.as('mina'), links, { project: '10001', test: 'campaign briefs' })).toEqual(r);
 });
@@ -212,6 +213,44 @@ it('refuses a plan with a missing piece, a work type the project lacks, or a per
   expect(await planTest(w.as('ravi'), links, { ...base, workType: 'Poem' })).toEqual({
     error: true, say: 'MKT has no work type called Poem. It has: Brief, Task.', do: 'Ask which one they mean.',
   });
-  expect(await planTest(w.as('ravi'), links, { ...base, question: 'Hm' })).toMatchObject({ error: true, say: 'Some fields need a look. question: Use at least 5 characters.' });
+  expect(await planTest(w.as('ravi'), links, { ...base, question: 'Hm' })).toMatchObject({ error: true, say: 'Some fields need a look. Question: Use at least 5 characters.' });
+  expect(await planTest(w.as('ravi'), links, { ...base, wayBName: 'a' })).toMatchObject({ error: true, say: 'Some fields need a look. Way B name: Give the two ways different names.' });
+  expect(await planTest(w.as('ravi'), links, { ...base, wayAHow: '' })).toMatchObject({ error: true, say: 'Some fields need a look. Way A instruction: Say in a sentence how to work this way.' });
   expect(await planTest(w.as('guest'), links, base)).toMatchObject({ error: true, say: 'Only people who can create items here can plan a test.' });
+});
+
+it('takes minutes said as text, such as "90", and still refuses what is not a whole number', async () => {
+  const w = world();
+  await w.running(good);
+  for (const m of ['ninety', '90.5', '', '-5']) {
+    expect(await startItem(w.as('ravi'), links, w.newItem().key, m)).toMatchObject({ error: true, say: 'Minutes must be between 1 and 6,000.' });
+  }
+  expect(w.jira.drawn.size).toBe(0);
+  expect(await startItem(w.as('ravi'), links, w.newItem().key, ' 90 ')).toMatchObject({ state: 'yours' });
+});
+
+it('tells the caller which item it drew, once, so the summary can follow', async () => {
+  const w = world();
+  await w.running(good);
+  const item = w.newItem();
+  const seen: string[] = [];
+  const after = async (id: string) => { seen.push(id); };
+  await startItem(w.as('ravi'), links, item.key, 90, after);
+  await startItem(w.as('ravi'), links, item.key, 90, after);
+  expect(seen).toEqual([item.id]);
+});
+
+it('takes a project given as a number', async () => {
+  const w = world();
+  await w.running(good);
+  expect(await getResult(w.as('ravi'), links, { project: 10001 })).toMatchObject({ question: good.question });
+});
+
+it('saves a plan for work already being tested, and says the running test is in the way', async () => {
+  const w = world();
+  await w.running(good);
+  const r = await planTest(w.as('ravi'), links, {
+    project: 'MKT', workType: 'Brief', question: 'Does a second look help?', wayAName: 'One look', wayAHow: 'Look once.', wayBName: 'Two looks', wayBHow: 'Look twice.',
+  });
+  expect(r).toMatchObject({ say: `Saved as a draft. Nothing changes for the team until a project admin starts it. “Brief” is already being tested: ${good.question} One test at a time for each kind of work.` });
 });
