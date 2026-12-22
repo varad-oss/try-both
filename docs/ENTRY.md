@@ -49,6 +49,14 @@ Walked through on 22 December 2026 on a free Jira site made that day, which had 
 6. Press **Ask Rovo**, choose the agent **Try Both** (search for it if it is not listed), and ask "Help me with" and the item's key. It looks up the item's way and answers within about half a minute.
 7. **Remove the sample** cleans up: it deletes the item it made and takes the page back to the start screen. If you leave the page first, **See it with a sample team** brings the sample back where you left it; it is never listed among your tests.
 
+## Name check, 22 December 2026
+
+Not legal advice; a quick look, so the owner can decide whether to search further.
+
+- **US register** (USPTO Trademark Search, searching "try both", checked first with "jira", which found Atlassian's marks): the closest result was TRY BOTH. PICK A SIDE., serial 87308372, Mars, Incorporated, candy and chocolate, **dead, cancelled**. The other close results were BOTH marks for food, clothing, bags and air freshener, and "BOTH." for computer programs (serial 74353230), also **dead, cancelled**. No live TRY BOTH mark for software was seen.
+- **The web and the Atlassian Marketplace**: no app or product named Try Both. The nearest Jira apps are feature-flag tools (Statsig, Optimizely, GrowthBook, Split for Jira), which are about software releases, not ways of working.
+- **Not searched**: the EU, UK, Indian and Australian registers.
+
 ## Still open for the entry
 
 - Done on 22 December: sharing on, installed from the link on a clean site, every step timed (above). Not done: a private window (the browser pane keeps one sign-in).
