@@ -1,0 +1,57 @@
+# The entry, filled in where the build can say it
+
+A working copy of document 09's entry. Every claim points to a file in this repository or a page a judge can open. Parts marked **For the owner** need things only the owner has: the by-hand week, the real team, the form and its rules.
+
+## How we built it
+
+One Forge app, Jira only, no outside servers and no outside addresses. A Custom UI page for the project (`ui/`), a UI Kit panel on each work item (`src/panel/`), a Rovo agent with a skill, and five tools that Rovo and any MCP assistant share (`src/entry/actions.ts`, `manifest.yml`). Everything is kept in Forge's key-value store, read by known keys.
+
+The comparison engine is plain TypeScript with no Forge in it (`src/engine/`, document 04). The app never makes up a number about a result: every sentence comes from the engine, word for word, and the agent is told to repeat it unchanged.
+
+What we checked, and where:
+
+| Claim | Proof |
+|---|---|
+| 316 unit tests and 99 browser checks pass | `npx vitest run`, `npx playwright test` |
+| Twenty draws sent at the same moment on a real site got twenty different places | `docs/VERIFIED.md`, task 10 |
+| 3,000 rounds of 36 draws at once, and 1,000 rounds with draws dying half-way, all keep the lot | `test/service/hammer.test.ts` |
+| Nobody but the maker gets a piece's way while the test runs: checked in code for every function, and in the raw network answers on the site | `docs/AUDIT.md` (65 calls), `docs/VERIFIED.md`, task 21 |
+| The agent answered document 05's forty questions on the site: 36 of the 38 that could be asked passed, and every question about a hidden way passed | `test/agent/results.md` |
+| Security review with Atlassian's Forge rules and a secrets scan of the whole history: nothing found | `docs/SECURITY.md` |
+| Light, dark, keyboard, 400% zoom and reduced motion are checked on every screen | `test/ui/*.spec.ts`, axe in each |
+
+## What was hard
+
+- **Two people drawing at the same moment.** A lot is only fair if no piece can take another's place. Forge's store has no transactions, so each draw claims its place with a write that fails if the place is taken, then walks on. Tests with a store that delays and drops writes found a real race (two tests could start for the same kind of work) before any site did, and 3,000 rounds of simultaneous draws now pass.
+- **An agent that wants to help too much.** In the first run of the forty questions, the agent said it had saved a test plan when no tool had run, and gave a link to a page that does not exist. It also put a result's detail in its own words. Both were fixed in its instructions ("never say that something was saved unless a tool said so", "repeat the detail word for word") and passed in the second run.
+- **Hiding a way from everyone, including the app's own surfaces.** The panel, the page, Rovo, MCP, comments and logs all had to agree. Answers are built field by field, never from a stored record, and a guard test plays a whole test through the resolver checking every answer.
+- **Speed we do not control.** A warm page shows its first answer about 2.7 s after Jira starts loading, and the panel about 1.7 s after its click. Most of that is Jira's and Forge's own time before our code runs (`docs/VERIFIED.md`, task 20).
+
+## What we learned
+
+**For the owner.** From the by-hand week with a coin and from the real team (document 08). Nothing may be made up here.
+
+## AI tools used
+
+- Claude (Anthropic), in Claude Code: planning, code, tests, reviews and these texts.
+- Rovo (Atlassian): inside the app, as the agent.
+- **For the owner:** anything else used for pictures, the video or the voice.
+
+## Guide for judges
+
+Document 09's steps, still to be tried on a site that has never seen the app (task 23). Only a business project has been tried so far; Jira puts the page under `/jira/core/projects/…` there, and the app builds its links by project type (`src/entry/actions.ts`).
+
+1. Open the install link and choose your site. **For the owner:** the link appears once sharing is on in the developer console.
+2. Open any Jira project, then **Try Both** in its tabs (it may be under **More**). The first opening after an install can take several seconds.
+3. Press **Allow access** when Atlassian asks. It lets the app read Jira as you.
+4. **See it with a sample team**, then **Play the next two weeks**.
+5. **Try it on a work item.** Open the item it makes; the panel **Which way** is on the right. You play both roles.
+6. In Rovo chat, choose the agent **Try Both** and ask: "Help me with" and the item's key.
+7. **Remove the sample** cleans up.
+
+## Still open for the entry
+
+- Turn sharing on, install from the link on a clean site in a private window, and time every step (task 23).
+- Someone who did not build it follows the guide alone.
+- The MCP tools: a site admin turns them on in Atlassian Administration, and someone signs in from an outside assistant (check 6 in `docs/VERIFIED.md`).
+- The video, the form, the rules and the trademark search (document 09's checklist).
