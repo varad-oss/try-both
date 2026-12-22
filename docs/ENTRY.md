@@ -39,19 +39,19 @@ What we checked, and where:
 
 ## Guide for judges
 
-Document 09's steps, still to be tried on a site that has never seen the app (task 23). Only a business project has been tried so far; Jira puts the page under `/jira/core/projects/…` there, and the app builds its links by project type (`src/entry/actions.ts`).
+Walked through on 22 December 2026 on a free Jira site made that day, which had never seen the app (`try-both-clean`, a Kanban software space), from the install link to the Rovo agent. Times are what we saw, rounded; the site's owner did it, as a site admin.
 
-1. Open the install link and choose your site. **For the owner:** the link appears once sharing is on in the developer console.
-2. Open any Jira project, then **Try Both** in its tabs (it may be under **More**). The first opening after an install can take several seconds.
-3. Press **Allow access** when Atlassian asks. It lets the app read Jira as you.
-4. **See it with a sample team**, then **Play the next two weeks**.
-5. **Try it on a work item.** Open the item it makes; the panel **Which way** is on the right. You play both roles.
-6. In Rovo chat, choose the agent **Try Both** and ask: "Help me with" and the item's key.
-7. **Remove the sample** cleans up.
+1. Open the install link: [Install Try Both](https://developer.atlassian.com/console/install/fed3e1ab-8d65-4dac-b289-bf86857bd72a?signature=AYABeBhaVEZUrOeQIfELyeDUADMAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB2YKVmKwjG%2BFGpQxjcz6mVgAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDAzeP9pzST5r7mm%2FRgIBEIA7l1WgmN%2FoOgtV%2BLOYt7aAVippcrcRPO23rYMQddyI3fOLi%2Fv4dQZAaVi0wSVHiytxOzhfcAUDwUMahXYAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgH1iZg5t7qtk7ILwF3nZCz2AAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMa9RduWvOxY%2BKJEifAgEQgDviaZhYicx2TXfI6%2FY%2FObM9a6QqW4NGK6RzOcU704nXwiIIlWRSwIgcA%2F444iMbDBi4L5%2FXfM3wDfuSbAAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAbZ8zGERrBG8fAELUwd1s0EAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAy0OsxFSI4IL2qEzjUCARCAOwsqHNO81HLAJU9kCCXoTiIWyLj56PybTj5%2FhP9v77nVg2jHtmpAcUsCHDYlCh%2FygKOVUiwdYtMOu4tiAgAAAAAMAAAQAAAAAAAAAAAAAAAAAFPnbWR7KkoJwumL5XtkvAn%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADLtJqkNl45FG6WLa8WwMzYzpRjgwbgJD5u6cTG49HrfM1Fk8xHhl3OVS0PqXfWHKFUonBang0r7rRHdKLSlnA38%2B3Y%3D&product=jira). Press **Get app**, choose your site under "Select a site to install this app on" (only sites you are an admin of are listed), and press **Install**. Installing took about 35 seconds.
+2. Open any Jira space, then **Try Both** in its tabs. On a new space it is under **More**. The first opening showed the start screen within about 12 seconds.
+3. If Atlassian asks you to **Allow access**, press it; it lets the app read Jira as you. On our clean install it did not ask.
+4. **See it with a sample team**: the sample appears within a few seconds. Then **Play the next two weeks**: it plays to the end in under 30 seconds.
+5. **Try it on a work item.** It makes a work item (KAN-1 on our site) and links to it. Open it; the section **Which way** is in the right-hand column, below Details (open it if it is closed). Choose how long it should take, draw, hand over to yourself, and answer as the next person.
+6. Press **Ask Rovo**, choose the agent **Try Both** (search for it if it is not listed), and ask "Help me with" and the item's key. It looks up the item's way and answers within about half a minute.
+7. **Remove the sample** cleans up: it deletes the item it made and takes the page back to the start screen. If you leave the page first, **See it with a sample team** brings the sample back where you left it; it is never listed among your tests.
 
 ## Still open for the entry
 
-- Turn sharing on, install from the link on a clean site in a private window, and time every step (task 23).
+- Done on 22 December: sharing on, installed from the link on a clean site, every step timed (above). Not done: a private window (the browser pane keeps one sign-in).
 - Someone who did not build it follows the guide alone.
 - The MCP tools: a site admin turns them on in Atlassian Administration, and someone signs in from an outside assistant (check 6 in `docs/VERIFIED.md`).
 - The video, the form, the rules and the trademark search (document 09's checklist).
