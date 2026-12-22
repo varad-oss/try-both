@@ -19,6 +19,9 @@ export interface Item {
   created: number;
 }
 
+/** `type` is Jira's project type key: software, business or service_desk. */
+export interface Project { id: string; key: string; type: string }
+
 export interface Rights { see: boolean; edit: boolean; create: boolean; delete: boolean; manage: boolean }
 
 export interface CountQuery {
@@ -34,6 +37,10 @@ export interface Jira {
   /** Null when it does not exist or this person may not see it. */
   item(idOrKey: string): Promise<Item | null>;
   rights(projectId: string): Promise<Rights>;
+  /** A project by key or ID, as this person sees it. Null when it does not exist or they may not see it. */
+  project(keyOrId: string): Promise<Project | null>;
+  /** The site's address, such as https://example.atlassian.net, for links. */
+  baseUrl(): Promise<string>;
   workTypes(projectId: string): Promise<{ id: string; name: string }[]>;
   countCreated(q: CountQuery): Promise<number>;
   countDone(q: CountQuery): Promise<number>;

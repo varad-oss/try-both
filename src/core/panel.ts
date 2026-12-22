@@ -32,7 +32,7 @@ export interface PanelInput {
 /** In the sample, every state but none carries `sample: true`. */
 export type PanelView = (
   | { state: 'none' }
-  | { state: 'guess'; testId: string; question: string; ways: Record<Way, string> }
+  | { state: 'guess'; testId: string; question: string; one: string; ways: Record<Way, string> }
   | { state: 'start'; question: string; one: string; chips: number[]; canDraw: boolean }
   | { state: 'leftOut'; one: string; reason: string; canPutBack: boolean }
   | { state: 'yours'; one: string; name: string; how: string; drawnAt: number; expected: number; otherWay: string | null; chips: number[]; suggest: { clock: number; chip: number } | null }
@@ -77,7 +77,7 @@ function viewOf(i: PanelInput): PanelView {
   const p = i.piece;
   if (!p) {
     if (over) return { state: 'over', one: t.one, many: t.many, drew: null, chosen: chosen(t) };
-    if (i.myGuess === null && i.mayEdit) return { state: 'guess', testId: t.id, question: t.question, ways: { A: t.ways.A.name, B: t.ways.B.name } };
+    if (i.myGuess === null && i.mayEdit) return { state: 'guess', testId: t.id, question: t.question, one: t.one, ways: { A: t.ways.A.name, B: t.ways.B.name } };
     return { state: 'start', question: t.question, one: t.one, chips: [...MAKING_CHIPS], canDraw: i.mayEdit };
   }
 

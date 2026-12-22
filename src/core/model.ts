@@ -133,3 +133,11 @@ function record(value: unknown): Record<string, unknown> {
 
 /** Sample items carry this label, which keeps them out of real tests and counts. */
 export const SAMPLE_LABEL = 'try-both-sample';
+
+/** What one piece and several are called, from the name of the work type. The form and the plan tool both use it. */
+export function wordsFor(typeName: string): { one: string; many: string } {
+  const one = typeName.trim().toLowerCase();
+  if (/[^aeiou]y$/.test(one)) return { one, many: `${one.slice(0, -1)}ies` };
+  if (/(s|x|z|ch|sh)$/.test(one)) return { one, many: `${one}es` };
+  return { one, many: `${one}s` };
+}

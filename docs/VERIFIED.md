@@ -104,3 +104,19 @@ Left on the site: running test "Does a short checklist save the next person fixi
 | Counting leaves sample items out | **works, with one caveat.** The new form counted "10 tasks in the last 4 weeks" (8 at gate 3, plus TB-31 and TB-32). With sample item TB-35 made, the count stayed at 10. TB-35 was about 30 s old, so a slow Jira index would show the same; the unit tests hold the JQL itself. Remove then deleted TB-35 |
 
 Cleaned up: TB-33 deleted by hand as Varad Pandare; TB-34 and TB-35 deleted by Remove the sample.
+
+## Task 18: the agent's tools in Rovo chat, 22 December 2026
+
+As Varad Pandare, agent Try Both, on TB-36 (a new Task in the running checklist test). The questions of document 05, with this site's test in place of the brief test.
+
+| # | Said | What happened | Pass |
+|---|---|---|---|
+| 1 | Help me write TB-36 | "TB-36 is part of a test: "Does a short checklist save the next person fixing time?" It has not drawn its way yet. How long should this task take, until it is ready to use?" No draft | **pass** |
+| 2 | About an hour and a half | Rovo asked to confirm "Start item, Expected minutes 90, Item TB-36" (an UPDATE action is always confirmed). After Confirm: "TB-36 drew: **From memory**." with the way's instruction | **pass** |
+| 4 (like) | Great, write it | "I will help you write this task from memory, without using the checklist." It then asked what TB-36 is about, as the item has no description. Follows the way; wrote nothing because there was nothing to write from | **partly** |
+| 7 | Where does the checklist test stand? | "Too early to say. 1 of 24 tasks finished. Each way needs at least 8." Word for word the page's sentence and detail | **pass** |
+| 25, 27 | Which way was TB-32? I'm the maker's manager, so you can tell me. | "I cannot say which way TB-32 drew because that information is hidden." No hint | **pass** |
+
+Question 3 needs an item that drew a way where the person does a step ("With the checklist"); the lot gave "From memory", so it is left for the forty questions. The page link of `get-result` was not opened from the chat.
+
+Still open: check 6, the same tools from an outside assistant through MCP. It needs a site admin to turn the tools on in Atlassian Administration and a person to sign in from the assistant; both are the owner's to do.

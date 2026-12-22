@@ -65,6 +65,15 @@ export function forgeJira(a: ApiLike = api as unknown as ApiLike, now: () => num
       const has = (p: string) => r?.permissions[p]?.havePermission === true;
       return r ? { see: has('BROWSE_PROJECTS'), edit: has('EDIT_ISSUES'), create: has('CREATE_ISSUES'), delete: has('DELETE_ISSUES'), manage: has('ADMINISTER_PROJECTS') } : none;
     },
+    async project(keyOrId) {
+      if (!/^[A-Za-z][A-Za-z0-9_]{0,49}$|^\d{1,11}$/.test(keyOrId)) return null;
+      const p = await body<{ id: string; key: string; projectTypeKey?: string }>(await user().requestJira(route`/rest/api/3/project/${keyOrId}`, { headers: JSON_HEADERS }));
+      return p ? { id: String(p.id), key: p.key, type: p.projectTypeKey ?? 'software' } : null;
+    },
+    async baseUrl() {
+      const s = await body<{ baseUrl?: string }>(await user().requestJira(route`/rest/api/3/serverInfo`, { headers: JSON_HEADERS }));
+      return s?.baseUrl ?? '';
+    },
     async workTypes(projectId) {
       if (!DIGITS.test(projectId)) return [];
       const r = await body<{ issueTypes?: { id: string; name: string; subtask?: boolean }[] }>(

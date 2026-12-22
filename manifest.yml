@@ -178,15 +178,15 @@ modules:
     - key: panel-label
       handler: index.panelLabel
     - key: action-get-way
-      handler: index.notYet
+      handler: index.actionGetWay
     - key: action-start
-      handler: index.notYet
+      handler: index.actionStart
     - key: action-result
-      handler: index.notYet
+      handler: index.actionResult
     - key: action-what-works
-      handler: index.notYet
+      handler: index.actionWhatWorks
     - key: action-plan
-      handler: index.notYet
+      handler: index.actionPlan
 
 resources:
   - key: app

@@ -54,6 +54,10 @@ export class JiraState {
         return { ...(PEOPLE[person]?.rights ?? { see: false, edit: false, create: false, delete: false, manage: false }) };
       },
       async workTypes() { return TYPES.map((t) => ({ ...t })); },
+      async project(keyOrId) {
+        return (keyOrId === PROJECT || keyOrId === 'MKT') && PEOPLE[person]?.rights.see ? { id: PROJECT, key: 'MKT', type: 'business' } : null;
+      },
+      async baseUrl() { return 'https://site.test'; },
       async countCreated(q) { return count(q, false); },
       async countDone(q) { return count(q, true); },
       async titles(ids) {
