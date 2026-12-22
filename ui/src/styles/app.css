@@ -115,7 +115,8 @@ textarea.field { resize: vertical; }
 .ask-box:focus { outline: 2px solid var(--focus); outline-offset: 2px; }
 .switch { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
 .switch input { appearance: none; width: 32px; height: 18px; border-radius: 9px; background: var(--line-strong); position: relative; cursor: pointer; margin: 0; }
-.switch input::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--surface); transition: left .15s; }
+.switch input::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--surface); }
+@media (prefers-reduced-motion: no-preference) { .switch input::after { transition: left .15s; } }
 .switch input:checked { background: var(--action); }
 .switch input:checked::after { left: 16px; }
 .switch input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }

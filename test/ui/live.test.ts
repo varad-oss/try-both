@@ -51,4 +51,13 @@ describe('follow', () => {
     for (let k = 0; k < 3; k++) await w.tick();
     expect(w.waits.length).toBe(before);
   });
+  it('slows to every 30 s after five quiet minutes, and is back to 10 s after a change', async () => {
+    const w = world([...Array<number>(32).fill(1), 2, 2]);
+    for (let k = 0; k < 35; k++) await w.tick();
+    expect(w.waits.slice(0, 30)).toEqual(Array(30).fill(10_000));
+    expect(w.waits.slice(30, 33)).toEqual([30_000, 30_000, 30_000]);
+    expect(w.loads).toEqual([2]);
+    expect(w.waits[33]).toBe(10_000);
+    w.stop();
+  });
 });

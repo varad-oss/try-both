@@ -9,6 +9,8 @@ import { claimKind, ensureKind, keys, letGo, loadTest, publish, removeKind, save
 export const sumKeys = {
   sum: (testId: string) => `sum:${testId}`,
   rev: (testId: string) => `rev:${testId}`,
+  /** When a rebuild last found nothing new: a time, a few bytes. */
+  checked: (testId: string) => `checked:${testId}`,
 };
 
 const STALE = 2 * 60_000;
@@ -33,6 +35,14 @@ export async function rebuild(ctx: Ctx, testId: string): Promise<Summary> {
   // Heals the app property: puts back a lost entry, drops one that should have gone.
   await ensureKind(ctx, t, false);
 
+  // Nothing new since the kept one: no write, and the number open pages watch stays as it is.
+  const kept = await ctx.store.get<Summary>(sumKeys.sum(t.id));
+  if (t.status === 'running' && kept?.v === SHAPE && same(kept, sum)) {
+    await ctx.store.set(sumKeys.checked(t.id), ctx.now());
+    await undoIfGone(ctx, t.id, [sumKeys.checked(t.id)]);
+    return kept;
+  }
+
   const rev = ((await ctx.store.get<number>(sumKeys.rev(t.id))) ?? 0) + 1;
   const summary: Summary = { rev, at: ctx.now(), ...sum };
   await ctx.store.set(sumKeys.sum(t.id), summary);
@@ -41,13 +51,19 @@ export async function rebuild(ctx: Ctx, testId: string): Promise<Summary> {
   return summary;
 }
 
+/** The same content, whatever its number and time. */
+const same = (kept: Summary, fresh: Omit<Summary, 'rev' | 'at'>): boolean => {
+  const { rev: _rev, at: _at, ...rest } = kept;
+  return JSON.stringify(rest) === JSON.stringify(fresh);
+};
+
 /** The kept summary, rebuilt when it is older than two minutes. An ended test's summary stays as it is. */
 export async function summary(ctx: Ctx, testId: string): Promise<Summary> {
-  const kept = await ctx.store.get<Summary>(sumKeys.sum(testId));
+  const [kept, checked] = await ctx.store.getMany<Summary | number>([sumKeys.sum(testId), sumKeys.checked(testId)]) as [Summary | undefined, number | undefined];
   if (kept?.v === SHAPE) {
     const t = await loadTest(ctx, testId);
     if (t?.ended && kept.at >= t.ended.at) return kept;
-    if (ctx.now() - kept.at <= STALE) return kept;
+    if (ctx.now() - Math.max(kept.at, checked ?? 0) <= STALE) return kept;
   }
   return rebuild(ctx, testId);
 }
@@ -158,7 +174,7 @@ async function sweep(ctx: Ctx, t: Test): Promise<void> {
   const keysToGo = new Set([
     ...placed.flatMap((n) => [placeKeys.piece(t.id, n), placeKeys.answer(t.id, n)]),
     ...seen.flatMap((p) => (p ? [placeKeys.item(p.issueId)] : [])),
-    sumKeys.sum(t.id), sumKeys.rev(t.id),
+    sumKeys.sum(t.id), sumKeys.rev(t.id), sumKeys.checked(t.id),
   ]);
   // Listing is used here only to find what to clean up, never to decide anything. It may lag:
   // a left-out mark it misses points at a test that no longer exists, which reads as "not in a test".

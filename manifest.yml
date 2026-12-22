@@ -200,9 +200,6 @@ resources:
     path: prompts
 
 permissions:
-  content:
-    styles:
-      - unsafe-inline
   scopes:
     - storage:app
     - read:jira-work
