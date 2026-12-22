@@ -38,17 +38,21 @@ const asUse = (v: unknown): Use => str(v) as Use;
 
 const shown = async (r: Result<Test>): Promise<Result<unknown>> => (r.ok ? { ok: true, data: publicTest(r.data) } : r);
 
-/** A change on the item in the context; on success the summary is rebuilt and the new panel returned. */
-const onItem = (change: (ctx: Ctx, i: Input) => Promise<Result<unknown>>): Fn => async (ctx, i) => {
-  const r = await change(ctx, i);
-  if (!r.ok) return r;
-  // The change is saved. A summary that fails to rebuild now heals at the next read, so it is no failure.
+/** After a saved change on an item. A summary that fails to rebuild now heals at the next read, so it is no failure. */
+export async function settle(ctx: Ctx, itemId: string): Promise<void> {
   try {
-    await afterItemChange(ctx, i.itemId);
+    await afterItemChange(ctx, itemId);
   } catch (e) {
     if (isConsent(e)) throw e;
     console.error('Try Both: summary after a change failed', describe(e));
   }
+}
+
+/** A change on the item in the context; on success the summary is rebuilt and the new panel returned. */
+const onItem = (change: (ctx: Ctx, i: Input) => Promise<Result<unknown>>): Fn => async (ctx, i) => {
+  const r = await change(ctx, i);
+  if (!r.ok) return r;
+  await settle(ctx, i.itemId);
   const view = await getPanel(ctx, i.itemId, i.timeZone);
   return view.ok && r.note !== undefined ? { ...view, note: r.note } : view;
 };

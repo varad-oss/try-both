@@ -1,6 +1,8 @@
 import type { CountQuery, Item, Jira, Kind, Rights } from '../src/ports/jira';
 
 export const PROJECT = '10001';
+/** A second project the people here may also work in. It has no items. */
+export const OTHER = '10002';
 export const TYPES = [{ id: '10042', name: 'Brief' }, { id: '10043', name: 'Task' }];
 export const PEOPLE: Record<string, { name: string; rights: Rights }> = {
   owner: { name: 'Olu Owner', rights: { see: true, edit: true, create: true, delete: true, manage: true } },
@@ -11,6 +13,7 @@ export const PEOPLE: Record<string, { name: string; rights: Rights }> = {
   ada: { name: 'Ada', rights: { see: true, edit: true, create: true, delete: false, manage: false } },
   jonas: { name: 'Jonas', rights: { see: true, edit: true, create: true, delete: false, manage: false } },
   guest: { name: 'Gus Guest', rights: { see: true, edit: false, create: false, delete: false, manage: false } },
+  stranger: { name: 'Sam Stranger', rights: { see: false, edit: false, create: false, delete: false, manage: false } },
 };
 
 /** What the fake Jira holds and was told. Shared by every person's view of it. */
@@ -50,10 +53,16 @@ export class JiraState {
         const i = s.find(idOrKey);
         return i && s.sees(person, i.id) ? plain(i) : null;
       },
-      async rights() {
-        return { ...(PEOPLE[person]?.rights ?? { see: false, edit: false, create: false, delete: false, manage: false }) };
+      async rights(projectId) {
+        const none = { see: false, edit: false, create: false, delete: false, manage: false };
+        // The same rights in MKT and one other project; nobody has rights anywhere else.
+        return projectId === PROJECT || projectId === OTHER ? { ...(PEOPLE[person]?.rights ?? none) } : none;
       },
       async workTypes() { return TYPES.map((t) => ({ ...t })); },
+      async project(keyOrId) {
+        return (keyOrId === PROJECT || keyOrId === 'MKT') && PEOPLE[person]?.rights.see ? { id: PROJECT, key: 'MKT', type: 'business' } : null;
+      },
+      async baseUrl() { return 'https://site.test'; },
       async countCreated(q) { return count(q, false); },
       async countDone(q) { return count(q, true); },
       async titles(ids) {

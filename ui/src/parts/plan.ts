@@ -4,12 +4,7 @@ import { AHEAD, weeksFor, type Size } from '../../../src/engine/index';
 export interface Words { one: string; many: string }
 
 /** What to call one piece and several, from the work type's name. The form lets people change it. */
-export function wordsFor(typeName: string): Words {
-  const one = typeName.trim().toLowerCase();
-  if (/[^aeiou]y$/.test(one)) return { one, many: `${one.slice(0, -1)}ies` };
-  if (/(s|x|z|ch|sh)$/.test(one)) return { one, many: `${one}es` };
-  return { one, many: `${one}s` };
-}
+export { wordsFor } from '../../../src/core/model';
 
 /** Fewer than this many in four weeks is too few for a test (R2). */
 const TOO_FEW = 4;

@@ -98,8 +98,8 @@ modules:
           title: Expected minutes
           type: integer
           required: true
-          description: Minutes the person expects until it is ready to use, in their own
-            words
+          description: Whole minutes the person said they expect until it is ready to
+            use, such as 90. Ask them; never guess
     - key: get-result
       name: Get result
       function: action-result
@@ -122,7 +122,8 @@ modules:
       name: List what works
       function: action-what-works
       actionVerb: GET
-      description: Finished tests of a project and what the team decided, newest first.
+      description: Finished tests of a project, newest first, with what the team decided,
+        and each test's work type and ways so it can be planned again.
       inputs:
         project:
           title: Project
@@ -178,15 +179,15 @@ modules:
     - key: panel-label
       handler: index.panelLabel
     - key: action-get-way
-      handler: index.notYet
+      handler: index.actionGetWay
     - key: action-start
-      handler: index.notYet
+      handler: index.actionStart
     - key: action-result
-      handler: index.notYet
+      handler: index.actionResult
     - key: action-what-works
-      handler: index.notYet
+      handler: index.actionWhatWorks
     - key: action-plan
-      handler: index.notYet
+      handler: index.actionPlan
 
 resources:
   - key: app

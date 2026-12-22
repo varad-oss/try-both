@@ -38,7 +38,7 @@ it('keeps each guess to its own person, and takes only the first', async () => {
   await guess(w.as('ravi'), t.id, 'B');
   await guess(w.as('ravi'), t.id, 'A');
   expect(await w.store.get(`guess:${t.id}:ravi`)).toMatchObject({ way: 'B' });
-  expect(await view(w, 'mina', item.id)).toEqual({ state: 'guess', testId: t.id, question: t.question, ways: { A: t.ways.A.name, B: t.ways.B.name } });
+  expect(await view(w, 'mina', item.id)).toEqual({ state: 'guess', testId: t.id, question: t.question, one: t.one, ways: { A: t.ways.A.name, B: t.ways.B.name } });
   await guess(w.as('mina'), t.id, null);
   expect(await w.store.get(`guess:${t.id}:mina`)).toMatchObject({ skipped: true });
 });

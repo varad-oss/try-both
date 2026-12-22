@@ -28,7 +28,9 @@ it('opens on day 9 with 17 finished, leaning the wrong way, with titles', async 
 
 it('is refused to someone who cannot see the project', async () => {
   const w = world();
-  expect((await openSample(w.as('guest'), '99999')).ok).toBe(true); // the fake lets guest see any project
+  expect((await openSample(w.as('guest'), '10001')).ok).toBe(true);
+  expect(await openSample(w.as('guest'), '99999')).toEqual({ ok: false, say: expect.any(String) });
+  expect(await openSample(w.as('stranger'), '10001')).toEqual({ ok: false, say: expect.any(String) });
   expect(await openSample(w.as('guest'), 'not a project')).toEqual({ ok: false, say: expect.any(String) });
 });
 

@@ -41,7 +41,7 @@ describe('the way stays hidden', () => {
 describe('guessing', () => {
   it('asks for a guess once, before the first draw, and never shows other guesses', () => {
     const g = panelView(input({ myGuess: null }));
-    expect(g).toEqual({ state: 'guess', testId: test.id, question: test.question, ways: { A: test.ways.A.name, B: test.ways.B.name } });
+    expect(g).toEqual({ state: 'guess', testId: test.id, question: test.question, one: test.one, ways: { A: test.ways.A.name, B: test.ways.B.name } });
     expect(panelView(input({ myGuess: { way: 'A' } })).state).toBe('start');
     expect(panelView(input({ myGuess: { skipped: true } })).state).toBe('start');
     expect(panelView(situation('drawn', 'ravi')).state).toBe('yours');

@@ -108,3 +108,16 @@ it('counts an item that is already gone as deleted, and a refusal as not', async
   expect(await forgeJira(fakeApi(() => ({ status: 404 })).api, () => NOW).deleteItem('20001')).toBe(true);
   expect(await forgeJira(fakeApi(() => ({ status: 403 })).api, () => NOW).deleteItem('20001')).toBe(false);
 });
+
+it('finds a project by key as the person, and never asks with a strange key', async () => {
+  const { api, calls } = fakeApi(() => ({ status: 200, json: { id: 10201, key: 'TB', projectTypeKey: 'business' } }));
+  const j = forgeJira(api, () => NOW);
+  expect(await j.project('TB')).toEqual({ id: '10201', key: 'TB', type: 'business' });
+  expect(await j.project('TB/../x')).toBeNull();
+  expect(calls).toEqual([{ as: 'user', path: '/rest/api/3/project/TB', method: 'GET' }]);
+});
+
+it('reads the site address for links', async () => {
+  const j = forgeJira(fakeApi(() => ({ status: 200, json: { baseUrl: 'https://one.atlassian.net' } })).api, () => NOW);
+  expect(await j.baseUrl()).toBe('https://one.atlassian.net');
+});
