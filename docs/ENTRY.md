@@ -4,7 +4,7 @@ Everything for the Codegeist form, ready to paste, built from document 09 and fr
 
 **Title:** Try Both
 **Tagline:** Does AI really help your team? Try both ways on your own work, and see which one costs less time.
-**Category:** Apps for Business Teams. **Bonus prizes:** Best Agents, and Best app with Atlassian MCP (see the note under that text).
+**Category:** Apps for Business Teams. **Bonus prizes:** Best Agents, and Best app with Atlassian MCP.
 **App ID:** `fed3e1ab-8d65-4dac-b289-bf86857bd72a`
 **Install link:** in `PROGRESS.md`, item 1.
 
@@ -107,7 +107,7 @@ Atlassian Forge (UI Kit, Custom UI, Forge key-value store, Rovo agent and action
 
 **Best app with Atlassian MCP.** A comparison is worth nothing if half of the work happens in an assistant that does not know about it. Five tools let an assistant ask "which way for this one?", draw the way with the person's own forecast, and read results. The rules hold outside too: no assistant can see a hidden way, start a test or answer for the next person.
 
-*Note:* the five tools are verified in Rovo. Through MCP from an outside assistant they are not yet seen working: a site admin must turn them on and someone must sign in (`docs/VERIFIED.md`, check 6). Enter this bonus only after that is seen.
+*Note:* seen working from an outside assistant (Claude Code) through MCP on 22 December, after a site admin turned the tools on (`docs/VERIFIED.md`, check 6). One gap: asked for the result while only the sample runs, get result says there is no running test.
 
 ## The video
 
@@ -160,7 +160,7 @@ Not legal advice; a quick look, so the owner can decide whether to search furthe
 - [x] New app, made in the contest period. App ID above
 - [x] English throughout. Every AI tool and library listed, with licences (`docs/LICENCES.md`, including the video's tools)
 - [x] Name searched: US register and the Marketplace (above); other registers not searched
-- [x] Category and bonus prizes chosen, with their texts (MCP bonus only once check 6 is seen)
+- [x] Category and bonus prizes chosen, with their texts (check 6 seen on 22 December)
 
 **App**
 - [x] Live version deployed (2.3.0), sharing on, licensing off, installed from the link on a clean site
