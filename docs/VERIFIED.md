@@ -158,3 +158,9 @@ Read in the browser pane's network log as Varad Test (a teammate, not an admin, 
 | The test page (`getTest`) | The question, both ways with their instructions (they are the test itself), the engine's sentence and detail, two lanes of sticks with minutes and use but no item and no person, counts, the five checks, `"guesses":{"mine":"skipped","count":1}`, and the open pieces as item key, time and "waiting for maker". No seed, no lots, no other person's guess, no account ID, no name next to a time |
 
 The only account ID in these answers is inside Forge's own context token for the person who asks. Seen once: with a single finished piece, someone who knows which item finished can tell its way from the lanes. That is how the page is designed (picture 1 shows the sticks while a test runs); it fades as more pieces finish.
+
+## Task 21: the page without inline styles allowed, 22 December 2026
+
+| Check | What we saw |
+|---|---|
+| `permissions.content.styles: unsafe-inline` taken out of the manifest, deployed to development | **works.** As Varad Test, the running checklist test drew as before: the progress bar's segments, both lanes, the stick with its hatched fixing part and "average 49 min" in place. The console showed no Content Security Policy errors. The built `static/app/index.html` has no inline style; React sets style values through the DOM, which the policy allows |

@@ -137,7 +137,7 @@ it('a full answer moves the summary when rebuilt', async () => {
   await answer(w.as('asha'), item.id, { use: 'asis', minutes: 0 });
   expect((await rebuild(w.as('asha'), t.id)).progress).toEqual({ finished: 1, open: 0, missing: 0, toDraw: 39 });
 });
-it('a rebuild that finds nothing new writes nothing, so open pages do not reload', async () => {
+it('a rebuild that finds nothing new writes only when it checked, so open pages do not reload', async () => {
   const w = world(); const t = await w.running(good);
   const item = w.newItem(); await draw(w.as('ravi'), item.id, 60);
   const a = await rebuild(w.as('mina'), t.id);
@@ -149,6 +149,20 @@ it('a rebuild that finds nothing new writes nothing, so open pages do not reload
   const b = await summary(counted, t.id);
   expect(b.rev).toBe(a.rev);
   expect(b.progress).toEqual(a.progress);
-  expect(writes).toEqual([]);
+  expect(writes).toEqual([`checked:${t.id}`]);
   expect(await w.store.get(`rev:${t.id}`)).toBe(a.rev);
+});
+it('a quiet summary is checked once per two minutes, not on every read', async () => {
+  const w = world(); const t = await w.running(good);
+  const item = w.newItem(); await draw(w.as('ravi'), item.id, 60);
+  await rebuild(w.as('mina'), t.id);
+  w.later({ minutes: 3 });
+  await summary(w.as('mina'), t.id);
+  w.later({ minutes: 1 });
+  const ctx = w.as('mina');
+  const reads: string[] = [];
+  const getMany = ctx.store.getMany.bind(ctx.store);
+  const counted = { ...ctx, store: { ...ctx.store, getMany: async <T,>(ks: string[]) => { reads.push(...ks); return getMany<T>(ks); } } };
+  await summary(counted, t.id);
+  expect(reads.filter((k) => k.startsWith('piece:') || k.startsWith('answer:'))).toEqual([]);
 });

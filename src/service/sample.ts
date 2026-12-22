@@ -135,6 +135,6 @@ export async function removeSample(ctx: Ctx, projectId: string): Promise<Result<
     await ctx.store.delete(placeKeys.piece(id, piece.n));
     await ctx.store.delete(placeKeys.answer(id, piece.n));
   }
-  for (const key of [sumKeys.sum(id), sumKeys.rev(id), testKeys.test(id), stateKey(projectId)]) await ctx.store.delete(key);
+  for (const key of [sumKeys.sum(id), sumKeys.rev(id), sumKeys.checked(id), testKeys.test(id), stateKey(projectId)]) await ctx.store.delete(key);
   return left.length === 0 ? done({ left }) : { ok: true, data: { left }, note: SAY.deleteYourself(left) };
 }

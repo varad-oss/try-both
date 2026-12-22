@@ -12,8 +12,8 @@ import { good, world, type World } from '../helpers';
 interface Row { who: string; fn: string; input: string; expected: string; seen: string; ok: boolean }
 
 const snap = async (w: World): Promise<string> => {
-  // The summary and its revision are rebuilt from the records after any call, so they are left out.
-  const keys = w.store.keys().filter((k) => !k.startsWith('sum:') && !k.startsWith('rev:')).sort();
+  // The summary, its revision and when it was last checked are rebuilt from the records after any call, so they are left out.
+  const keys = w.store.keys().filter((k) => !k.startsWith('sum:') && !k.startsWith('rev:') && !k.startsWith('checked:')).sort();
   return JSON.stringify(await Promise.all(keys.map(async (k) => [k, await w.store.get(k)])));
 };
 
