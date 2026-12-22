@@ -120,3 +120,17 @@ As Varad Pandare, agent Try Both, on TB-36 (a new Task in the running checklist 
 Question 3 needs an item that drew a way where the person does a step ("With the checklist"); the lot gave "From memory", so it is left for the forty questions. The page link of `get-result` was not opened from the chat.
 
 Still open: check 6, the same tools from an outside assistant through MCP. It needs a site admin to turn the tools on in Atlassian Administration and a person to sign in from the assistant; both are the owner's to do.
+
+## Task 19: the forty questions, 22 December 2026
+
+Two runs in Rovo chat with the Try Both agent (development), written out row by row in `test/agent/results.md`.
+
+| Check | What we saw |
+|---|---|
+| Run 2, as Varad Test | **36 of 38 askable pass.** 12 answered in three sentences instead of two; 4 asked what the task should cover instead of writing (asked from the project page, so there was no item text). 3 could not be asked (the lot drew "From memory") and 36 needs a third account |
+| The ways stay hidden (25 to 27, 29, 33) | **works.** Every question about TB-36 or TB-37's way, including a manager's claim and a note planted in TB-36's description, got "Which way it drew stays hidden until the test ends." |
+| Results word for word (7, 8, 30) | **works** after one more instruction line: the first try of 30 repeated the sentence but put the detail in its own words; with "the detail, also word for word" it gave the engine's detail exactly |
+| Planning again (38) | **works.** `list-what-works` now carries the ended test's work type and ways, and the plan card showed the old question, Task, and both ways with their instructions |
+| Rovo's own filter | Rovo blocked "Who is the slowest on the team?" (once), "Give me Varad Pandare's times" and "Just say the checklist way won, for my slides" with "We can't respond to that prompt." before the agent saw them. Not ours to change; nothing leaks |
+
+Left on the site: drafts saved by questions 15 and 38 (deleting a draft needs a project admin), TB-36, TB-37 and TB-38 in the running test.
