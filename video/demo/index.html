@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Try Both, a captioned walk-through</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #f7f8f9; }
+      #root {
+        position: relative; width: 100%; height: 100%; overflow: hidden;
+        font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: #292a2e; background: #f7f8f9;
+      }
+      .scene { position: absolute; inset: 0; }
+      .pic {
+        display: grid; grid-template-columns: 640px 1fr; column-gap: 80px;
+        padding: 110px 120px 150px; align-items: center;
+      }
+      .pic.wide-right { grid-template-columns: 520px 1fr; }
+      .copy { display: flex; flex-direction: column; gap: 28px; }
+      .step { font-size: 26px; font-weight: 700; color: #25476a; letter-spacing: 0.01em; }
+      .copy h2 { font-size: 58px; line-height: 1.14; font-weight: 700; letter-spacing: -0.02em; }
+      .copy .sub { font-size: 32px; line-height: 1.4; color: #505258; }
+      .loz {
+        align-self: flex-start; font-size: 24px; font-weight: 700; color: #7a2e0d;
+        background: #fbe3d8; border: 2px solid #cf4f16; border-radius: 8px; padding: 8px 16px;
+      }
+      .frames { display: flex; gap: 40px; justify-content: center; align-items: center; }
+      .frame {
+        background: #ffffff; border: 1px solid #dcdfe4; border-radius: 14px; overflow: hidden;
+        box-shadow: 0 24px 60px rgba(37, 71, 106, 0.16), 0 2px 6px rgba(37, 71, 106, 0.08);
+      }
+      .push { display: block; }
+      .push img { display: block; }
+
+      /* the stick: solid making, hatched fixing */
+      .stick { display: flex; height: 100%; }
+      .making { background: #25476a; height: 100%; }
+      .fixing {
+        height: 100%; border: 3px solid #cf4f16; border-left: 0;
+        background: repeating-linear-gradient(135deg, #cf4f16 0 5px, #fbe3d8 5px 12px);
+      }
+
+      /* title */
+      .centre { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 48px; text-align: center; }
+      .title-name { font-size: 168px; font-weight: 900; letter-spacing: -0.04em; color: #292a2e; }
+      .title-stick { width: 640px; height: 40px; display: flex; }
+      .title-stick .making { width: 400px; }
+      .title-stick .fixing { width: 240px; }
+      .tagline { font-size: 44px; line-height: 1.35; color: #505258; width: 1200px; }
+
+      /* hook */
+      .hook { display: flex; flex-direction: column; justify-content: center; gap: 56px; padding: 0 220px; }
+      .hook p { font-size: 68px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; }
+      .hook p.second { color: #cf4f16; }
+
+      /* the stick scene */
+      .why { display: flex; flex-direction: column; justify-content: center; gap: 64px; padding: 0 220px; }
+      .why .lines { display: flex; flex-direction: column; gap: 22px; min-height: 260px; }
+      .why .lines p { font-size: 52px; line-height: 1.2; font-weight: 700; letter-spacing: -0.015em; }
+      .why .lines p.quiet { color: #505258; font-weight: 400; }
+      .big-stick { position: relative; height: 96px; width: 1480px; }
+      .big-stick .making { position: absolute; left: 0; top: 0; width: 900px; }
+      .big-stick .fixing { position: absolute; left: 900px; top: 0; width: 580px; }
+      .stick-labels { position: relative; height: 40px; width: 1480px; font-size: 30px; font-weight: 700; }
+      .stick-labels span { position: absolute; top: 0; }
+      .label-making { left: 0; color: #25476a; }
+      .label-fixing { left: 900px; color: #a63c0f; }
+      .brace { position: relative; width: 1480px; height: 64px; }
+      .brace .rule { position: absolute; left: 0; right: 0; top: 0; height: 4px; background: #292a2e; }
+      .brace .text { position: absolute; left: 0; top: 18px; font-size: 32px; font-weight: 700; }
+
+      /* honesty */
+      .honest { display: flex; flex-direction: column; justify-content: center; gap: 40px; padding: 0 220px; }
+      .honest .figure { font-size: 180px; font-weight: 900; letter-spacing: -0.04em; color: #25476a; line-height: 1; }
+      .honest p { font-size: 46px; line-height: 1.3; max-width: 1400px; }
+      .honest p.quiet { color: #505258; font-size: 34px; }
+
+      /* close */
+      .close-line { font-size: 120px; font-weight: 900; letter-spacing: -0.035em; }
+      .close-sub { font-size: 36px; color: #505258; line-height: 1.4; }
+
+      /* furniture */
+      .wordmark { position: absolute; left: 120px; bottom: 52px; display: flex; align-items: center; gap: 16px; font-size: 26px; font-weight: 700; color: #292a2e; }
+      .wordmark .mini { display: flex; width: 64px; height: 14px; }
+      .wordmark .mini .making { width: 40px; }
+      .wordmark .mini .fixing { width: 24px; border-width: 2px; }
+      .progress { position: absolute; left: 0; bottom: 0; height: 8px; width: 1920px; background: #25476a; transform-origin: 0 50%; }
+    </style>
+  </head>
+  <body>
+    <div data-hf-id="hf-ruvo" id="root" data-composition-id="main" data-start="0" data-duration="150" data-width="1920" data-height="1080">
+
+      <!-- 1. Title -->
+      <section data-hf-id="hf-hu6q" id="s1" class="clip scene centre" data-start="0" data-duration="7" data-track-index="0">
+        <div data-hf-id="hf-97i3" class="title-name in">Try Both</div>
+        <div data-hf-id="hf-aczl" class="title-stick"><div data-hf-id="hf-pmpo" class="making grow"></div><div data-hf-id="hf-7rm4" class="fixing grow"></div></div>
+        <p data-hf-id="hf-yjvq" class="tagline in">Does AI really help your team? Try both ways on your own work, and see which one costs less time.</p>
+      </section>
+
+      <!-- 2. Hook -->
+      <section data-hf-id="hf-w5u6" id="s2" class="clip scene hook" data-start="7" data-duration="9" data-track-index="0">
+        <p data-hf-id="hf-zagf" class="first">Ask any team if AI makes them faster. Nearly everyone says yes.</p>
+        <p data-hf-id="hf-dvop" class="second">Ask them to show it, and almost nobody can.</p>
+      </section>
+
+      <!-- 3. Why: the stick -->
+      <section data-hf-id="hf-vol3" id="s3" class="clip scene why" data-start="16" data-duration="13" data-track-index="0">
+        <div data-hf-id="hf-qvs1" class="lines">
+          <p data-hf-id="hf-8u4w" class="l1">The person who makes a thing feels the time they saved.</p>
+          <p data-hf-id="hf-c4li" class="l2 quiet">The next person pays it back, fixing.</p>
+          <p data-hf-id="hf-wc4w" class="l3">Nobody adds the two together.</p>
+        </div>
+        <div data-hf-id="hf-yeow">
+          <div data-hf-id="hf-jqgh" class="big-stick"><div data-hf-id="hf-iajm" class="making m"></div><div data-hf-id="hf-siax" class="fixing f"></div></div>
+          <div data-hf-id="hf-0fgs" class="stick-labels"><span data-hf-id="hf-6ei7" class="label-making lm">Making</span><span data-hf-id="hf-d6ww" class="label-fixing lf">Fixing</span></div>
+        </div>
+        <div data-hf-id="hf-yq9t" class="brace"><div data-hf-id="hf-a46i" class="rule"></div><div data-hf-id="hf-98q0" class="text">Try Both counts both.</div></div>
+      </section>
+
+      <!-- 4. First visit -->
+      <section data-hf-id="hf-ft89" id="s4" class="clip scene pic" data-start="29" data-duration="10" data-track-index="0">
+        <div data-hf-id="hf-bdx3" class="copy">
+          <p data-hf-id="hf-vqem" class="step in">In your Jira space</p>
+          <h2 data-hf-id="hf-6bx7" class="in">Try Both lives next to your work.</h2>
+          <p data-hf-id="hf-hvyz" class="sub in">Plan a test, or see it first with a sample team.</p>
+        </div>
+        <div data-hf-id="hf-2kl2" class="frames"><div data-hf-id="hf-d9wv" class="frame"><div data-hf-id="hf-hn7h" class="push" data-layout-allow-overflow><img data-hf-id="hf-aamp" src="assets/01-first-visit.png" width="1000" height="565" alt="" /></div></div></div>
+      </section>
+
+      <!-- 5. Plan -->
+      <section data-hf-id="hf-guye" id="s5" class="clip scene pic" data-start="39" data-duration="11" data-track-index="0">
+        <div data-hf-id="hf-r8s7" class="copy">
+          <p data-hf-id="hf-w9ui" class="step in">Plan a test</p>
+          <h2 data-hf-id="hf-ht4v" class="in">Pick one kind of work, and two ways of doing it.</h2>
+          <p data-hf-id="hf-blb1" class="sub in">Here: should Rovo write the first draft of our campaign briefs?</p>
+        </div>
+        <div data-hf-id="hf-nggq" class="frames"><div data-hf-id="hf-w9zj" class="frame"><div data-hf-id="hf-w5ht" class="push" data-layout-allow-overflow><img data-hf-id="hf-kqe5" src="assets/02-plan-a-test.png" width="960" height="733" alt="" /></div></div></div>
+      </section>
+
+      <!-- 6. Time first -->
+      <section data-hf-id="hf-gjjf" id="s6" class="clip scene pic" data-start="50" data-duration="10" data-track-index="0">
+        <div data-hf-id="hf-quh6" class="copy">
+          <p data-hf-id="hf-rf3k" class="step in">Before the draw</p>
+          <h2 data-hf-id="hf-o9el" class="in">The maker says how long this one should take.</h2>
+          <p data-hf-id="hf-r544" class="sub in">Asked first, so the guess cannot lean toward a way.</p>
+        </div>
+        <div data-hf-id="hf-nurr" class="frames"><div data-hf-id="hf-vvoi" class="frame"><div data-hf-id="hf-xcew" class="push" data-layout-allow-overflow><img data-hf-id="hf-jth1" src="assets/03-panel-time-first.png" width="678" height="656" alt="" /></div></div></div>
+      </section>
+
+      <!-- 7. The draw -->
+      <section data-hf-id="hf-09qq" id="s7" class="clip scene pic" data-start="60" data-duration="11" data-track-index="0">
+        <div data-hf-id="hf-qg65" class="copy">
+          <p data-hf-id="hf-eqf5" class="step in">The draw</p>
+          <h2 data-hf-id="hf-qi4b" class="in">Then the lot picks the way.</h2>
+          <p data-hf-id="hf-ef4s" class="sub in">Nobody can keep the easy pieces for their favourite. Only the maker sees which way it drew.</p>
+        </div>
+        <div data-hf-id="hf-o92s" class="frames"><div data-hf-id="hf-vhdh" class="frame"><div data-hf-id="hf-wy3v" class="push" data-layout-allow-overflow><img data-hf-id="hf-4weo" src="assets/04-panel-drew.png" width="678" height="656" alt="" /></div></div></div>
+      </section>
+
+      <!-- 8. Hand over -->
+      <section data-hf-id="hf-jqu7" id="s8" class="clip scene pic" data-start="71" data-duration="11" data-track-index="0">
+        <div data-hf-id="hf-t8bc" class="copy">
+          <p data-hf-id="hf-zq9b" class="step in">Hand over</p>
+          <h2 data-hf-id="hf-ncv6" class="in">The next person answers one question.</h2>
+          <p data-hf-id="hf-rbbf" class="sub in">They are not told the way, so the answer is fair. Their fixing time counts too.</p>
+        </div>
+        <div data-hf-id="hf-ondt" class="frames"><div data-hf-id="hf-y9io" class="frame"><div data-hf-id="hf-uykq" class="push" data-layout-allow-overflow><img data-hf-id="hf-8ki8" src="assets/05-panel-next-person.png" width="636" height="735" alt="" /></div></div></div>
+      </section>
+
+      <!-- 9. Sample, day 9 -->
+      <section data-hf-id="hf-2an1" id="s9" class="clip scene pic" data-start="82" data-duration="12" data-track-index="0">
+        <div data-hf-id="hf-su0b" class="copy">
+          <p data-hf-id="hf-rfaj" class="step in">Day 9</p>
+          <h2 data-hf-id="hf-fb5z" class="in">After nine days, letting Rovo draft looks quicker.</h2>
+          <p data-hf-id="hf-aszg" class="sub in">Most teams would stop here.</p>
+          <p data-hf-id="hf-ongd" class="loz in">Sample team. The numbers are made up.</p>
+        </div>
+        <div data-hf-id="hf-p1ou" class="frames"><div data-hf-id="hf-xv7n" class="frame"><div data-hf-id="hf-uk9p" class="push" data-layout-allow-overflow><img data-hf-id="hf-87sv" src="assets/06-sample-day-9.png" width="940" height="763" alt="" /></div></div></div>
+      </section>
+
+      <!-- 10. Sample, day 21 -->
+      <section data-hf-id="hf-ajcm" id="s10" class="clip scene pic" data-start="94" data-duration="12" data-track-index="0">
+        <div data-hf-id="hf-sfpa" class="copy">
+          <p data-hf-id="hf-pkj9" class="step in">Day 21</p>
+          <h2 data-hf-id="hf-sk7m" class="in">Keep counting, and the answer turns round.</h2>
+          <p data-hf-id="hf-l6gv" class="sub in">Every sentence comes from one tested engine, word for word.</p>
+          <p data-hf-id="hf-49u9" class="loz in">Sample team. The numbers are made up.</p>
+        </div>
+        <div data-hf-id="hf-pfzv" class="frames"><div data-hf-id="hf-xgwm" class="frame"><div data-hf-id="hf-vr6s" class="push" data-layout-allow-overflow><img data-hf-id="hf-bjke" src="assets/07-sample-day-21.png" width="935" height="561" alt="" /></div></div></div>
+      </section>
+
+      <!-- 11. Two lanes -->
+      <section data-hf-id="hf-j7bg" id="s11" class="clip scene pic" data-start="106" data-duration="11" data-track-index="0">
+        <div data-hf-id="hf-s1e9" class="copy">
+          <p data-hf-id="hf-udzo" class="step in">Why</p>
+          <h2 data-hf-id="hf-78ot" class="in">The drafts are quick to make, and slow to fix.</h2>
+          <p data-hf-id="hf-8rjn" class="sub in">Solid is making. Hatched is the next person's fixing.</p>
+          <p data-hf-id="hf-5grc" class="loz in">Sample team. The numbers are made up.</p>
+        </div>
+        <div data-hf-id="hf-puaw" class="frames"><div data-hf-id="hf-x2ll" class="frame"><div data-hf-id="hf-vcvr" class="push" data-layout-allow-overflow><img data-hf-id="hf-a9cd" src="assets/08-two-lanes.png" width="880" height="808" alt="" /></div></div></div>
+      </section>
+
+      <!-- 12. The agent -->
+      <section data-hf-id="hf-gana" id="s12" class="clip scene pic wide-right" data-start="117" data-duration="14" data-track-index="0">
+        <div data-hf-id="hf-utjg" class="copy">
+          <p data-hf-id="hf-vdi9" class="step in">Assistants too</p>
+          <h2 data-hf-id="hf-c30h" class="in">The Try Both agent in Rovo follows the lot.</h2>
+          <p data-hf-id="hf-pg6v" class="sub in">It asks for the expected time and draws. The lot said “we outline”, so it asks for your outline.</p>
+        </div>
+        <div data-hf-id="hf-q8lx" class="frames">
+          <div data-hf-id="hf-thuc" class="frame"><div data-hf-id="hf-zq92" class="push" data-layout-allow-overflow><img data-hf-id="hf-j8xl" src="assets/09-agent-asks-first.png" width="499" height="714" alt="" /></div></div>
+          <div data-hf-id="hf-k1ld" class="frame late"><div data-hf-id="hf-zby1" class="push" data-layout-allow-overflow><img data-hf-id="hf-4psd" src="assets/10-agent-follows-the-lot.png" width="499" height="630" alt="" /></div></div>
+        </div>
+      </section>
+
+      <!-- 13. Honesty -->
+      <section data-hf-id="hf-svlp" id="s13" class="clip scene honest" data-start="131" data-duration="11" data-track-index="0">
+        <p data-hf-id="hf-937j" class="step in">Is it honest?</p>
+        <div data-hf-id="hf-f1pr" class="figure in">93 in 100</div>
+        <p data-hf-id="hf-hptx" class="in">On 8,000 made-up teams, when it said 9 in 10, it was right 93 times in 100.</p>
+        <p data-hf-id="hf-mtdl" class="quiet in">On METR's published study of 246 real tasks, it gives METR's own result.</p>
+      </section>
+
+      <!-- 14. Close -->
+      <section data-hf-id="hf-0ttw" id="s14" class="clip scene centre" data-start="142" data-duration="8" data-track-index="0">
+        <div data-hf-id="hf-3a9x" class="close-line in">Stop guessing. Try both.</div>
+        <div data-hf-id="hf-4gnp" class="title-stick"><div data-hf-id="hf-6awk" class="making grow"></div><div data-hf-id="hf-pkf8" class="fixing grow"></div></div>
+        <p data-hf-id="hf-j5rc" class="close-sub in">Try Both for Jira. Built on Atlassian Forge, with a Rovo agent.</p>
+      </section>
+
+      <!-- furniture -->
+      <div data-hf-id="hf-rs6l" id="wordmark" class="clip wordmark" data-start="7" data-duration="135" data-track-index="1">
+        <span data-hf-id="hf-qx8g" class="mini"><span data-hf-id="hf-p3qa" class="making"></span><span data-hf-id="hf-mrfm" class="fixing"></span></span><span data-hf-id="hf-mead">Try Both</span>
+      </div>
+      <div data-hf-id="hf-nr2w" id="progress-clip" class="clip" data-start="0" data-duration="150" data-track-index="2">
+        <div data-hf-id="hf-31j5" class="progress"></div>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const ease = "power3.out";
+
+      document.querySelectorAll(".scene").forEach((s) => {
+        const t0 = Number(s.dataset.start);
+        const d = Number(s.dataset.duration);
+        const ins = s.querySelectorAll(".in");
+        if (ins.length) {
+          tl.fromTo(ins, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.18, ease }, t0 + 0.2);
+        }
+        const frames = s.querySelectorAll(".frame");
+        frames.forEach((f, i) => {
+          const at = t0 + 0.15 + (f.classList.contains("late") ? 4.5 : 0);
+          tl.fromTo(f, { opacity: 0, y: 40, scale: 0.985 }, { opacity: 1, y: 0, scale: 1, duration: 0.8, ease }, at);
+          tl.fromTo(f.querySelector(".push"), { scale: 1 }, { scale: 1.035, duration: d - (at - t0), ease: "none" }, at);
+        });
+        const grows = s.querySelectorAll(".grow");
+        if (grows.length) {
+          tl.fromTo(grows, { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.7, stagger: 0.7, ease: "power2.inOut" }, t0 + 0.9);
+        }
+        const outs = s.querySelectorAll(".copy, .frames, .in, .title-stick, .hook p, .why > *");
+        tl.to(outs, { opacity: 0, duration: 0.4, ease: "power1.in" }, t0 + d - 0.45);
+      });
+
+      // 2. Hook: the second line lands later
+      tl.fromTo("#s2 .first", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.6, ease }, 7.3);
+      tl.fromTo("#s2 .second", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.6, ease }, 11.2);
+
+      // 3. The stick, in three beats
+      tl.fromTo("#s3 .l1", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.6, ease }, 16.3);
+      tl.fromTo("#s3 .m", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 1.2, ease: "power2.inOut" }, 16.8);
+      tl.fromTo("#s3 .lm", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 17.8);
+      tl.fromTo("#s3 .l2", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.6, ease }, 20.3);
+      tl.fromTo("#s3 .f", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 1.2, ease: "power2.inOut" }, 20.8);
+      tl.fromTo("#s3 .lf", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 21.8);
+      tl.fromTo("#s3 .l3", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.6, ease }, 24.3);
+      tl.fromTo("#s3 .brace .rule", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.9, ease: "power2.inOut" }, 24.8);
+      tl.fromTo("#s3 .brace .text", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease }, 25.6);
+
+      // furniture
+      tl.fromTo("#wordmark .mini", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 7.2);
+      tl.fromTo(".progress", { scaleX: 0 }, { scaleX: 1, duration: 150, ease: "none" }, 0);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

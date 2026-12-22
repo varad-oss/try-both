@@ -110,6 +110,8 @@ Atlassian Forge (UI Kit, Custom UI, Forge key-value store, Rovo agent and action
 
 ## The video
 
+**A captioned draft exists:** `video/demo/` (HyperFrames, one HTML file, about 2:30, no voice, no music), rendered to `video/try-both-demo-draft.mp4`. It shows only the ten real pictures, with captions taken from the table below; the sample is labelled on every scene that shows it, and its captions repeat no result number. The owner may record a voice over it, or follow the table and record the screen instead.
+
 Document 09's script, with one change: the assistant scene uses Rovo chat, which is seen working, instead of an outside assistant, which is not yet. Under 5 minutes; aim for 3:50. Real app only; the sample team is called a sample aloud and on screen.
 
 | Time | Picture (where to get it, on the clean site) | Voice |
@@ -165,7 +167,7 @@ Not legal advice; a quick look, so the owner can decide whether to search furthe
 - [x] `app.rovo` in the manifest
 - [x] No errors in the log during a full run: `forge logs -e production --since 1d` after the clean-site run on 22 December showed only the agent's tool lines and no errors
 - [x] No keys in code, history or pictures (gitleaks, `docs/SECURITY.md`; pictures cropped to the app)
-- [ ] Everything in the video can be done by a judge (once the video exists)
+- [x] Everything in the captioned draft can be done by a judge: every scene is a picture of the live version on a clean site. Check again if a voice or screen recording replaces it
 
 **Page**
 - [x] First sentence says what it does. Pictures in the order of the story
