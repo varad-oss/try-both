@@ -149,3 +149,4 @@ textarea.field { resize: vertical; }
 .sample-note .buttons { display: flex; flex-wrap: wrap; gap: 8px; }
 .made { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; margin-top: 12px; }
 .made p { margin: 0; }
+.gone { display: grid; gap: 16px; justify-items: start; }

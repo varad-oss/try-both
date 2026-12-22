@@ -14,7 +14,7 @@ const USES: { value: Use; label: string }[] = [
 ];
 
 /** The next person's one question. Never says which way the piece was made. */
-export function AnswerForm({ intro, chips, acts, onBack }: { intro: string; chips: number[]; acts: Acts; onBack?(): void }) {
+export function AnswerForm({ intro, chips, acts, onBack, blind = true }: { intro: string; chips: number[]; acts: Acts; onBack?(): void; blind?: boolean }) {
   const [use, setUse] = useState<Use | null>(null);
   const [fixing, setFixing] = useState<number | null>(null);
   const ready = use === 'asis' || (use !== null && fixing !== null);
@@ -26,14 +26,15 @@ export function AnswerForm({ intro, chips, acts, onBack }: { intro: string; chip
       {use !== null && use !== 'asis' && <Minutes label="How long did that take you?" chips={chips} value={fixing} onChange={setFixing} />}
       <Main name="answer" busy={acts.busy} ready={ready} onClick={() => void acts.act('answer', { use, minutes: use === 'asis' ? 0 : fixing })}>Send my answer</Main>
       {onBack && <Small busy={acts.busy} onClick={onBack}>Go back</Small>}
-      <Text color="color.text.subtle">You are not told which way it was made. That keeps your answer fair.</Text>
+      {/* In the sample the person who answers drew it too, so this would not be true. */}
+      {blind && <Text color="color.text.subtle">You are not told which way it was made. That keeps your answer fair.</Text>}
     </Stack>
   );
 }
 
 export function Answer(v: Of<'answer'>) {
   const intro = v.note ? `You handed this ${v.one} to yourself. ${v.note}` : `${v.from} handed you this ${v.one}.`;
-  return <AnswerForm intro={intro} chips={v.chips} acts={v} />;
+  return <AnswerForm intro={intro} chips={v.chips} acts={v} blind={!v.sample} />;
 }
 
 export function Done(v: Of<'done'>) {

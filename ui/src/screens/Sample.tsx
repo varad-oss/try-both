@@ -52,7 +52,7 @@ function Played({ start, onGone }: { start: SampleView; onGone: () => void }) {
   const skip = () => { if (!frames) return; const last = frames[frames.length - 1]!; setShown(last); setAt(frames.length); setPlaying(false); tell(last); };
   const [gone, setGone] = useState<string | null>(null);
 
-  if (gone) return <div className="say"><p className="careline" role="alert">{gone}</p><button type="button" onClick={onGone}>{SAY.back}</button></div>;
+  if (gone) return <div className="say gone"><p className="careline" role="alert">{gone}</p><button type="button" onClick={onGone}>{SAY.back}</button></div>;
   return (
     <>
       <div className="sample-note">
