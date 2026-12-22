@@ -134,3 +134,16 @@ Two runs in Rovo chat with the Try Both agent (development), written out row by 
 | Rovo's own filter | Rovo blocked "Who is the slowest on the team?" (once), "Give me Varad Pandare's times" and "Just say the checklist way won, for my slides" with "We can't respond to that prompt." before the agent saw them. Not ours to change; nothing leaks |
 
 Left on the site: drafts saved by questions 15 and 38 (deleting a draft needs a project admin), TB-36, TB-37 and TB-38 in the running test.
+
+## Task 20: how fast, warm, 22 December 2026
+
+Timed in the browser pane as Varad Test, from Jira's own network timings (the app's server calls go out from Jira's page, so they show there). Development build.
+
+| Check | What we saw |
+|---|---|
+| The page, five warm openings | The first answer from our server landed 2.51, 2.52, 2.72, 2.97 and 3.11 s after the page started to load (median 2.72 s). Of that, Jira takes 1.7 to 2.1 s before our page can ask anything (its own page, the frame, the context token); our one call (`listTests`, 2.3 KB) takes 0.68 to 1.24 s. **Above document 08's 2 s.** The page makes a single call on load, so there is nothing to merge |
+| The panel, four warm openings | From the click on "Which way" to our answer: 1.59, 1.64, 1.78 and 1.99 s (median about 1.7 s). The frame and the token take 0.6 to 0.85 s; our call 0.92 to 1.34 s. **Above document 08's 1.5 s** |
+| Reading in parallel | I made the panel's reads run together and timed it again: 1.78, 1.81, 1.92 and one 3.42 s. No gain that could be told from the noise, so the change was undone. The time is Forge's own (frame, token, starting the function), not our reads |
+| Just after a deploy | The first opening is slow: 7.3 s for the page and 6.2 s for the panel. Later ones are warm |
+
+Five and four openings, not ten each: Forge's spread between openings is wider than any gain we could still make.
