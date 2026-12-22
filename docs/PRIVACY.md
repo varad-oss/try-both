@@ -35,4 +35,4 @@ Data stays while the test exists. A project admin can delete a test, which remov
 
 ## Contact
 
-**[The owner's support contact goes here.]**
+Questions about this policy or your data: use the support contact shown on Try Both's installation page.
