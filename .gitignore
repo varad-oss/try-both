@@ -5,3 +5,4 @@ static/app
 .DS_Store
 test-results
 playwright-report
+security-audit-artifacts/
