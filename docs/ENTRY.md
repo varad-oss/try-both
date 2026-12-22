@@ -111,7 +111,7 @@ Atlassian Forge (UI Kit, Custom UI, Forge key-value store, Rovo agent and action
 
 ## The video
 
-**Animated cut, about 4:30:** `video/demo/index.html` (HyperFrames, one HTML file), rendered to `video/try-both-demo.mp4`. The Codegeist 2026 rules ask for under five minutes, and judges need not watch past five, so it stays under. A slim chapter index runs along the top: each chapter fills as it plays and the current one is lit.
+**Animated cut with voice, about 3:43:** `video/demo/index.html` (HyperFrames, one HTML file), rendered to `video/try-both-demo.mp4`. The Codegeist 2026 rules ask for under five minutes, and judges need not watch past five, so it stays under. A slim chapter index runs along the top: each chapter fills as it plays and the current one is lit.
 
 It follows the usual demo arc: a hook that makes the problem felt, the problem, the product, one complete run, a turn, proof, and a close. Everything on screen is the real app: pictures from the live Jira site, and the sample page captured frame by frame from the app's own code, so the turn really plays. The sample is labelled on every scene that shows it.
 
@@ -126,7 +126,7 @@ It follows the usual demo arc: a hook that makes the problem felt, the problem, 
 | 7 Trust | 8,000 made-up teams; about 93 in 100; METR's own result; Forge, no outside servers, 317 automatic tests |
 | 8 Try it | "Stop guessing. Try both." and the install line |
 
-**Voice:** the owner records `video/SCRIPT.md` as eight files; `video/demo/retime.py` fits each chapter to its recording and builds the voice track, `mux.sh` joins it to the render.
+**Voice:** a computer voice (macOS "Samantha") reads `video/SCRIPT.md`, eight parts made with `say`; `video/demo/retime.py` fits each chapter to its part (never below 80% of the designed length) and builds the voice track, and `mux.sh` joins it to the render. The voiced cut is about 3:43.
 
 ## Guide for judges
 

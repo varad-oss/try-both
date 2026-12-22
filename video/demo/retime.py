@@ -32,7 +32,8 @@ for i in range(1, 9):
         sys.exit(f"missing vo-0{i} in {VOICE}")
     files.append(found[0])
 
-lens = [round(LEAD + length(f) + TAIL, 2) for f in files]
+# Never squeeze a chapter below 80% of its designed length, so the motion stays readable.
+lens = [round(max(LEAD + length(f) + TAIL, 0.8 * g), 2) for f, g in zip(files, DESIGNED)]
 starts, t = [], 0.0
 for d in lens:
     starts.append(round(t, 2))
