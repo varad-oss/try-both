@@ -33,6 +33,10 @@ export async function rebuild(ctx: Ctx, testId: string): Promise<Summary> {
   // Heals the app property: puts back a lost entry, drops one that should have gone.
   await ensureKind(ctx, t, false);
 
+  // Nothing new since the kept one: no write, and the number open pages watch stays as it is.
+  const kept = await ctx.store.get<Summary>(sumKeys.sum(t.id));
+  if (t.status === 'running' && kept?.v === SHAPE && same(kept, sum)) return kept;
+
   const rev = ((await ctx.store.get<number>(sumKeys.rev(t.id))) ?? 0) + 1;
   const summary: Summary = { rev, at: ctx.now(), ...sum };
   await ctx.store.set(sumKeys.sum(t.id), summary);
@@ -40,6 +44,12 @@ export async function rebuild(ctx: Ctx, testId: string): Promise<Summary> {
   await undoIfGone(ctx, t.id, [sumKeys.sum(t.id), sumKeys.rev(t.id)]);
   return summary;
 }
+
+/** The same content, whatever its number and time. */
+const same = (kept: Summary, fresh: Omit<Summary, 'rev' | 'at'>): boolean => {
+  const { rev: _rev, at: _at, ...rest } = kept;
+  return JSON.stringify(rest) === JSON.stringify(fresh);
+};
 
 /** The kept summary, rebuilt when it is older than two minutes. An ended test's summary stays as it is. */
 export async function summary(ctx: Ctx, testId: string): Promise<Summary> {

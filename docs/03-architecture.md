@@ -248,7 +248,8 @@ Write project and label into JQL only after checking them: IDs are digits; label
 
 ## Staying up to date
 
-- The page asks `getRev` every 10 seconds while its tab is visible, and reads the full view only when the number changed. After a failure it waits 20, then 40 seconds, and says so.
+- The page asks `getRev` every 10 seconds while its tab is visible, and reads the full view only when the number changed. After a failure it waits 20, then 40 seconds, and says so. After five minutes with nothing new it asks every 30 seconds, until the number moves (decided in task 21, to cut calls from pages left open).
+- A rebuild that finds nothing new writes nothing and leaves the number alone, so open pages do not reload for nothing (task 21).
 - The panel listens for `JIRA_ISSUE_CHANGED` and asks again when it opens.
 - The summary is rebuilt after every change, and when a page opens and the summary is older than 2 minutes. Two changes in the same instant may lose one for a moment; the next rebuild heals it.
 

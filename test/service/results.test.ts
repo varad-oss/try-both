@@ -137,3 +137,18 @@ it('a full answer moves the summary when rebuilt', async () => {
   await answer(w.as('asha'), item.id, { use: 'asis', minutes: 0 });
   expect((await rebuild(w.as('asha'), t.id)).progress).toEqual({ finished: 1, open: 0, missing: 0, toDraw: 39 });
 });
+it('a rebuild that finds nothing new writes nothing, so open pages do not reload', async () => {
+  const w = world(); const t = await w.running(good);
+  const item = w.newItem(); await draw(w.as('ravi'), item.id, 60);
+  const a = await rebuild(w.as('mina'), t.id);
+  w.later({ minutes: 3 });
+  const ctx = w.as('mina');
+  const writes: string[] = [];
+  const set = ctx.store.set.bind(ctx.store);
+  const counted = { ...ctx, store: { ...ctx.store, set: async <T,>(k: string, v: T) => { writes.push(k); return set(k, v); } } };
+  const b = await summary(counted, t.id);
+  expect(b.rev).toBe(a.rev);
+  expect(b.progress).toEqual(a.progress);
+  expect(writes).toEqual([]);
+  expect(await w.store.get(`rev:${t.id}`)).toBe(a.rev);
+});
