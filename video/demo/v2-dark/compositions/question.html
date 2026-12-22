@@ -1,0 +1,112 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; color: #f2f0ea; font-family: Inter, sans-serif; overflow: hidden; }
+    #root .w { display: inline-block; white-space: pre; }
+    .q-line { position: absolute; left: 200px; width: 1520px; letter-spacing: -0.03em; }
+    #q-l1 { top: 390px; font-size: 96px; font-weight: 900; line-height: 1.08; }
+    #q-l2 { top: 360px; font-size: 64px; font-weight: 700; color: #8b8f99; letter-spacing: -0.02em; }
+    #q-l2 .q-quoted { position: relative; display: inline-block; }
+    #q-strike { position: absolute; left: -6px; right: -6px; top: 52%; height: 7px; background: #ef6a2c; border-radius: 4px; transform-origin: 0 50%; }
+    #q-l3 { top: 470px; font-size: 160px; font-weight: 900; line-height: 1; }
+
+    #q-survey { position: absolute; inset: 0; }
+    #q-label { position: absolute; left: 200px; top: 210px; font-size: 36px; color: #8b8f99; }
+    .q-row { position: absolute; left: 200px; width: 1520px; height: 220px; }
+    #q-row-a { top: 300px; }
+    #q-row-b { top: 590px; }
+    .q-num { position: absolute; left: 0; top: 0; font-size: 150px; font-weight: 900; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+    .q-track { position: absolute; left: 380px; top: 40px; width: 1140px; height: 64px; border-radius: 10px; background: rgba(242, 240, 234, 0.06); }
+    .q-bar { position: absolute; left: 0; top: 0; height: 64px; border-radius: 10px; background: #5b8bd6; transform-origin: 0 50%; }
+    #q-bar-a { width: 1015px; }
+    #q-bar-b { width: 68px; }
+    .q-cap { position: absolute; left: 380px; top: 128px; font-size: 38px; color: #c9c6bf; }
+    #q-gap {
+      position: absolute; left: 68px; top: 0; width: 947px; height: 64px; border: 3px solid #ef6a2c; border-left: 0; border-radius: 0 10px 10px 0;
+      background: repeating-linear-gradient(135deg, #ef6a2c 0 10px, rgba(239, 106, 44, 0) 10px 24px);
+    }
+    #q-gapline { position: absolute; left: 448px; top: 128px; font-size: 64px; font-weight: 900; letter-spacing: -0.03em; color: #f2f0ea; }
+    #q-flood {
+      position: absolute; inset: 0;
+      background: #14161b repeating-linear-gradient(135deg, #ef6a2c 0 10px, rgba(239, 106, 44, 0) 10px 24px);
+    }
+  </style>
+  <div id="root" data-composition-id="question" data-width="1920" data-height="1080">
+    <div id="q-l1" class="q-line split">Is AI making your team faster?</div>
+    <div id="q-l2" class="q-line"><span class="w">Not </span><span class="q-quoted"><span class="w">“does it feel faster”</span><span id="q-strike"></span></span><span class="w">.</span></div>
+    <div id="q-l3" class="q-line split">Is it?</div>
+
+    <div id="q-survey">
+      <div id="q-label">In Atlassian’s own survey</div>
+      <div id="q-row-a" class="q-row">
+        <div id="q-num-a" class="q-num">0%</div>
+        <div class="q-track"><div id="q-bar-a" class="q-bar"></div></div>
+        <div id="q-cap-a" class="q-cap">of executives say AI makes their people faster</div>
+      </div>
+      <div id="q-row-b" class="q-row">
+        <div id="q-num-b" class="q-num">0%</div>
+        <div class="q-track"><div id="q-bar-b" class="q-bar"></div><div id="q-gap"></div></div>
+        <div id="q-cap-b" class="q-cap">are sure they are getting a return</div>
+        <div id="q-gapline">That’s the gap.</div>
+      </div>
+    </div>
+    <div id="q-flood"></div>
+  </div>
+  <script>
+    // Beats, in seconds inside the scene. When the voice arrives, these move to their anchor words.
+    const B = { l1: 0.6, l1out: 5.2, l2: 5.6, strike: 7.4, l3: 8.4, l3out: 10.4, label: 10.9, rowA: 11.5, capA: 13.4, rowB: 15.4, capB: 17.4,
+      gap: 20.0, gapline: 22.0, out: 27.6, flood: 28.5 };
+
+    document.querySelectorAll("#root .split").forEach((el) => {
+      el.innerHTML = el.textContent.split(" ").map((w, i, a) => `<span class="w">${w}${i < a.length - 1 ? " " : ""}</span>`).join("");
+    });
+    const words = (sel) => document.querySelectorAll(sel + " .w");
+    const tl = gsap.timeline({ paused: true });
+    { const set0 = tl.set.bind(tl); tl.set = (t, v, at) => { if (at === 0) gsap.set(t, v); return set0(t, v, at); }; }
+    const inWords = (sel, at) => tl.fromTo(words(sel), { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, stagger: 0.08, ease: "power2.out" }, at);
+    const outBlur = (targets, at) => tl.to(targets, { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power2.in" }, at);
+
+    // Start states.
+    tl.set(["#q-label", ".q-num", ".q-cap", "#q-gapline"], { opacity: 0 }, 0);
+    tl.set(".q-track", { opacity: 0 }, 0);
+    tl.set("#q-strike", { scaleX: 0 }, 0);
+    tl.set(["#q-bar-a", "#q-bar-b"], { scaleX: 0 }, 0);
+    tl.set("#q-gap", { clipPath: "inset(0 100% 0 0)" }, 0);
+    tl.set("#q-flood", { clipPath: "inset(630px 325px 386px 648px)", opacity: 0 }, 0);
+
+    // The question.
+    inWords("#q-l1", B.l1);
+    outBlur("#q-l1 .w", B.l1out);
+    inWords("#q-l2", B.l2);
+    tl.to("#q-strike", { scaleX: 1, duration: 0.45, ease: "power3.out" }, B.strike);
+    inWords("#q-l3", B.l3);
+    outBlur(["#q-l2", "#q-l3 .w"], B.l3out);
+
+    // The survey: one long bar, one short one.
+    tl.fromTo("#q-label", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25 }, B.label);
+    tl.fromTo("#q-row-a .q-track", { opacity: 0 }, { opacity: 1, duration: 0.3 }, B.rowA);
+    tl.fromTo("#q-num-a", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, B.rowA);
+    tl.to("#q-bar-a", { scaleX: 1, duration: 1.6, ease: "expo.out" }, B.rowA + 0.2);
+    const a = { v: 0 };
+    tl.to(a, { v: 89, duration: 1.6, ease: "expo.out", onUpdate: () => { document.querySelector("#q-num-a").textContent = `${Math.round(a.v)}%`; } }, B.rowA + 0.2);
+    tl.fromTo("#q-cap-a", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25 }, B.capA);
+
+    tl.fromTo("#q-row-b .q-track", { opacity: 0 }, { opacity: 1, duration: 0.3 }, B.rowB);
+    tl.fromTo("#q-num-b", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, B.rowB);
+    tl.to("#q-bar-b", { scaleX: 1, duration: 1.0, ease: "expo.out" }, B.rowB + 0.2);
+    const b = { v: 0 };
+    tl.to(b, { v: 6, duration: 1.0, ease: "expo.out", onUpdate: () => { document.querySelector("#q-num-b").textContent = `${Math.round(b.v)}%`; } }, B.rowB + 0.2);
+    tl.fromTo("#q-cap-b", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25 }, B.capB);
+
+    // The gap fills with the colour of fixing.
+    tl.to("#q-gap", { clipPath: "inset(0 0% 0 0)", duration: 1.4, ease: "power2.inOut" }, B.gap);
+    tl.to("#q-cap-b", { opacity: 0, filter: "blur(8px)", duration: 0.2 }, B.gapline - 0.3);
+    tl.fromTo("#q-gapline", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3 }, B.gapline);
+
+    // Everything but the gap leaves; the gap becomes the whole frame (the next scene starts inside it).
+    outBlur(["#q-label", "#q-row-a", "#q-num-b", "#q-gapline"], B.out);
+    tl.to("#q-bar-b", { opacity: 0, duration: 0.22 }, B.out);
+    tl.set("#q-flood", { opacity: 1 }, B.flood);
+    tl.to("#q-flood", { clipPath: "inset(0px 0px 0px 0px)", duration: 0.8, ease: "power3.in" }, B.flood);
+    window.__timelines["question"] = tl;
+  </script>
+</template>

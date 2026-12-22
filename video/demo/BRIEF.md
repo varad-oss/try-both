@@ -7,7 +7,7 @@ destination: youtube
 aspect: 1920x1080
 language: en
 audience: Codegeist judges and Jira teams who use AI
-length: 4:45 (rules: under 5 minutes)
+length: about 4:30 (rules: under 5 minutes)nder 5 minutes)
 angle: show the real app, in the order of the story
 ---
 

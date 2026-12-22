@@ -1,0 +1,208 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; color: #f2f0ea; font-family: Inter, sans-serif; overflow: hidden; }
+    .hatch { background: #14161b repeating-linear-gradient(135deg, #ef6a2c 0 10px, rgba(239, 106, 44, 0) 10px 24px); }
+    #pc-wipe { position: absolute; inset: 0; }
+
+    .win { position: absolute; background: #ffffff; border-radius: 16px; overflow: hidden; color: #292a2e;
+      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6), 0 2px 8px rgba(0, 0, 0, 0.45); }
+    #pc-item { left: 580px; top: 90px; width: 1250px; height: 900px; }
+    #pc-left { position: absolute; left: 48px; top: 44px; width: 470px; }
+    #pc-left .crumb { font-size: 24px; color: #6b6e76; }
+    #pc-left h2 { font-size: 40px; line-height: 1.2; font-weight: 800; margin: 18px 0 30px; letter-spacing: -0.01em; }
+    #pc-left .lab { font-size: 24px; font-weight: 700; color: #505258; margin-bottom: 16px; }
+    #pc-left .ln { height: 14px; border-radius: 7px; background: #e4e6ea; margin-bottom: 18px; }
+
+    /* The panel "Which way", rebuilt from the real pictures at 1.6x. */
+    #pc-panel { position: absolute; left: 550px; top: 36px; width: 670px; height: 820px; border: 2px solid #e4e6ea; border-radius: 14px; padding: 26px 32px; font-size: 26px; line-height: 1.38; }
+    #pc-panel .hd { font-size: 32px; font-weight: 600; display: flex; gap: 18px; align-items: center; margin-bottom: 26px; }
+    #pc-panel .hd i { width: 14px; height: 14px; border-right: 3px solid #505258; border-bottom: 3px solid #505258; transform: rotate(45deg) translateY(-4px); }
+    .st { position: absolute; left: 32px; right: 32px; top: 100px; }
+    .st p { margin-bottom: 20px; }
+    .st .b { font-weight: 700; }
+    .st .q { font-weight: 700; margin-bottom: 14px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+    .chip { padding: 8px 20px; border: 2px solid #c9ccd3; border-radius: 8px; font-size: 25px; background: #fff; }
+    .chip.on { background: #e9f2ff; border-color: #1868db; color: #0c3a7d; font-weight: 700; }
+    .btn { display: block; width: 100%; padding: 16px 0; text-align: center; border-radius: 8px; background: #1868db; color: #fff; font-weight: 600; font-size: 27px; margin-bottom: 18px; }
+    .sub { display: inline-block; padding: 8px 18px; border-radius: 8px; background: #f1f2f4; font-size: 25px; margin-bottom: 14px; }
+    .quiet { color: #505258; padding-left: 18px; }
+    .way { font-size: 30px; font-weight: 800; margin-bottom: 18px; }
+    .radio { display: flex; align-items: center; gap: 16px; margin-bottom: 10px; }
+    .radio i { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #8b8f99; position: relative; }
+    .radio.on i { border: 8px solid #1868db; }
+
+    #pc-slot { position: absolute; left: 32px; right: 32px; top: 300px; height: 96px; border-radius: 12px; background: #f1f2f4; overflow: hidden; }
+    #pc-reel { position: absolute; left: 0; right: 0; top: 0; }
+    #pc-reel div { height: 96px; line-height: 96px; text-align: center; font-size: 32px; font-weight: 800; }
+    #pc-reel div:nth-child(odd) { color: #25476a; }
+    #pc-reel div:nth-child(even) { color: #a63c0f; }
+
+    .pc-cap { position: absolute; left: 130px; width: 410px; font-size: 48px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.14; }
+    .pc-cap small { display: block; font-size: 32px; font-weight: 400; color: #8b8f99; letter-spacing: 0; margin-top: 14px; line-height: 1.35; }
+    .pc-who { position: absolute; left: 130px; display: flex; align-items: center; gap: 18px; font-size: 32px; color: #c9c6bf; }
+    .pc-who b { width: 76px; height: 76px; border-radius: 50%; background: #2b2f38; border: 3px solid #5b5f6a; display: grid; place-items: center; font-size: 34px; font-weight: 800; color: #f2f0ea; }
+    .pc-lock { position: absolute; left: 130px; width: 410px; padding: 22px 26px; border-radius: 14px; background: #22252d; border: 2px solid #3a3e48; font-size: 28px; line-height: 1.35; color: #c9c6bf; }
+    .pc-lock b { color: #f2f0ea; display: block; font-size: 30px; margin-bottom: 6px; }
+    #pc-paper { position: absolute; left: 230px; top: 470px; width: 120px; height: 150px; background: #fff; border-radius: 8px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5); padding: 18px 16px; }
+    #pc-paper i { display: block; height: 8px; border-radius: 4px; background: #c9ccd3; margin-bottom: 12px; }
+
+    #pc-stick { position: absolute; left: 260px; top: 560px; width: 1400px; height: 88px; }
+    #pc-making { position: absolute; left: 0; top: 0; width: 980px; height: 88px; background: #5b8bd6; border-radius: 14px 0 0 14px; transform-origin: 0 50%; }
+    #pc-fixing { position: absolute; left: 980px; top: 0; width: 420px; height: 88px; border: 3px solid #ef6a2c; border-left: 0; border-radius: 0 14px 14px 0;
+      background: repeating-linear-gradient(135deg, #ef6a2c 0 10px, rgba(239, 106, 44, 0) 10px 24px); }
+    .pc-lab { position: absolute; top: -64px; font-size: 36px; font-weight: 700; white-space: nowrap; }
+    #pc-lab-m { left: 0; color: #8fb3ea; }
+    #pc-lab-f { left: 1000px; color: #ef6a2c; }
+    #pc-one { position: absolute; left: 260px; top: 330px; font-size: 76px; font-weight: 900; letter-spacing: -0.03em; }
+
+    #pc-cursor { position: absolute; left: 0; top: 0; width: 46px; height: 64px; }
+  </style>
+  <div id="root" data-composition-id="piece" data-width="1920" data-height="1080">
+    <div id="pc-item" class="win">
+      <div id="pc-left">
+        <div class="crumb">Marketing / KAN-4</div>
+        <h2>[Sample] A brief to try Try Both on</h2>
+        <div class="lab">Description</div>
+        <div class="ln" style="width: 92%"></div><div class="ln" style="width: 84%"></div><div class="ln" style="width: 88%"></div><div class="ln" style="width: 60%"></div>
+      </div>
+      <div id="pc-panel">
+        <div class="hd"><i></i>Which way</div>
+        <div id="pc-st-a" class="st">
+          <p class="b">Sample. You can play both roles.</p>
+          <p>This brief is part of a test: Should Rovo write the first draft of our campaign briefs?</p>
+          <p class="q">How long should this one take, until it is ready to use?</p>
+          <div class="chips"><span class="chip">15 min</span><span class="chip">30 min</span><span class="chip">45 min</span><span class="chip">1 h</span><span id="pc-c130" class="chip">1 h 30</span><span class="chip">2 h</span><span class="chip">3 h</span><span class="chip">4 h</span><span class="chip">Other</span></div>
+          <span id="pc-draw" class="btn">Draw my way</span>
+          <span class="quiet">Leave this one out</span>
+        </div>
+        <div id="pc-st-b" class="st">
+          <p class="b">Sample. You can play both roles.</p>
+          <p>This one drew</p>
+          <p class="way">We outline, Rovo fills it in</p>
+          <p>Write the outline yourself: goal, audience, message, deadline. Then ask Rovo to fill it in.</p>
+          <span id="pc-hand" class="btn">Hand over</span>
+          <span class="sub">I will do it another way</span><br />
+          <span class="quiet">This one was cancelled</span>
+        </div>
+        <div id="pc-st-c" class="st">
+          <p class="b">Sample. You can play both roles.</p>
+          <p>You handed this brief to yourself. In real use someone else answers.</p>
+          <p class="q">Could you use it as it was?</p>
+          <div class="radio"><i></i>Yes, as it was</div>
+          <div id="pc-small" class="radio"><i></i>After small fixes</div>
+          <div class="radio" style="margin-bottom: 22px"><i></i>I had to redo it</div>
+          <p class="q">How long did that take you?</p>
+          <div class="chips"><span class="chip">5 min</span><span class="chip">10 min</span><span id="pc-c15" class="chip">15 min</span><span class="chip">30 min</span><span class="chip">45 min</span><span class="chip">1 h</span><span class="chip">2 h</span><span class="chip">4 h</span><span class="chip">Other</span></div>
+          <span id="pc-send" class="btn">Send my answer</span>
+        </div>
+        <div id="pc-slot"><div id="pc-reel">
+          <div>Rovo drafts, we fix it</div><div>We outline, Rovo fills it in</div><div>Rovo drafts, we fix it</div><div>We outline, Rovo fills it in</div>
+          <div>Rovo drafts, we fix it</div><div>We outline, Rovo fills it in</div><div>Rovo drafts, we fix it</div><div>We outline, Rovo fills it in</div>
+          <div>Rovo drafts, we fix it</div><div>We outline, Rovo fills it in</div><div>Rovo drafts, we fix it</div><div>We outline, Rovo fills it in</div>
+        </div></div>
+      </div>
+    </div>
+
+    <div id="pc-cap1" class="pc-cap" style="top: 200px">The time comes first<small>said before the draw, so it can’t bend to the way</small></div>
+    <div id="pc-cap2" class="pc-cap" style="top: 200px">Then the lot<small>nobody can hand the easy ones to their favourite</small></div>
+    <div id="pc-r" class="pc-who" style="top: 150px"><b>R</b>Ravi, the maker</div>
+    <div id="pc-lock-r" class="pc-lock" style="top: 270px"><b>Ravi sees</b>We outline, Rovo fills it in</div>
+    <div id="pc-lock-o" class="pc-lock" style="top: 450px"><b>Everyone else</b>Hidden until the test ends</div>
+    <div id="pc-paper"><i></i><i style="width: 80%"></i><i></i><i style="width: 60%"></i><i></i></div>
+    <div id="pc-a" class="pc-who" style="top: 700px"><b>A</b>Asha, next</div>
+    <div id="pc-cap3" class="pc-cap" style="top: 200px">One question<small>never told which way it was, so the answer stays honest</small></div>
+
+    <div id="pc-one">Every brief: one stick.</div>
+    <div id="pc-stick">
+      <div id="pc-making"></div><div id="pc-fixing"></div>
+      <div id="pc-lab-m" class="pc-lab">making it</div>
+      <div id="pc-lab-f" class="pc-lab">fixing it</div>
+    </div>
+
+    <svg id="pc-cursor" viewBox="0 0 46 64"><path d="M3 3 L3 52 L15 41 L23 60 L31 56 L23 38 L40 38 Z" fill="#111" stroke="#fff" stroke-width="3" stroke-linejoin="round" /></svg>
+    <div id="pc-wipe" class="hatch"></div>
+  </div>
+  <script>
+    const B = { item: 0.5, cap1: 2.4, cursor: 4.2, pick: 6.6, draw: 9.2, landed: 12.0, cap2: 9.6, hidden: 14.2, hand: 19.6, fly: 20.2, next: 21.6,
+      small: 24.6, fifteen: 26.6, send: 29.0, stick: 33.6, one: 35.0, fix: 37.4, drop: 44.0 };
+    const tl = gsap.timeline({ paused: true });
+    { const set0 = tl.set.bind(tl); tl.set = (t, v, at) => { if (at === 0) gsap.set(t, v); return set0(t, v, at); }; }
+    const blurIn = (t, at, d = 0.28) => tl.fromTo(t, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: d, ease: "power2.out" }, at);
+    const blurOut = (t, at) => tl.to(t, { opacity: 0, filter: "blur(10px)", duration: 0.22, ease: "power2.in" }, at);
+    // Where an element sits in the frame, from layout alone (transforms are not counted).
+    const root = document.querySelector('[data-composition-id="piece"]');
+    const at = (sel, fx = 0.5, fy = 0.5) => { let el = document.querySelector(sel); const w = el.offsetWidth, h = el.offsetHeight; let x = 0, y = 0;
+      while (el && el !== root) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; } return { x: x + w * fx - 4, y: y + h * fy - 4 }; };
+    const click = (time) => tl.to("#pc-cursor", { scale: 0.86, duration: 0.08, yoyo: true, repeat: 1, transformOrigin: "10% 10%" }, time);
+    const P = { c130: at("#pc-c130"), draw: at("#pc-draw"), hand: at("#pc-hand"), small: at("#pc-small", 0.12), c15: at("#pc-c15"), send: at("#pc-send") };
+
+    tl.set(["#pc-st-b", "#pc-st-c", "#pc-slot", ".pc-cap", ".pc-who", ".pc-lock", "#pc-paper", "#pc-one", ".pc-lab"], { opacity: 0 }, 0);
+    tl.set("#pc-making", { scaleX: 0 }, 0);
+    tl.set("#pc-fixing", { clipPath: "inset(0 100% 0 0)" }, 0);
+    tl.set("#pc-cursor", { x: 1960, y: 1120 }, 0);
+    tl.fromTo("#pc-wipe", { clipPath: "inset(0px 0px 0px 0px)" }, { clipPath: "inset(0px 0px 0px 1920px)", duration: 0.7, ease: "power3.out" }, 0);
+
+    // A sample work item with its panel.
+    tl.fromTo("#pc-item", { opacity: 0, x: 220, rotationY: -8, transformPerspective: 1800 }, { opacity: 1, x: 0, rotationY: 0, duration: 1.0, ease: "expo.out" }, B.item);
+    blurIn("#pc-cap1", B.cap1);
+
+    // The time first, then the draw.
+    tl.to("#pc-cursor", { x: P.c130.x, y: P.c130.y, duration: 1.6, ease: "power2.inOut" }, B.cursor);
+    click(B.pick);
+    tl.set("#pc-c130", { attr: { class: "chip on" } }, B.pick + 0.06);
+    tl.to("#pc-cursor", { x: P.draw.x, y: P.draw.y, duration: 0.9, ease: "power2.inOut" }, B.pick + 0.9);
+    click(B.draw);
+    blurOut("#pc-cap1", B.cap2 - 0.3);
+    blurIn("#pc-cap2", B.cap2);
+    tl.to("#pc-st-a", { opacity: 0, filter: "blur(8px)", duration: 0.2 }, B.draw + 0.1);
+    tl.fromTo("#pc-slot", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power2.out" }, B.draw + 0.2);
+    tl.fromTo("#pc-reel", { y: 0 }, { y: -96 * 11, duration: 2.5, ease: "power3.out" }, B.draw + 0.3);
+    tl.to("#pc-cursor", { x: 1700, y: 1120, duration: 0.8, ease: "power3.in" }, B.draw + 0.6);
+    tl.to("#pc-slot", { opacity: 0, filter: "blur(8px)", duration: 0.22 }, B.landed + 0.3);
+    tl.fromTo("#pc-st-b", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25 }, B.landed + 0.45);
+
+    // Only the maker sees the way.
+    blurOut("#pc-cap2", B.hidden - 0.3);
+    blurIn("#pc-r", B.hidden);
+    tl.fromTo("#pc-lock-r", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, B.hidden + 0.5);
+    tl.fromTo("#pc-lock-o", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, B.hidden + 1.6);
+
+    // Hand over: the brief goes from Ravi to Asha.
+    tl.to("#pc-cursor", { x: P.hand.x, y: P.hand.y, duration: 1.2, ease: "power2.inOut" }, B.hand - 1.3);
+    click(B.hand);
+    blurOut(["#pc-lock-r", "#pc-lock-o"], B.hand + 0.1);
+    tl.fromTo("#pc-paper", { opacity: 0, y: -280, scale: 0.6, rotation: -8 }, { opacity: 1, y: -280, scale: 1, rotation: -4, duration: 0.3, ease: "power2.out" }, B.fly);
+    blurIn("#pc-a", B.fly + 0.2);
+    tl.to("#pc-paper", { y: 70, rotation: 6, duration: 0.9, ease: "power2.inOut" }, B.fly + 0.4);
+    tl.to("#pc-st-b", { opacity: 0, filter: "blur(8px)", duration: 0.2 }, B.next - 0.2);
+    tl.fromTo("#pc-st-c", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25 }, B.next);
+    blurOut(["#pc-r", "#pc-paper", "#pc-a"], B.next + 1.0);
+    blurIn("#pc-cap3", B.next + 1.3);
+
+    // The next person answers.
+    tl.to("#pc-cursor", { x: P.small.x, y: P.small.y, duration: 1.0, ease: "power2.inOut" }, B.small - 1.1);
+    click(B.small);
+    tl.set("#pc-small", { attr: { class: "radio on" } }, B.small + 0.06);
+    tl.to("#pc-cursor", { x: P.c15.x, y: P.c15.y, duration: 0.9, ease: "power2.inOut" }, B.fifteen - 1.0);
+    click(B.fifteen);
+    tl.set("#pc-c15", { attr: { class: "chip on" } }, B.fifteen + 0.06);
+    tl.to("#pc-cursor", { x: P.send.x, y: P.send.y, duration: 0.9, ease: "power2.inOut" }, B.send - 1.0);
+    click(B.send);
+    tl.to("#pc-cursor", { x: 1700, y: 1120, duration: 0.7, ease: "power3.in" }, B.send + 0.4);
+
+    // The brief becomes one stick.
+    blurOut("#pc-cap3", B.stick - 0.4);
+    tl.to("#pc-item", { opacity: 0, scale: 0.9, filter: "blur(12px)", duration: 0.45, ease: "power3.in" }, B.stick - 0.3);
+    blurIn("#pc-one", B.one - 0.6);
+    tl.to("#pc-making", { scaleX: 1, duration: 1.4, ease: "expo.out" }, B.one);
+    blurIn("#pc-lab-m", B.one + 0.4);
+    tl.to("#pc-fixing", { clipPath: "inset(0 0% 0 0)", duration: 1.4, ease: "power2.out" }, B.fix);
+    blurIn("#pc-lab-f", B.fix + 0.3);
+
+    // It drops into the lane of the next scene.
+    blurOut(["#pc-one", ".pc-lab"], B.drop - 0.3);
+    tl.to("#pc-stick", { y: 700, scaleY: 0.5, duration: 0.7, ease: "power3.in" }, B.drop);
+    window.__timelines["piece"] = tl;
+  </script>
+</template>

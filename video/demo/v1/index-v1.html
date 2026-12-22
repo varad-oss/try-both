@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Try Both, a captioned walk-through</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #f7f8f9; }
+      #root {
+        position: relative; width: 100%; height: 100%; overflow: hidden;
+        font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: #292a2e; background: #f7f8f9;
+      }
+      .scene { position: absolute; inset: 0; }
+
+      /* picture scenes */
+      .pic {
+        display: grid; grid-template-columns: 640px 1fr; column-gap: 80px;
+        padding: 150px 120px 140px; align-items: center;
+      }
+      .pic.wide-right { grid-template-columns: 520px 1fr; }
+      .copy { display: flex; flex-direction: column; gap: 28px; }
+      .step { font-size: 26px; font-weight: 700; color: #25476a; letter-spacing: 0.01em; }
+      .copy h2 { font-size: 56px; line-height: 1.14; font-weight: 700; letter-spacing: -0.02em; }
+      .copy .sub { font-size: 31px; line-height: 1.4; color: #505258; }
+      .loz {
+        align-self: flex-start; font-size: 24px; font-weight: 700; color: #7a2e0d;
+        background: #fbe3d8; border: 2px solid #cf4f16; border-radius: 8px; padding: 8px 16px;
+      }
+      .frames { display: flex; gap: 40px; justify-content: center; align-items: center; }
+      .frame {
+        background: #ffffff; border: 1px solid #dcdfe4; border-radius: 14px; overflow: hidden;
+        box-shadow: 0 24px 60px rgba(37, 71, 106, 0.16), 0 2px 6px rgba(37, 71, 106, 0.08);
+      }
+      .push { display: block; }
+      .push img { display: block; }
+
+      /* the stick: solid making, hatched fixing */
+      .making { background: #25476a; height: 100%; }
+      .fixing {
+        height: 100%; border: 3px solid #cf4f16; border-left: 0;
+        background: repeating-linear-gradient(135deg, #cf4f16 0 5px, #fbe3d8 5px 12px);
+      }
+
+      /* statements */
+      .say { display: flex; flex-direction: column; justify-content: center; gap: 44px; padding: 80px 220px 0; }
+      .say .big { font-size: 76px; line-height: 1.12; font-weight: 800; letter-spacing: -0.025em; }
+      .say .big.orange { color: #cf4f16; }
+      .say .mid { font-size: 52px; line-height: 1.2; font-weight: 700; letter-spacing: -0.015em; }
+      .say .quiet { font-size: 36px; line-height: 1.4; color: #505258; max-width: 1400px; }
+      .say ul { list-style: none; display: flex; flex-direction: column; gap: 26px; }
+      .say li { font-size: 40px; line-height: 1.3; display: flex; gap: 24px; align-items: baseline; }
+      .say li::before { content: ""; flex: 0 0 18px; height: 18px; background: #25476a; border-radius: 3px; transform: translateY(-4px); }
+
+      /* title */
+      .centre { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 48px; text-align: center; padding-top: 60px; }
+      .title-name { font-size: 168px; font-weight: 900; letter-spacing: -0.04em; color: #292a2e; }
+      .title-stick { width: 640px; height: 40px; display: flex; }
+      .title-stick .making { width: 400px; }
+      .title-stick .fixing { width: 240px; }
+      .tagline { font-size: 42px; line-height: 1.35; color: #505258; width: 1250px; }
+
+      /* the stick scene */
+      .why { display: flex; flex-direction: column; justify-content: center; gap: 60px; padding: 80px 220px 0; }
+      .why .lines { display: flex; flex-direction: column; gap: 22px; min-height: 250px; }
+      .why .lines p { font-size: 52px; line-height: 1.2; font-weight: 700; letter-spacing: -0.015em; }
+      .why .lines p.quiet { color: #505258; font-weight: 400; }
+      .big-stick { position: relative; height: 96px; width: 1480px; }
+      .big-stick .making { position: absolute; left: 0; top: 0; width: 900px; }
+      .big-stick .fixing { position: absolute; left: 900px; top: 0; width: 580px; }
+      .stick-labels { position: relative; height: 40px; width: 1480px; font-size: 30px; font-weight: 700; }
+      .stick-labels span { position: absolute; top: 0; }
+      .label-making { left: 0; color: #25476a; }
+      .label-fixing { left: 900px; color: #a63c0f; }
+      .brace { position: relative; width: 1480px; height: 64px; }
+      .brace .rule { position: absolute; left: 0; right: 0; top: 0; height: 4px; background: #292a2e; }
+      .brace .text { position: absolute; left: 0; top: 18px; font-size: 32px; font-weight: 700; }
+
+      /* many sticks */
+      .sticks { display: flex; flex-direction: column; gap: 18px; }
+      .sticks .row { display: flex; height: 44px; }
+
+      /* honesty */
+      .honest { display: flex; flex-direction: column; justify-content: center; gap: 40px; padding: 80px 220px 0; }
+      .honest .figure { font-size: 160px; font-weight: 900; letter-spacing: -0.04em; color: #25476a; line-height: 1; }
+      .honest p { font-size: 46px; line-height: 1.3; max-width: 1400px; }
+      .honest p.quiet { color: #505258; font-size: 34px; }
+
+      /* close */
+      .close-line { font-size: 120px; font-weight: 900; letter-spacing: -0.035em; }
+      .close-sub { font-size: 36px; color: #505258; line-height: 1.4; }
+
+      /* chapter timeline, top */
+      .chapters {
+        position: absolute; left: 0; top: 0; width: 1920px; height: 92px;
+        background: #ffffff; border-bottom: 1px solid #dcdfe4;
+      }
+      .chapters .seg { position: absolute; top: 22px; height: 52px; }
+      .chapters .lab {
+        position: absolute; left: 0; top: 0; font-size: 20px; font-weight: 600; color: #6b6e76;
+        white-space: nowrap; letter-spacing: 0.005em;
+      }
+      .chapters .lab .num { font-variant-numeric: tabular-nums; margin-right: 8px; }
+      .chapters .track { position: absolute; left: 0; right: 6px; top: 36px; height: 8px; border-radius: 4px; background: #e8eaee; overflow: hidden; }
+      .chapters .fill { width: 100%; height: 100%; background: #25476a; transform-origin: 0 50%; transform: scaleX(0); }
+      .chapters .head {
+        position: absolute; top: 52px; left: 60px; width: 20px; height: 20px; margin-left: -10px;
+        border-radius: 50%; background: #cf4f16; border: 3px solid #ffffff; box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+      }
+
+      /* furniture */
+      .wordmark { position: absolute; left: 120px; bottom: 52px; display: flex; align-items: center; gap: 16px; font-size: 26px; font-weight: 700; color: #292a2e; }
+      .wordmark .mini { display: flex; width: 64px; height: 14px; }
+      .wordmark .mini .making { width: 40px; }
+      .wordmark .mini .fixing { width: 24px; border-width: 2px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="285" data-width="1920" data-height="1080">
+
+      <!-- Chapter 1: the question (0 to 30) -->
+      <section id="h1" class="clip scene say" data-start="0" data-duration="7" data-track-index="0">
+        <p class="big a">Is AI making your team faster?</p>
+        <p class="big orange b">Can you show it?</p>
+      </section>
+
+      <section id="h2" class="clip scene say" data-start="7" data-duration="9" data-track-index="0">
+        <p class="mid a">In Atlassian's own survey, 89% of executives say AI makes people faster.</p>
+        <p class="big orange b">6% are sure of a return.</p>
+      </section>
+
+      <section id="h3" class="clip scene say" data-start="16" data-duration="7" data-track-index="0">
+        <p class="big a">The time saved is easy to feel.</p>
+        <p class="big orange b">The time spent fixing is easy to miss.</p>
+      </section>
+
+      <section id="h4" class="clip scene centre" data-start="23" data-duration="7" data-track-index="0">
+        <div class="title-name in">Try Both</div>
+        <div class="title-stick"><div class="making grow"></div><div class="fixing grow"></div></div>
+        <p class="tagline in">A Jira app that tries two ways of working on your team's real work, and tells you which one costs less time.</p>
+      </section>
+
+      <!-- Chapter 2: the problem (30 to 58) -->
+      <section id="p1" class="clip scene why" data-start="30" data-duration="16" data-track-index="0">
+        <div class="lines">
+          <p class="l1">The person who makes a thing feels the time they saved.</p>
+          <p class="l2 quiet">The next person pays it back, fixing.</p>
+          <p class="l3">Nobody adds the two together.</p>
+        </div>
+        <div>
+          <div class="big-stick"><div class="making m"></div><div class="fixing f"></div></div>
+          <div class="stick-labels"><span class="label-making lm">Making</span><span class="label-fixing lf">Fixing</span></div>
+        </div>
+        <div class="brace"><div class="rule"></div><div class="text">Try Both counts both.</div></div>
+      </section>
+
+      <section id="p2" class="clip scene say" data-start="46" data-duration="12" data-track-index="0">
+        <p class="mid in">And a few hand-picked tries prove nothing.</p>
+        <p class="quiet in">People try the new way on the easy work, and remember the good days.</p>
+        <p class="mid in" style="color:#25476a">Try Both lets a fair lot decide, on your real work, inside Jira.</p>
+      </section>
+
+      <!-- Chapter 3: Try Both (58 to 90) -->
+      <section id="t1" class="clip scene pic" data-start="58" data-duration="12" data-track-index="0">
+        <div class="copy">
+          <p class="step in">Install and open</p>
+          <h2 class="in">Try Both lives in your Jira space.</h2>
+          <p class="sub in">No setup. Plan a test, or see it first with a sample team.</p>
+        </div>
+        <div class="frames"><div class="frame"><div class="push" data-layout-allow-overflow><img src="assets/01-first-visit.png" width="1000" height="565" alt="" /></div></div></div>
+      </section>
+
+      <section id="t2" class="clip scene pic" data-start="70" data-duration="10" data-track-index="0">
+        <div class="copy">
+          <p class="step in">Plan a test</p>
+          <h2 class="in">Pick one kind of work, and two ways of doing it.</h2>
+          <p class="sub in">Here: should Rovo write the first draft of our campaign briefs?</p>
+        </div>
+        <div class="frames"><div class="frame"><div class="push" data-layout-allow-overflow><img src="assets/02-plan-a-test.png" width="960" height="733" alt="" /></div></div></div>
+      </section>
+
+      <section id="t3" class="clip scene pic" data-start="80" data-duration="10" data-track-index="0">
+        <div class="copy">
+          <p class="step in">How many</p>
+          <h2 class="in">Choose how many pieces to count.</h2>
+          <p class="sub in">Before you start, it says how often a real difference would show at the end.</p>
+        </div>
+        <div class="frames"><div class="frame"><div class="push" data-layout-allow-overflow><img src="assets/11-how-many.png" width="960" height="381" alt="" /></div></div></div>
+      </section>
+
+      <!-- Chapter 4: one piece of work (90 to 145) -->
+      <section id="o1" class="clip scene pic" data-start="90" data-duration="12" data-track-index="0">
+        <div class="copy">
+          <p class="step in">Before the draw</p>
+          <h2 class="in">The maker says how long this one should take.</h2>
+          <p class="sub in">Asked first, so the guess cannot lean toward a way.</p>
+          <p class="loz in">Sample item. The team is made up.</p>
+        </div>
+        <div class="frames"><div class="frame"><div class="push" data-layout-allow-overflow><img src="assets/03-panel-time-first.png" width="678" height="656" alt="" /></div></div></div>
+      </section>
+
+      <section id="o2" class="clip scene pic" data-start="102" data-duration="12" data-track-index="0">
+        <div class="copy">
+          <p class="step in">The draw</p>
+          <h2 class="in">Then the lot picks the way.</h2>
+          <p class="sub in">Nobody can keep the easy pieces for their favourite. Once drawn, the way cannot change.</p>
+          <p class="loz in">Sample item. The team is made up.</p>
+        </div>
+        <div class="frames"><div class="frame"><div class="push" data-layout-allow-overflow><img src="assets/04-panel-drew.png" width="678" height="656" alt="" /></div></div></div>
+      </section>
+
+      <section id="o3" class="clip scene say" data-start="114" data-duration="8" data-track-index="0">
+        <p class="big in">Only the maker sees the way.</p>
+        <p class="quiet in">Not the page, not the comments, not the agent. Not until the test is over.</p>
+      </section>
+
+      <section id="o4" class="clip scene pic" data-start="122" data-duration="13" data-track-index="0">
+        <div class="copy">
+          <p class="step in">Hand over</p>
+          <h2 class="in">The next person answers one question.</h2>
+          <p class="sub in">They are not told the way, so the answer is fair. Their fixing time counts too.</p>
+          <p class="loz in">Sample item. The team is made up.</p>
+        </div>
+        <div class="frames"><div class="frame"><div class="push" data-layout-allow-overflow><img src="assets/05-panel-next-person.png" width="636" height="735" alt="" /></div></div></div>
+      </section>
+
+      <section id="o5" class="clip scene say" data-start="135" data-duration="10" data-track-index="0">
+        <p class="mid in">Every piece becomes one stick: making, then fixing.</p>
+        <div class="sticks">
+          <div class="row"><div class="making g" style="width:520px"></div><div class="fixing g" style="width:380px"></div></div>
+          <div class="row"><div class="making g" style="width:760px"></div><div class="fixing g" style="width:90px"></div></div>
+          <div class="row"><div class="making g" style="width:440px"></div><div class="fixing g" style="width:560px"></div></div>
+          <div class="row"><div class="making g" style="width:690px"></div><div class="fixing g" style="width:150px"></div></div>
+        </div>
+        <p class="quiet in">An illustration. The real sticks come from the minutes people type.</p>
+      </section>
+
+      <!-- Chapter 5: the turn (145 to 200) -->
+      <section id="r1" class="clip scene pic" data-start="145" data-duration="14" data-track-index="0">
+        <div class="copy">
+          <p class="step in">Day 9</p>
+          <h2 class="in">After nine days, letting Rovo draft looks quicker.</h2>
+          <p class="sub in">Most teams would stop here, and decide.</p>
+          <p class="loz in">Sample team. The numbers are made up.</p>
+        </div>
+        <div class="frames"><div class="frame"><div class="push" data-layout-allow-overflow><img src="assets/06-sample-day-9.png" width="940" height="763" alt="" /></div></div></div>
+      </section>
+
+      <section id="r2" class="clip scene pic" data-start="159" data-duration="12" data-track-index="0">
+        <div class="copy">
+          <p class="step in">Day 14</p>
+          <h2 class="in">Keep counting. Now it is too close to call.</h2>
+          <p class="sub in">The next person's fixing is catching up.</p>
+          <p class="loz in">Sample team. The numbers are made up.</p>
+        </div>
+        <div class="frames"><div class="frame"><div class="push" data-layout-allow-overflow><img src="assets/12-too-close.png" width="935" height="500" alt="" /></div></div></div>
+      </section>
+
+      <section id="r3" class="clip scene pic" data-start="171" data-duration="14" data-track-index="0">
+        <div class="copy">
+          <p class="step in">Day 21</p>
+          <h2 class="in">The answer turns round.</h2>
+          <p class="sub in">Every sentence on the screen comes from one tested engine, word for word.</p>
+          <p class="loz in">Sample team. The numbers are made up.</p>
+        </div>
+        <div class="frames"><div class="frame"><div class="push" data-layout-allow-overflow><img src="assets/07-sample-day-21.png" width="935" height="561" alt="" /></div></div></div>
+      </section>
+
+      <section id="r4" class="clip scene pic" data-start="185" data-duration="15" data-track-index="0">
+        <div class="copy">
+          <p class="step in">Why</p>
+          <h2 class="in">The drafts are quick to make, and slow to fix.</h2>
+          <p class="sub in">Solid is making. Hatched is the next person's fixing.</p>
+          <p class="loz in">Sample team. The numbers are made up.</p>
+        </div>
+        <div class="frames"><div class="frame"><div class="push" data-layout-allow-overflow><img src="assets/08-two-lanes.png" width="880" height="808" alt="" /></div></div></div>
+      </section>
+
+      <!-- Chapter 6: assistants (200 to 240) -->
+      <section id="a1" class="clip scene pic wide-right" data-start="200" data-duration="14" data-track-index="0">
+        <div class="copy">
+          <p class="step in">The Rovo agent</p>
+          <h2 class="in">Assistants ask the time first, too.</h2>
+          <p class="sub in">Told the expected time, the Try Both agent asks you to confirm, then draws.</p>
+        </div>
+        <div class="frames"><div class="frame"><div class="push" data-layout-allow-overflow><img src="assets/09-agent-asks-first.png" width="499" height="714" alt="" /></div></div></div>
+      </section>
+
+      <section id="a2" class="clip scene pic wide-right" data-start="214" data-duration="14" data-track-index="0">
+        <div class="copy">
+          <p class="step in">The Rovo agent</p>
+          <h2 class="in">Then it follows the lot.</h2>
+          <p class="sub in">The lot said “we outline”, so it asks for your outline instead of writing the whole brief.</p>
+        </div>
+        <div class="frames"><div class="frame"><div class="push" data-layout-allow-overflow><img src="assets/10-agent-follows-the-lot.png" width="499" height="630" alt="" /></div></div></div>
+      </section>
+
+      <section id="a3" class="clip scene say" data-start="228" data-duration="12" data-track-index="0">
+        <p class="mid in">The same five tools work from other AI assistants, through Atlassian MCP.</p>
+        <ul>
+          <li class="in">Get the way for an item, and start it</li>
+          <li class="in">Get a test's result</li>
+          <li class="in">List what works here, and plan a test</li>
+        </ul>
+        <p class="quiet in">A site admin turns them on. Each person signs in as themselves.</p>
+      </section>
+
+      <!-- Chapter 7: trust (240 to 268) -->
+      <section id="tr1" class="clip scene honest" data-start="240" data-duration="14" data-track-index="0">
+        <p class="step in">Is it honest?</p>
+        <div class="figure in">About 93 in 100</div>
+        <p class="in">On 8,000 made-up teams, when it said 9 in 10, it was right about 93 times in 100.</p>
+        <p class="quiet in">On METR's published study of 246 real tasks, it gives METR's own result.</p>
+      </section>
+
+      <section id="tr2" class="clip scene say" data-start="254" data-duration="14" data-track-index="0">
+        <p class="mid in">Built on Atlassian Forge.</p>
+        <ul>
+          <li class="in">No outside servers. The data stays in Atlassian.</li>
+          <li class="in">Who is asking comes from Jira, never from the request.</li>
+          <li class="in">317 automatic tests, run on every change.</li>
+        </ul>
+      </section>
+
+      <!-- Chapter 8: try it (268 to 285) -->
+      <section id="c1" class="clip scene centre" data-start="268" data-duration="17" data-track-index="0">
+        <div class="close-line in">Stop guessing. Try both.</div>
+        <div class="title-stick"><div class="making grow"></div><div class="fixing grow"></div></div>
+        <p class="close-sub in">Try Both for Jira. Install it from the link below,<br />and start with the sample team.</p>
+      </section>
+
+      <!-- chapter timeline -->
+      <div id="chapters" class="clip chapters" data-start="0" data-duration="285" data-track-index="1">
+        <div class="seg" style="left:60px;width:189px"><span class="lab"><span class="num">1</span>The question</span><div class="track"><div class="fill"></div></div></div>
+        <div class="seg" style="left:249px;width:177px"><span class="lab"><span class="num">2</span>The problem</span><div class="track"><div class="fill"></div></div></div>
+        <div class="seg" style="left:426px;width:202px"><span class="lab"><span class="num">3</span>Try Both</span><div class="track"><div class="fill"></div></div></div>
+        <div class="seg" style="left:628px;width:347px"><span class="lab"><span class="num">4</span>One piece of work</span><div class="track"><div class="fill"></div></div></div>
+        <div class="seg" style="left:975px;width:348px"><span class="lab"><span class="num">5</span>The turn</span><div class="track"><div class="fill"></div></div></div>
+        <div class="seg" style="left:1323px;width:252px"><span class="lab"><span class="num">6</span>Assistants</span><div class="track"><div class="fill"></div></div></div>
+        <div class="seg" style="left:1575px;width:177px"><span class="lab"><span class="num">7</span>Trust</span><div class="track"><div class="fill"></div></div></div>
+        <div class="seg" style="left:1752px;width:108px"><span class="lab"><span class="num">8</span>Try it</span><div class="track"><div class="fill"></div></div></div>
+        <div class="head"></div>
+      </div>
+
+      <!-- wordmark -->
+      <div id="wordmark" class="clip wordmark" data-start="30" data-duration="238" data-track-index="2">
+        <span class="mini"><span class="making"></span><span class="fixing"></span></span><span>Try Both</span>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const ease = "power3.out";
+      const END = 285;
+
+      // generic scene motion
+      document.querySelectorAll(".scene").forEach((s) => {
+        const t0 = Number(s.dataset.start);
+        const d = Number(s.dataset.duration);
+        const ins = s.querySelectorAll(".in");
+        if (ins.length) {
+          tl.fromTo(ins, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.35, ease }, t0 + 0.25);
+        }
+        s.querySelectorAll(".frame").forEach((f) => {
+          tl.fromTo(f, { opacity: 0, y: 40, scale: 0.985 }, { opacity: 1, y: 0, scale: 1, duration: 0.8, ease }, t0 + 0.15);
+          tl.fromTo(f.querySelector(".push"), { scale: 1 }, { scale: 1.04, duration: d - 0.15, ease: "none" }, t0 + 0.15);
+        });
+        const grows = s.querySelectorAll(".grow");
+        if (grows.length) {
+          tl.fromTo(grows, { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.7, stagger: 0.7, ease: "power2.inOut" }, t0 + 0.9);
+        }
+        const gs = s.querySelectorAll(".g");
+        if (gs.length) {
+          tl.fromTo(gs, { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.6, stagger: 0.3, ease: "power2.inOut" }, t0 + 1.2);
+        }
+        if (t0 + d < END) {
+          tl.to(s.children, { opacity: 0, duration: 0.4, ease: "power1.in" }, t0 + d - 0.45);
+        }
+      });
+
+      // two-beat statements: the second line lands later
+      [["#h1", 0], ["#h2", 7], ["#h3", 16]].forEach(([id, t0]) => {
+        tl.fromTo(id + " .a", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.6, ease }, t0 + 0.3);
+        tl.fromTo(id + " .b", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.6, ease }, t0 + (id === "#h2" ? 4.2 : 3.2));
+      });
+
+      // the stick, in three beats (scene p1 starts at 30)
+      const P = 30;
+      tl.fromTo("#p1 .l1", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.6, ease }, P + 0.3);
+      tl.fromTo("#p1 .m", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 1.4, ease: "power2.inOut" }, P + 0.9);
+      tl.fromTo("#p1 .lm", { opacity: 0 }, { opacity: 1, duration: 0.4 }, P + 2.0);
+      tl.fromTo("#p1 .l2", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.6, ease }, P + 5.0);
+      tl.fromTo("#p1 .f", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 1.4, ease: "power2.inOut" }, P + 5.6);
+      tl.fromTo("#p1 .lf", { opacity: 0 }, { opacity: 1, duration: 0.4 }, P + 6.8);
+      tl.fromTo("#p1 .l3", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.6, ease }, P + 9.5);
+      tl.fromTo("#p1 .brace .rule", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.9, ease: "power2.inOut" }, P + 10.2);
+      tl.fromTo("#p1 .brace .text", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease }, P + 11.0);
+
+      // chapter timeline: each segment fills over its own span, the active label lights up
+      const spans = [[0, 30], [30, 58], [58, 90], [90, 145], [145, 200], [200, 240], [240, 268], [268, 285]];
+      const segs = document.querySelectorAll("#chapters .seg");
+      segs.forEach((seg, i) => {
+        const [a, b] = spans[i];
+        tl.fromTo(seg.querySelector(".fill"), { scaleX: 0 }, { scaleX: 1, duration: b - a, ease: "none" }, a);
+        const lab = seg.querySelector(".lab");
+        tl.fromTo(lab, { color: "#6b6e76" }, { color: "#25476a", duration: 0.3 }, a);
+        tl.fromTo(lab, { fontWeight: 600 }, { fontWeight: 800, duration: 0.01 }, a);
+        if (b < END) {
+          tl.to(lab, { color: "#505258", duration: 0.3 }, b);
+          tl.to(lab, { fontWeight: 600, duration: 0.01 }, b);
+        }
+      });
+      tl.fromTo("#chapters .head", { x: 0 }, { x: 1800, duration: END, ease: "none" }, 0);
+
+      // wordmark
+      tl.fromTo("#wordmark .mini", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 30.2);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

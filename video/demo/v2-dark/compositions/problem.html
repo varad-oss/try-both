@@ -1,0 +1,155 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; color: #f2f0ea; font-family: Inter, sans-serif; overflow: hidden; }
+    #p-flood { position: absolute; inset: 0; background: #14161b repeating-linear-gradient(135deg, #ef6a2c 0 10px, rgba(239, 106, 44, 0) 10px 24px); }
+
+    #p-sheet {
+      position: absolute; left: 300px; top: 110px; width: 560px; height: 660px; background: #ffffff; border-radius: 14px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.4); color: #292a2e; padding: 54px 56px;
+    }
+    #p-sheet h3 { font-size: 40px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 30px; }
+    .p-line { height: 16px; border-radius: 8px; background: #c9ccd3; margin-bottom: 22px; transform-origin: 0 50%; }
+    .p-line.h { background: #9aa0ab; height: 18px; margin-top: 14px; }
+    #p-fix { position: absolute; inset: 0; pointer-events: none; }
+    #p-fix path { fill: none; stroke: #cf4f16; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 100 120; stroke-dashoffset: 110; }
+    #p-rovo {
+      position: absolute; left: 56px; bottom: -28px; display: flex; align-items: center; gap: 12px; padding: 12px 22px; border-radius: 30px;
+      background: #2b2f38; color: #f2f0ea; font-size: 30px; font-weight: 700; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    #p-rovo i { width: 16px; height: 16px; border-radius: 50%; background: #5b8bd6; }
+
+    .p-person { position: absolute; display: flex; align-items: center; gap: 18px; font-size: 32px; color: #c9c6bf; }
+    .p-person b { width: 76px; height: 76px; border-radius: 50%; background: #2b2f38; border: 3px solid #5b5f6a; display: grid; place-items: center; font-size: 34px; font-weight: 800; color: #f2f0ea; }
+    #p-maker { left: 960px; top: 230px; }
+    #p-next { left: 960px; top: 230px; }
+
+    #p-say { position: absolute; left: 960px; top: 360px; width: 760px; font-size: 60px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.12; }
+    #p-say2 { position: absolute; left: 300px; top: 360px; width: 760px; font-size: 60px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.12; }
+    #p-say2 em { font-style: normal; color: #ef6a2c; }
+
+    #p-stick { position: absolute; left: 300px; top: 880px; width: 1320px; height: 72px; }
+    #p-making { position: absolute; left: 0; top: 0; width: 330px; height: 72px; background: #5b8bd6; border-radius: 12px 0 0 12px; transform-origin: 0 50%; }
+    #p-fixing {
+      position: absolute; left: 330px; top: 0; width: 990px; height: 72px; border: 3px solid #ef6a2c; border-left: 0; border-radius: 0 12px 12px 0;
+      background: repeating-linear-gradient(135deg, #ef6a2c 0 10px, rgba(239, 106, 44, 0) 10px 24px);
+    }
+    .p-lab { position: absolute; top: -56px; font-size: 32px; font-weight: 700; white-space: nowrap; }
+    #p-lab-m { left: 0; color: #8fb3ea; }
+    #p-lab-f { left: 360px; color: #ef6a2c; }
+
+    .p-brace { position: absolute; left: 0; height: 30px; border: 4px solid #f2f0ea; border-bottom: 0; border-radius: 6px 6px 0 0; transform-origin: 0 50%; }
+    #p-brace-count { top: -150px; width: 330px; border-color: #8fb3ea; }
+    #p-brace-cost { top: -230px; width: 1320px; }
+    .p-brace span { position: absolute; left: 0; top: -50px; font-size: 34px; font-weight: 800; white-space: nowrap; }
+    #p-brace-count span { color: #8fb3ea; }
+
+    .p-chip { position: absolute; padding: 20px 36px; border-radius: 16px; background: #f2f0ea; color: #14161b; font-size: 52px; font-weight: 900; letter-spacing: -0.02em; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); }
+    #p-chip-1 { left: 380px; top: 260px; }
+    #p-chip-2 { left: 840px; top: 380px; background: #2b2f38; color: #f2f0ea; }
+    #p-chip-3 { left: 1240px; top: 250px; }
+    #p-gut { position: absolute; left: 300px; top: 560px; font-size: 40px; color: #8b8f99; }
+  </style>
+  <div id="root" data-composition-id="problem" data-width="1920" data-height="1080">
+    <div id="p-sheet">
+      <h3>Campaign brief</h3>
+      <div class="p-line h" style="width: 46%"></div>
+      <div class="p-line" style="width: 96%"></div>
+      <div class="p-line" style="width: 88%"></div>
+      <div class="p-line" style="width: 92%"></div>
+      <div class="p-line h" style="width: 40%"></div>
+      <div class="p-line" style="width: 94%"></div>
+      <div class="p-line" style="width: 80%"></div>
+      <div class="p-line" style="width: 90%"></div>
+      <div class="p-line h" style="width: 34%"></div>
+      <div class="p-line" style="width: 86%"></div>
+      <div class="p-line" style="width: 70%"></div>
+      <svg id="p-fix" viewBox="0 0 560 660">
+        <path pathLength="100" d="M56 190 L470 196" />
+        <path pathLength="100" d="M56 268 L440 262" />
+        <path pathLength="100" d="M70 420 C120 395 160 445 210 418 S300 395 340 425 S420 400 470 420" />
+        <path pathLength="100" d="M504 300 l14 16 l26 -34" />
+        <path pathLength="100" d="M504 470 l14 16 l26 -34" />
+        <path pathLength="100" d="M56 560 L450 556" />
+      </svg>
+      <div id="p-rovo"><i></i>Rovo drafts it</div>
+    </div>
+    <div id="p-maker" class="p-person"><b>R</b>Ravi makes it</div>
+    <div id="p-next" class="p-person"><b>A</b>Asha gets it next</div>
+    <div id="p-say">Minutes to make. The maker feels the time saved.</div>
+    <div id="p-say2">An hour of fixing. <em>Nobody connects it back.</em></div>
+
+    <div id="p-chip-1" class="p-chip">Faster!</div>
+    <div id="p-chip-2" class="p-chip">Slower!</div>
+    <div id="p-chip-3" class="p-chip">It depends.</div>
+    <div id="p-gut">Every team, arguing from gut feeling.</div>
+
+    <div id="p-stick">
+      <div id="p-making"></div>
+      <div id="p-fixing"></div>
+      <div id="p-lab-m" class="p-lab">making</div>
+      <div id="p-lab-f" class="p-lab">fixing, by the next person</div>
+      <div id="p-brace-count" class="p-brace"><span>what we count</span></div>
+      <div id="p-brace-cost" class="p-brace"><span>what it really costs</span></div>
+    </div>
+    <div id="p-flood"></div>
+  </div>
+  <script>
+    const B = { open: 0.0, sheet: 0.5, write: 1.1, making: 2.2, say: 4.2, slide: 9.0, fixes: 10.4, fixing: 10.8, say2: 13.0,
+      braces: 18.2, chips: 23.6, fall: 27.2, carry: 28.8 };
+    const tl = gsap.timeline({ paused: true });
+    { const set0 = tl.set.bind(tl); tl.set = (t, v, at) => { if (at === 0) gsap.set(t, v); return set0(t, v, at); }; }
+    const blurIn = (t, at, d = 0.28) => tl.fromTo(t, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: d, ease: "power2.out" }, at);
+    const blurOut = (t, at) => tl.to(t, { opacity: 0, filter: "blur(10px)", duration: 0.22, ease: "power2.in" }, at);
+
+    tl.set(["#p-maker", "#p-next", "#p-say", "#p-say2", ".p-lab", "#p-gut", ".p-chip", "#p-rovo"], { opacity: 0 }, 0);
+    tl.set(".p-line", { scaleX: 0 }, 0);
+    tl.set("#p-making", { scaleX: 0 }, 0);
+    tl.set("#p-fixing", { clipPath: "inset(0 100% 0 0)" }, 0);
+    tl.set(".p-brace", { scaleX: 0, opacity: 0 }, 0);
+
+    // Out of the last scene's gap: the hatching wipes away to the right.
+    tl.fromTo("#p-flood", { clipPath: "inset(0px 0px 0px 0px)" }, { clipPath: "inset(0px 0px 0px 1920px)", duration: 0.7, ease: "power3.inOut" }, B.open);
+
+    // Rovo writes the brief in a moment, and the maker's bar grows and stops.
+    tl.fromTo("#p-sheet", { y: 120, rotation: -6, opacity: 0 }, { y: 0, rotation: -2, opacity: 1, duration: 0.9, ease: "expo.out" }, B.sheet);
+    blurIn("#p-rovo", B.write - 0.2);
+    tl.to(".p-line", { scaleX: 1, duration: 0.22, stagger: 0.07, ease: "power2.out" }, B.write);
+    blurIn("#p-maker", B.write + 0.3);
+    tl.to("#p-making", { scaleX: 1, duration: 1.1, ease: "expo.out" }, B.making);
+    blurIn("#p-lab-m", B.making + 0.3);
+    blurIn("#p-say", B.say);
+
+    // The brief goes to the next person, and the fixing starts.
+    blurOut(["#p-say", "#p-maker", "#p-rovo"], B.slide - 0.3);
+    tl.to("#p-sheet", { x: 760, rotation: 2, duration: 0.8, ease: "power2.inOut" }, B.slide);
+    tl.set("#p-next", { left: 300 }, 0);
+    blurIn("#p-next", B.slide + 0.6);
+    tl.to("#p-fix path", { strokeDashoffset: 0, duration: 0.5, stagger: 0.55, ease: "power2.inOut" }, B.fixes);
+    tl.to("#p-fixing", { clipPath: "inset(0 0% 0 0)", duration: 6.2, ease: "power1.inOut" }, B.fixing);
+    blurIn("#p-lab-f", B.fixing + 0.6);
+    blurIn("#p-say2", B.say2);
+
+    // What we count, and what it really costs.
+    blurOut(["#p-say2", "#p-next"], B.braces - 0.4);
+    tl.to("#p-sheet", { x: 1380, rotation: 8, opacity: 0, duration: 0.6, ease: "power3.in" }, B.braces - 0.4);
+    tl.to("#p-stick", { y: -300, duration: 0.8, ease: "power2.inOut" }, B.braces - 0.4);
+    tl.to("#p-brace-count", { scaleX: 1, opacity: 1, duration: 0.5, ease: "power3.out" }, B.braces + 0.4);
+    tl.to("#p-brace-cost", { scaleX: 1, opacity: 1, duration: 0.8, ease: "power3.out" }, B.braces + 1.8);
+
+    // Gut feeling: three opinions collide, then fall away.
+    blurOut([".p-brace", ".p-lab"], B.chips - 0.3);
+    tl.to("#p-stick", { y: 0, duration: 0.7, ease: "power2.inOut" }, B.chips - 0.3);
+    tl.fromTo("#p-chip-1", { opacity: 0, scale: 0.6, x: -160, rotation: -14 }, { opacity: 1, scale: 1, x: 0, rotation: -6, duration: 0.55, ease: "back.out(1.4)" }, B.chips);
+    tl.fromTo("#p-chip-2", { opacity: 0, scale: 0.6, y: 140, rotation: 10 }, { opacity: 1, scale: 1, y: 0, rotation: 3, duration: 0.55, ease: "back.out(1.4)" }, B.chips + 0.35);
+    tl.fromTo("#p-chip-3", { opacity: 0, scale: 0.6, x: 180, rotation: 14 }, { opacity: 1, scale: 1, x: 0, rotation: 7, duration: 0.55, ease: "back.out(1.4)" }, B.chips + 0.7);
+    blurIn("#p-gut", B.chips + 1.4);
+    tl.to("#p-chip-1", { y: 1300, rotation: -40, duration: 0.9, ease: "power3.in" }, B.fall);
+    tl.to("#p-chip-2", { y: 1300, rotation: 30, duration: 0.9, ease: "power3.in" }, B.fall + 0.08);
+    tl.to("#p-chip-3", { y: 1300, rotation: 50, duration: 0.9, ease: "power3.in" }, B.fall + 0.16);
+    blurOut("#p-gut", B.fall + 0.2);
+
+    // Carry across: the stick shrinks to the centre, where the name will land beside it.
+    tl.to("#p-stick", { x: 0, y: -400, scale: 0.5, transformOrigin: "50% 50%", duration: 0.9, ease: "power2.inOut" }, B.carry);
+    window.__timelines["problem"] = tl;
+  </script>
+</template>

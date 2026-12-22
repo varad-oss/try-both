@@ -1,0 +1,124 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; color: #f2f0ea; font-family: Inter, sans-serif; overflow: hidden; }
+    .win { position: absolute; background: #ffffff; border-radius: 18px; overflow: hidden; color: #292a2e;
+      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6), 0 2px 8px rgba(0, 0, 0, 0.45); }
+    #as-chat { left: 560px; top: 70px; width: 980px; height: 940px; }
+    .ch-head { height: 96px; border-bottom: 2px solid #e4e6ea; display: flex; align-items: center; gap: 18px; padding: 0 36px; font-size: 32px; font-weight: 700; }
+    .ch-head i { width: 52px; height: 52px; border-radius: 12px; background: linear-gradient(135deg, #8f7ee7, #6a5acd); display: block; }
+    .ch-head span { font-size: 24px; font-weight: 400; color: #6b6e76; margin-left: auto; }
+    #as-feed { position: absolute; left: 0; right: 0; top: 96px; bottom: 120px; padding: 30px 36px; }
+    .msg { font-size: 28px; line-height: 1.42; margin-bottom: 26px; }
+    .me { margin-left: 170px; background: #e9f2ff; border-radius: 18px 18px 4px 18px; padding: 20px 26px; }
+    .bot { margin-right: 60px; }
+    .card { border: 2px solid #c9ccd3; border-radius: 14px; padding: 22px 26px; margin-right: 160px; }
+    .card .t { font-weight: 800; margin-bottom: 10px; }
+    .card .row { display: flex; justify-content: space-between; color: #505258; font-size: 26px; }
+    .card .row b { color: #292a2e; }
+    .card .btns { display: flex; gap: 14px; margin-top: 16px; }
+    .card .btns span { padding: 10px 22px; border-radius: 8px; font-size: 25px; font-weight: 600; background: #f1f2f4; }
+    .card .btns span.go { background: #1868db; color: #fff; }
+    .chips { display: flex; gap: 12px; flex-wrap: wrap; }
+    .chips span { border: 2px solid #c9ccd3; border-radius: 22px; padding: 8px 20px; font-size: 24px; color: #505258; }
+    .ch-in { position: absolute; left: 36px; right: 36px; bottom: 30px; height: 64px; border: 2px solid #c9ccd3; border-radius: 12px; font-size: 26px; color: #8b8f99; padding: 14px 22px; }
+    .dots { display: flex; gap: 10px; padding: 12px 0; }
+    .dots i { width: 14px; height: 14px; border-radius: 50%; background: #8b8f99; display: block; }
+
+    .as-cap { position: absolute; left: 110px; top: 230px; width: 400px; font-size: 52px; font-weight: 900; letter-spacing: -0.025em; line-height: 1.1; }
+    .as-cap small { display: block; font-size: 32px; font-weight: 400; color: #8b8f99; letter-spacing: 0; margin-top: 16px; line-height: 1.35; }
+
+    /* MCP: one hub, five tools. */
+    #as-hub { position: absolute; left: 760px; top: 440px; width: 400px; height: 200px; border-radius: 24px; background: #22252d; border: 3px solid #5b8bd6;
+      display: grid; place-items: center; text-align: center; font-size: 40px; font-weight: 900; line-height: 1.15; }
+    #as-hub small { display: block; font-size: 26px; font-weight: 400; color: #8b8f99; margin-top: 6px; }
+    .as-tool { position: absolute; width: 380px; height: 92px; border-radius: 16px; background: #f2f0ea; color: #14161b; font-size: 32px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5); }
+    .as-tool.lock::after { content: ""; position: absolute; right: -18px; top: -18px; width: 44px; height: 44px; border-radius: 50%; background: #ef6a2c; }
+    #as-lines { position: absolute; inset: 0; }
+    #as-asst { position: absolute; width: 300px; height: 92px; border-radius: 16px; border: 3px dashed #8b8f99; color: #c9c6bf; font-size: 30px;
+      display: grid; place-items: center; }
+    #as-rule { position: absolute; left: 0; width: 1920px; top: 900px; text-align: center; font-size: 52px; font-weight: 900; letter-spacing: -0.02em; }
+    #as-rule em { font-style: normal; color: #ef6a2c; }
+  </style>
+  <div id="root" data-composition-id="assistants" data-width="1920" data-height="1080">
+    <div id="as-chat" class="win">
+      <div class="ch-head"><i></i>Try Both<span>Rovo agent</span></div>
+      <div id="as-feed">
+        <div id="as-m1" class="msg me">Write the brief for KAN-3. I expect it to take 1 h 30.</div>
+        <div id="as-m2" class="msg card"><div class="t">Please review</div>
+          <div class="row">Action<b>Start item</b></div><div class="row">Item<b>KAN-3</b></div><div class="row">Expected minutes<b>90</b></div>
+          <div class="btns"><span class="go">Confirm selected</span><span>Cancel</span></div></div>
+        <div id="as-dots" class="dots"><i></i><i></i><i></i></div>
+        <div id="as-m3" class="msg bot">KAN-3 drew the way: <b>We outline, Rovo fills it in</b>.</div>
+        <div id="as-m4" class="msg bot">To follow this way, please write the outline yourself: the goal, audience, message and deadline. Then I will fill in the rest of the brief for you.</div>
+        <div id="as-m5" class="chips"><span>Here is my outline</span><span>What goes in an outline?</span></div>
+      </div>
+      <div class="ch-in">Ask Try Both</div>
+    </div>
+    <div id="as-c1" class="as-cap">Same rules in Rovo<small>the time first, then the lot</small></div>
+    <div id="as-c2" class="as-cap">It could write it all.<small>It asks for your outline first, because that is the way.</small></div>
+
+    <svg id="as-lines" viewBox="0 0 1920 1080"></svg>
+    <div id="as-hub">Atlassian MCP<small>for any assistant</small></div>
+    <div id="as-asst" style="left: 810px; top: 120px">your assistant</div>
+    <div class="as-tool" style="left: 150px; top: 250px">get-way-for-item</div>
+    <div class="as-tool" style="left: 120px; top: 600px">start-item</div>
+    <div class="as-tool" style="left: 1390px; top: 250px">get-result</div>
+    <div class="as-tool" style="left: 1420px; top: 600px">list-what-works</div>
+    <div class="as-tool" style="left: 770px; top: 760px">plan-test</div>
+    <div id="as-rule">Same rule: <em>nobody sees a hidden way.</em></div>
+  </div>
+  <script>
+    const B = { chat: 0.4, m1: 1.6, card: 3.4, confirm: 6.4, dots: 7.0, m3: 8.6, m4: 10.8, c2: 12.6, chips: 15.2, mcp: 21.0, hub: 21.6, tools: 23.0, rule: 31.0, out: 39.2 };
+    const tl = gsap.timeline({ paused: true });
+    { const set0 = tl.set.bind(tl); tl.set = (t, v, at) => { if (at === 0) gsap.set(t, v); return set0(t, v, at); }; }
+    const blurIn = (t, at, d = 0.28) => tl.fromTo(t, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: d, ease: "power2.out" }, at);
+    const blurOut = (t, at) => tl.to(t, { opacity: 0, filter: "blur(10px)", duration: 0.22, ease: "power2.in" }, at);
+    const pop = (t, at) => tl.fromTo(t, { opacity: 0, y: 30, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "expo.out" }, at);
+
+    // Lines from the hub to each tool and to the assistant, drawn by length.
+    const svg = document.querySelector("#as-lines");
+    const centre = (el) => ({ x: el.offsetLeft + el.offsetWidth / 2, y: el.offsetTop + el.offsetHeight / 2 });
+    const hub = centre(document.querySelector("#as-hub"));
+    const ends = [...document.querySelectorAll(".as-tool"), document.querySelector("#as-asst")].map(centre);
+    svg.innerHTML = ends.map((e) => `<line x1="${hub.x}" y1="${hub.y}" x2="${e.x}" y2="${e.y}" stroke="#5b8bd6" stroke-width="3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" />`).join("");
+
+    tl.set(["#as-m1", "#as-m2", "#as-dots", "#as-m3", "#as-m4", "#as-m5", ".as-cap", "#as-hub", ".as-tool", "#as-asst", "#as-rule"], { opacity: 0 }, 0);
+
+    // The Rovo agent: asked to write, it starts the item by the same rules.
+    tl.fromTo("#as-chat", { opacity: 0, x: 2200, filter: "blur(16px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, B.chat);
+    blurIn("#as-c1", B.chat + 0.6);
+    pop("#as-m1", B.m1);
+    pop("#as-m2", B.card);
+    tl.to("#as-m2 .go", { scale: 0.94, duration: 0.08, yoyo: true, repeat: 1 }, B.confirm);
+    tl.to("#as-m2", { opacity: 0.45, duration: 0.3 }, B.confirm + 0.3);
+    tl.set("#as-dots", { opacity: 1 }, B.dots);
+    tl.fromTo("#as-dots i", { y: 0 }, { y: -8, duration: 0.25, stagger: 0.12, yoyo: true, repeat: 3, ease: "sine.inOut" }, B.dots);
+    tl.set("#as-dots", { opacity: 0 }, B.m3 - 0.05);
+    tl.to("#as-feed", { y: -150, duration: 0.6, ease: "power2.inOut" }, B.m3 - 0.2);
+    pop("#as-m3", B.m3);
+    pop("#as-m4", B.m4);
+    blurOut("#as-c1", B.c2 - 0.3);
+    blurIn("#as-c2", B.c2);
+    tl.to("#as-feed", { y: -260, duration: 0.6, ease: "power2.inOut" }, B.chips - 0.3);
+    pop("#as-m5", B.chips);
+    tl.to("#as-chat", { scale: 1.06, x: -40, duration: 5, ease: "power1.inOut" }, B.chips);
+
+    // Out of the chat, into the MCP hub.
+    tl.to(["#as-chat", "#as-c2"], { opacity: 0, scale: 0.7, filter: "blur(14px)", duration: 0.5, ease: "power3.in" }, B.mcp);
+    tl.fromTo("#as-hub", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.7, ease: "expo.out" }, B.hub);
+    pop("#as-asst", B.hub + 0.8);
+    tl.to("#as-lines line:last-child", { attr: { "stroke-dashoffset": 0 }, duration: 0.5, ease: "power2.out" }, B.hub + 0.9);
+    document.querySelectorAll(".as-tool").forEach((el, i) => {
+      tl.to(document.querySelectorAll("#as-lines line")[i], { attr: { "stroke-dashoffset": 0 }, duration: 0.5, ease: "power2.out" }, B.tools + i * 0.45);
+      tl.fromTo(el, { opacity: 0, scale: 0.6, x: (hub.x - centre(el).x) * 0.5, y: (hub.y - centre(el).y) * 0.5 },
+        { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.7, ease: "expo.out" }, B.tools + i * 0.45 + 0.15);
+    });
+    tl.to(["#as-hub", ".as-tool", "#as-asst", "#as-lines"], { y: -60, duration: 0.6, ease: "power2.inOut" }, B.rule - 0.3);
+    blurIn("#as-rule", B.rule);
+
+    // Everything settles back to the ground for the next question.
+    tl.to(["#as-hub", ".as-tool", "#as-asst", "#as-lines", "#as-rule"], { opacity: 0, filter: "blur(12px)", duration: 0.45, ease: "power3.in" }, B.out);
+    window.__timelines["assistants"] = tl;
+  </script>
+</template>

@@ -111,22 +111,22 @@ Atlassian Forge (UI Kit, Custom UI, Forge key-value store, Rovo agent and action
 
 ## The video
 
-**Captioned cut, 4:45:** `video/demo/` (HyperFrames, one HTML file, no voice, no music), rendered to `video/try-both-demo.mp4`. The Codegeist 2026 rules say the video "should be less than five (5) minutes", and judges need not watch past five, so it stays under. A chapter timeline runs along the top the whole time: each chapter fills as it plays, the current one is lit, and an orange dot moves along it.
+**Animated cut, about 4:30:** `video/demo/index.html` (HyperFrames, one HTML file), rendered to `video/try-both-demo.mp4`. The Codegeist 2026 rules ask for under five minutes, and judges need not watch past five, so it stays under. A slim chapter index runs along the top: each chapter fills as it plays and the current one is lit.
 
-It follows the usual demo arc: a hook that makes the problem felt, then the problem, the product, one complete run through it, a turn, proof, and a close. Twelve real pictures of the live app (the ten below, plus the "How many" choice and the sample at day 14, taken the same night on a brand-new site). The sample is labelled on every scene that shows it; captions repeat no result number of the sample.
+It follows the usual demo arc: a hook that makes the problem felt, the problem, the product, one complete run, a turn, proof, and a close. Everything on screen is the real app: pictures from the live Jira site, and the sample page captured frame by frame from the app's own code, so the turn really plays. The sample is labelled on every scene that shows it.
 
-| Chapter | Time | What is on screen |
-|---|---|---|
-| 1 The question | 0:00 | "Is AI making your team faster? Can you show it?" Atlassian's survey: 89% of executives say faster, 6% are sure of a return. "The time saved is easy to feel. The time spent fixing is easy to miss." The name |
-| 2 The problem | 0:30 | The stick: making, then the next person's fixing; nobody adds the two. Hand-picked tries prove nothing; a fair lot decides |
-| 3 Try Both | 0:58 | The page in a Jira space; planning a test (two ways of using Rovo); how many pieces, with how often a real difference would show |
-| 4 One piece of work | 1:30 | Time asked first; the draw; only the maker sees the way; hand-over and the next person's one question; every piece is one stick (an illustration, said on screen) |
-| 5 The turn | 2:25 | Sample team: day 9 letting Rovo draft looks quicker, day 14 is too close to call, day 21 the answer turns round; the two lanes show why |
-| 6 Assistants | 3:20 | The Rovo agent asks to confirm the time, draws, then follows the lot; the same five tools through Atlassian MCP |
-| 7 Trust | 4:00 | About 93 in 100 on 8,000 made-up teams; METR's own result; built on Forge, no outside servers, who is asking comes from Jira, 317 automatic tests |
-| 8 Try it | 4:28 | "Stop guessing. Try both." Install from the link below and start with the sample team |
+| Chapter | What moves on screen |
+|---|---|
+| 1 The question | The question builds word by word; Atlassian's survey: 89% and 6% count up, the gap fills with stripes and floods the screen |
+| 2 The problem | A brief writes itself; the making bar stops, the fixing bar keeps growing; "what we count" against "what it really costs"; gut-feeling chips fall away |
+| 3 Try Both | The name lands; the real Jira page, a cursor clicks "Plan a test", the form scrolls; "How many" with its option circled |
+| 4 One piece of work | The panel: time first, the draw (a rolling lot), only the maker sees the way, the hand-over, the next person's question; every brief becomes one stick |
+| 5 The turn | The sample plays from day 9 to day 21: looks quicker, too close to call, turned round; the striped tails are circled |
+| 6 Assistants | The Rovo agent asks to confirm, then asks for the outline; Try Both, Atlassian MCP and an outside assistant connect with the five tools |
+| 7 Trust | 8,000 made-up teams; about 93 in 100; METR's own result; Forge, no outside servers, 317 automatic tests |
+| 8 Try it | "Stop guessing. Try both." and the install line |
 
-The owner may record a voice over it. Before uploading: watch it once through, and check no other company's logos or personal details are in the pictures.
+**Voice:** the owner records `video/SCRIPT.md` as eight files; `video/demo/retime.py` fits each chapter to its recording and builds the voice track, `mux.sh` joins it to the render.
 
 ## Guide for judges
 

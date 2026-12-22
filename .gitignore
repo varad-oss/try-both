@@ -12,3 +12,5 @@ video/demo/.thumbnails/
 video/demo/renders/
 video/.*hf-transaction*
 video/work-*/
+video/demo/test-results/
+video/voice/

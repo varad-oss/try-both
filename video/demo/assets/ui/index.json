@@ -1,0 +1,962 @@
+{
+ "sample-day-9": {
+  "sentence": "Leaning to “Rovo drafts, we fix it”, about 3 in 4 sure.",
+  "day": "Day 9. 17 of 40 briefs finished.",
+  "boxes": {
+   "sentence": {
+    "x": 0,
+    "y": 444,
+    "w": 1640,
+    "h": 71.65625
+   },
+   "lane1": {
+    "x": 0,
+    "y": 721.65625,
+    "w": 1872,
+    "h": 306
+   },
+   "lane2": {
+    "x": 0,
+    "y": 1027.65625,
+    "w": 1872,
+    "h": 332
+   },
+   "play": {
+    "x": 50,
+    "y": 150,
+    "w": 368.25,
+    "h": 68
+   }
+  }
+ },
+ "play-00": {
+  "sentence": "Leaning to “Rovo drafts, we fix it”, about 3 in 4 sure.",
+  "day": "Day 9. 17 of 40 briefs finished.",
+  "boxes": {
+   "sentence": {
+    "x": 0,
+    "y": 444,
+    "w": 1640,
+    "h": 71.65625
+   },
+   "lane1": {
+    "x": 0,
+    "y": 721.65625,
+    "w": 1872,
+    "h": 306
+   },
+   "lane2": {
+    "x": 0,
+    "y": 1027.65625,
+    "w": 1872,
+    "h": 332
+   },
+   "play": {
+    "x": 50,
+    "y": 150,
+    "w": 368.25,
+    "h": 68
+   }
+  }
+ },
+ "play-01": {
+  "sentence": "Leaning to “Rovo drafts, we fix it”, about 3 in 4 sure.",
+  "day": "Day 9. 17 of 40 briefs finished.",
+  "boxes": {
+   "sentence": {
+    "x": 0,
+    "y": 444,
+    "w": 1640,
+    "h": 71.65625
+   },
+   "lane1": {
+    "x": 0,
+    "y": 721.65625,
+    "w": 1872,
+    "h": 306
+   },
+   "lane2": {
+    "x": 0,
+    "y": 1027.65625,
+    "w": 1872,
+    "h": 332
+   },
+   "play": {
+    "x": 50,
+    "y": 150,
+    "w": 131.96875,
+    "h": 68
+   }
+  }
+ },
+ "play-02": {
+  "sentence": "Too close to call so far.",
+  "day": "Day 9. 18 of 40 briefs finished.",
+  "boxes": {
+   "sentence": {
+    "x": 0,
+    "y": 444,
+    "w": 1640,
+    "h": 71.65625
+   },
+   "lane1": {
+    "x": 0,
+    "y": 679.65625,
+    "w": 1872,
+    "h": 328
+   },
+   "lane2": {
+    "x": 0,
+    "y": 1007.65625,
+    "w": 1872,
+    "h": 332
+   },
+   "play": {
+    "x": 50,
+    "y": 150,
+    "w": 131.96875,
+    "h": 68
+   }
+  }
+ },
+ "play-03": {
+  "sentence": "Too close to call so far.",
+  "day": "Day 9. 19 of 40 briefs finished.",
+  "boxes": {
+   "sentence": {
+    "x": 0,
+    "y": 444,
+    "w": 1640,
+    "h": 71.65625
+   },
+   "lane1": {
+    "x": 0,
+    "y": 679.65625,
+    "w": 1872,
+    "h": 350
+   },
+   "lane2": {
+    "x": 0,
+    "y": 1029.65625,
+    "w": 1872,
+    "h": 332
+   },
+   "play": {
+    "x": 50,
+    "y": 150,
+    "w": 131.96875,
+    "h": 68
+   }
+  }
+ },
+ "play-04": {
+  "sentence": "Too close to call so far.",
+  "day": "Day 9. 19 of 40 briefs finished.",
+  "boxes": {
+   "sentence": {
+    "x": 0,
+    "y": 444,
+    "w": 1640,
+    "h": 71.65625
+   },
+   "lane1": {
+    "x": 0,
+    "y": 679.65625,
+    "w": 1872,
+    "h": 350
+   },
+   "lane2": {
+    "x": 0,
+    "y": 1029.65625,
+    "w": 1872,
+    "h": 332
+   },
+   "play": {
+    "x": 50,
+    "y": 150,
+    "w": 131.96875,
+    "h": 68
+   }
+  }
+ },
+ "play-05": {
+  "sentence": "Too close to call so far.",
+  "day": "Day 10. 20 of 40 briefs finished.",
+  "boxes": {
+   "sentence": {
+    "x": 0,
+    "y": 444,
+    "w": 1640,
+    "h": 71.65625
+   },
+   "lane1": {
+    "x": 0,
+    "y": 679.65625,
+    "w": 1872,
+    "h": 350
+   },
+   "lane2": {
+    "x": 0,
+    "y": 1029.65625,
+    "w": 1872,
+    "h": 350
+   },
+   "play": {
+    "x": 50,
+    "y": 150,
+    "w": 131.96875,
+    "h": 68
+   }
+  }
+ },
+ "play-06": {
+  "sentence": "Too close to call so far.",
+  "day": "Day 10. 21 of 40 briefs finished.",
+  "boxes": {
+   "sentence": {
+    "x": 0,
+    "y": 444,
+    "w": 1640,
+    "h": 71.65625
+   },
+   "lane1": {
+    "x": 0,
+    "y": 679.65625,
+    "w": 1872,
+    "h": 350
+   },
+   "lane2": {
+    "x": 0,
+    "y": 1029.65625,
+    "w": 1872,
+    "h": 372
+   },
+   "play": {
+    "x": 50,
+    "y": 150,
+    "w": 131.96875,
+    "h": 68
+   }
+  }
+ },
+ "play-07": {
+  "sentence": "Too close to call so far.",
+  "day": "Day 11. 22 of 40 briefs finished.",
+  "boxes": {
+   "sentence": {
+    "x": 0,
+    "y": 444,
+    "w": 1640,
+    "h": 71.65625
+   },
+   "lane1": {
+    "x": 0,
+    "y": 679.65625,
+    "w": 1872,
+    "h": 350
+   },
+   "lane2": {
+    "x": 0,
+    "y": 1029.65625,
+    "w": 1872,
+    "h": 394
+   },
+   "play": {
+    "x": 50,
+    "y": 150,
+    "w": 131.96875,
+    "h": 68
+   }
+  }
+ },
+ "play-08": {
+  "sentence": "Too close to call so far.",
+  "day": "Day 11. 23 of 40 briefs finished.",
+  "boxes": {
+   "sentence": {
+    "x": 0,
+    "y": 444,
+    "w": 1640,
+    "h": 71.65625
+   },
+   "lane1": {
+    "x": 0,
+    "y": 679.65625,
+    "w": 1872,
+    "h": 372
+   },
+   "lane2": {
+    "x": 0,
+    "y": 1051.65625,
+    "w": 1872,
+    "h": 394
+   },
+   "play": {
+    "x": 50,
+    "y": 150,
+    "w": 131.96875,
+    "h": 68
+   }
+  }
+ },
+ "play-09": {
+  "sentence": "Too close to call so far.",
+  "day": "Day 11. 24 of 40 briefs finished.",
+  "boxes": {
+   "sentence": {
+    "x": 0,
+    "y": 444,
+    "w": 1640,
+    "h": 71.65625
+   },
+   "lane1": {
+    "x": 0,
+    "y": 679.65625,
+    "w": 1872,
+    "h": 394
+   },
+   "lane2": {
+    "x": 0,
+    "y": 1073.65625,
+    "w": 1872,
+    "h": 394
+   },
+   "play": {
+    "x": 50,
+    "y": 150,
+    "w": 131.96875,
+    "h": 68
+   }
+  }
+ },
+ "play-10": {
+  "sentence": "Too close to call so far.",
+  "day": "Day 11. 24 of 40 briefs finished.",
+  "boxes": {
+   "sentence": {
+    "x": 0,
+    "y": 444,
+    "w": 1640,
+    "h": 71.65625
+   },
+   "lane1": {
+    "x": 0,
+    "y": 679.65625,
+    "w": 1872,
+    "h": 394
+   },
+   "lane2": {
+    "x": 0,
+    "y": 1073.65625,
+    "w": 1872,
+    "h": 394
+   },
+   "play": {
+    "x": 50,
+    "y": 150,
+    "w": 131.96875,
+    "h": 68
+   }
+  }
+ },
+ "play-11": {
+  "sentence": "Too close to call so far.",
+  "day": "Day 14. 25 of 40 briefs finished.",
+  "boxes": {
+   "sentence": {
+    "x": 0,
+    "y": 444,
+    "w": 1640,
+    "h": 71.65625
+   },
+   "lane1": {
+    "x": 0,
+    "y": 679.65625,
+    "w": 1872,
+    "h": 394
+   },
+   "lane2": {
+    "x": 0,
+    "y": 1073.65625,
+    "w": 1872,
+    "h": 416
+   },
+   "play": {
+    "x": 50,
+    "y": 150,
+    "w": 131.96875,
+    "h": 68
+   }
+  }
+ },
+ "play-12": {
+  "sentence": "Too close to call so far.",
+  "day": "Day 15. 26 of 40 briefs finished.",
+  "boxes": {
+   "sentence": {
+    "x": 0,
+    "y": 444,
+    "w": 1640,
+    "h": 71.65625
+   },
+   "lane1": {
+    "x": 0,
+    "y": 679.65625,
+    "w": 1872,
+    "h": 416
+   },
+   "lane2": {
+    "x": 0,
+    "y": 1095.65625,
+    "w": 1872,
+    "h": 416
+   },
+   "play": {
+    "x": 50,
+    "y": 150,
+    "w": 131.96875,
+    "h": 68
+   }
+  }
+ },
+ "play-13": {
+  "sentence": "Too close to call so far.",
+  "day": "Day 15. 26 of 40 briefs finished.",
+  "boxes": {
+   "sentence": {
+    "x": 0,
+    "y": 444,
+    "w": 1640,
+    "h": 71.65625
+   },
+   "lane1": {
+    "x": 0,
+    "y": 679.65625,
+    "w": 1872,
+    "h": 416
+   },
+   "lane2": {
+    "x": 0,
+    "y": 1095.65625,
+    "w": 1872,
+    "h": 416
+   },
+   "play": {
+    "x": 50,
+    "y": 150,
+    "w": 131.96875,
+    "h": 68
+   }
+  }
+ },
+ "play-14": {
+  "sentence": "Too close to call so far.",
+  "day": "Day 15. 27 of 40 briefs finished.",
+  "boxes": {
+   "sentence": {
+    "x": 0,
+    "y": 444,
+    "w": 1640,
+    "h": 71.65625
+   },
+   "lane1": {
+    "x": 0,
+    "y": 679.65625,
+    "w": 1872,
+    "h": 416
+   },
+   "lane2": {
+    "x": 0,
+    "y": 1095.65625,
+    "w": 1872,
+    "h": 438
+   },
+   "play": {
+    "x": 50,
+    "y": 150,
+    "w": 131.96875,
+    "h": 68
+   }
+  }
+ },
+ "play-15": {
+  "sentence": "Too close to call so far.",
+  "day": "Day 15. 28 of 40 briefs finished.",
+  "boxes": {
+   "sentence": {
+    "x": 0,
+    "y": 444,
+    "w": 1640,
+    "h": 71.65625
+   },
+   "lane1": {
+    "x": 0,
+    "y": 679.65625,
+    "w": 1872,
+    "h": 438
+   },
+   "lane2": {
+    "x": 0,
+    "y": 1117.65625,
+    "w": 1872,
+    "h": 438
+   },
+   "play": {
+    "x": 50,
+    "y": 150,
+    "w": 131.96875,
+    "h": 68
+   }
+  }
+ },
+ "play-16": {
+  "sentence": "Too close to call so far.",
+  "day": "Day 15. 28 of 40 briefs finished.",
+  "boxes": {
+   "sentence": {
+    "x": 0,
+    "y": 444,
+    "w": 1640,
+    "h": 71.65625
+   },
+   "lane1": {
+    "x": 0,
+    "y": 679.65625,
+    "w": 1872,
+    "h": 438
+   },
+   "lane2": {
+    "x": 0,
+    "y": 1117.65625,
+    "w": 1872,
+    "h": 438
+   },
+   "play": {
+    "x": 50,
+    "y": 150,
+    "w": 131.96875,
+    "h": 68
+   }
+  }
+ },
+ "play-17": {
+  "sentence": "Too close to call so far.",
+  "day": "Day 16. 29 of 40 briefs finished.",
+  "boxes": {
+   "sentence": {
+    "x": 0,
+    "y": 444,
+    "w": 1640,
+    "h": 71.65625
+   },
+   "lane1": {
+    "x": 0,
+    "y": 679.65625,
+    "w": 1872,
+    "h": 438
+   },
+   "lane2": {
+    "x": 0,
+    "y": 1117.65625,
+    "w": 1872,
+    "h": 460
+   },
+   "play": {
+    "x": 50,
+    "y": 150,
+    "w": 131.96875,
+    "h": 68
+   }
+  }
+ },
+ "play-18": {
+  "sentence": "Leaning to “We outline, Rovo fills it in”, about 3 in 4 sure.",
+  "day": "Day 16. 30 of 40 briefs finished.",
+  "boxes": {
+   "sentence": {
+    "x": 0,
+    "y": 444,
+    "w": 1640,
+    "h": 71.65625
+   },
+   "lane1": {
+    "x": 0,
+    "y": 721.65625,
+    "w": 1872,
+    "h": 460
+   },
+   "lane2": {
+    "x": 0,
+    "y": 1181.65625,
+    "w": 1872,
+    "h": 460
+   },
+   "play": {
+    "x": 50,
+    "y": 150,
+    "w": 131.96875,
+    "h": 68
+   }
+  }
+ },
+ "play-19": {
+  "sentence": "Leaning to “We outline, Rovo fills it in”, about 3 in 4 sure.",
+  "day": "Day 16. 30 of 40 briefs finished.",
+  "boxes": {
+   "sentence": {
+    "x": 0,
+    "y": 444,
+    "w": 1640,
+    "h": 71.65625
+   },
+   "lane1": {
+    "x": 0,
+    "y": 721.65625,
+    "w": 1872,
+    "h": 460
+   },
+   "lane2": {
+    "x": 0,
+    "y": 1181.65625,
+    "w": 1872,
+    "h": 460
+   },
+   "play": {
+    "x": 50,
+    "y": 150,
+    "w": 131.96875,
+    "h": 68
+   }
+  }
+ },
+ "play-20": {
+  "sentence": "Leaning to “We outline, Rovo fills it in”, about 3 in 4 sure.",
+  "day": "Day 16. 31 of 40 briefs finished.",
+  "boxes": {
+   "sentence": {
+    "x": 0,
+    "y": 444,
+    "w": 1640,
+    "h": 71.65625
+   },
+   "lane1": {
+    "x": 0,
+    "y": 721.65625,
+    "w": 1872,
+    "h": 482
+   },
+   "lane2": {
+    "x": 0,
+    "y": 1203.65625,
+    "w": 1872,
+    "h": 460
+   },
+   "play": {
+    "x": 50,
+    "y": 150,
+    "w": 131.96875,
+    "h": 68
+   }
+  }
+ },
+ "play-21": {
+  "sentence": "Leaning to “We outline, Rovo fills it in”, about 3 in 4 sure.",
+  "day": "Day 16. 32 of 40 briefs finished.",
+  "boxes": {
+   "sentence": {
+    "x": 0,
+    "y": 444,
+    "w": 1640,
+    "h": 71.65625
+   },
+   "lane1": {
+    "x": 0,
+    "y": 721.65625,
+    "w": 1872,
+    "h": 482
+   },
+   "lane2": {
+    "x": 0,
+    "y": 1203.65625,
+    "w": 1872,
+    "h": 482
+   },
+   "play": {
+    "x": 50,
+    "y": 150,
+    "w": 131.96875,
+    "h": 68
+   }
+  }
+ },
+ "play-22": {
+  "sentence": "Leaning to “We outline, Rovo fills it in”, about 3 in 4 sure.",
+  "day": "Day 16. 32 of 40 briefs finished.",
+  "boxes": {
+   "sentence": {
+    "x": 0,
+    "y": 444,
+    "w": 1640,
+    "h": 71.65625
+   },
+   "lane1": {
+    "x": 0,
+    "y": 721.65625,
+    "w": 1872,
+    "h": 482
+   },
+   "lane2": {
+    "x": 0,
+    "y": 1203.65625,
+    "w": 1872,
+    "h": 482
+   },
+   "play": {
+    "x": 50,
+    "y": 150,
+    "w": 131.96875,
+    "h": 68
+   }
+  }
+ },
+ "play-23": {
+  "sentence": "Leaning to “We outline, Rovo fills it in”, about 3 in 4 sure.",
+  "day": "Day 17. 33 of 40 briefs finished.",
+  "boxes": {
+   "sentence": {
+    "x": 0,
+    "y": 444,
+    "w": 1640,
+    "h": 71.65625
+   },
+   "lane1": {
+    "x": 0,
+    "y": 721.65625,
+    "w": 1872,
+    "h": 482
+   },
+   "lane2": {
+    "x": 0,
+    "y": 1203.65625,
+    "w": 1872,
+    "h": 504
+   },
+   "play": {
+    "x": 50,
+    "y": 150,
+    "w": 131.96875,
+    "h": 68
+   }
+  }
+ },
+ "play-24": {
+  "sentence": "Leaning to “We outline, Rovo fills it in”, about 3 in 4 sure.",
+  "day": "Day 17. 33 of 40 briefs finished.",
+  "boxes": {
+   "sentence": {
+    "x": 0,
+    "y": 444,
+    "w": 1640,
+    "h": 71.65625
+   },
+   "lane1": {
+    "x": 0,
+    "y": 721.65625,
+    "w": 1872,
+    "h": 482
+   },
+   "lane2": {
+    "x": 0,
+    "y": 1203.65625,
+    "w": 1872,
+    "h": 504
+   },
+   "play": {
+    "x": 50,
+    "y": 150,
+    "w": 131.96875,
+    "h": 68
+   }
+  }
+ },
+ "play-25": {
+  "sentence": "Leaning to “We outline, Rovo fills it in”, about 3 in 4 sure.",
+  "day": "Day 18. 34 of 40 briefs finished.",
+  "boxes": {
+   "sentence": {
+    "x": 0,
+    "y": 444,
+    "w": 1640,
+    "h": 71.65625
+   },
+   "lane1": {
+    "x": 0,
+    "y": 721.65625,
+    "w": 1872,
+    "h": 504
+   },
+   "lane2": {
+    "x": 0,
+    "y": 1225.65625,
+    "w": 1872,
+    "h": 504
+   },
+   "play": {
+    "x": 50,
+    "y": 150,
+    "w": 131.96875,
+    "h": 68
+   }
+  }
+ },
+ "play-26": {
+  "sentence": "“We outline, Rovo fills it in” is probably quicker for the team, about 8 in 10 sure.",
+  "day": "Day 18. 35 of 40 briefs finished.",
+  "boxes": {
+   "sentence": {
+    "x": 0,
+    "y": 444,
+    "w": 1640,
+    "h": 143.3125
+   },
+   "lane1": {
+    "x": 0,
+    "y": 793.3125,
+    "w": 1872,
+    "h": 526
+   },
+   "lane2": {
+    "x": 0,
+    "y": 1319.3125,
+    "w": 1872,
+    "h": 504
+   },
+   "play": {
+    "x": 50,
+    "y": 150,
+    "w": 131.96875,
+    "h": 68
+   }
+  }
+ },
+ "play-27": {
+  "sentence": "“We outline, Rovo fills it in” is probably quicker for the team, about 8 in 10 sure.",
+  "day": "Day 18. 36 of 40 briefs finished.",
+  "boxes": {
+   "sentence": {
+    "x": 0,
+    "y": 444,
+    "w": 1640,
+    "h": 143.3125
+   },
+   "lane1": {
+    "x": 0,
+    "y": 793.3125,
+    "w": 1872,
+    "h": 526
+   },
+   "lane2": {
+    "x": 0,
+    "y": 1319.3125,
+    "w": 1872,
+    "h": 526
+   },
+   "play": {
+    "x": 50,
+    "y": 150,
+    "w": 131.96875,
+    "h": 68
+   }
+  }
+ },
+ "play-28": {
+  "sentence": "“We outline, Rovo fills it in” is probably quicker for the team, about 8 in 10 sure.",
+  "day": "Day 21. 37 of 40 briefs finished.",
+  "boxes": {
+   "sentence": {
+    "x": 0,
+    "y": 444,
+    "w": 1640,
+    "h": 143.3125
+   },
+   "lane1": {
+    "x": 0,
+    "y": 793.3125,
+    "w": 1872,
+    "h": 548
+   },
+   "lane2": {
+    "x": 0,
+    "y": 1341.3125,
+    "w": 1872,
+    "h": 526
+   },
+   "play": {
+    "x": 50,
+    "y": 150,
+    "w": 131.96875,
+    "h": 68
+   }
+  }
+ },
+ "play-29": {
+  "sentence": "“We outline, Rovo fills it in” is probably quicker for the team, about 8 in 10 sure.",
+  "day": "Day 21. 38 of 40 briefs finished.",
+  "boxes": {
+   "sentence": {
+    "x": 0,
+    "y": 444,
+    "w": 1640,
+    "h": 143.3125
+   },
+   "lane1": {
+    "x": 0,
+    "y": 793.3125,
+    "w": 1872,
+    "h": 548
+   },
+   "lane2": {
+    "x": 0,
+    "y": 1341.3125,
+    "w": 1872,
+    "h": 548
+   },
+   "play": {
+    "x": 50,
+    "y": 150,
+    "w": 131.96875,
+    "h": 68
+   }
+  }
+ },
+ "sample-day-21": {
+  "sentence": "“We outline, Rovo fills it in” is probably quicker for the team, about 9 in 10 sure.",
+  "day": "Day 21. 39 of 40 briefs finished.",
+  "boxes": {
+   "sentence": {
+    "x": 0,
+    "y": 444,
+    "w": 1640,
+    "h": 143.3125
+   },
+   "lane1": {
+    "x": 0,
+    "y": 793.3125,
+    "w": 1872,
+    "h": 548
+   },
+   "lane2": {
+    "x": 0,
+    "y": 1341.3125,
+    "w": 1872,
+    "h": 570
+   },
+   "play": {
+    "x": 50,
+    "y": 150,
+    "w": 186.34375,
+    "h": 68
+   }
+  }
+ }
+}

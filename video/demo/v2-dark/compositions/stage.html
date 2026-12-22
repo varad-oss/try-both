@@ -1,0 +1,29 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #14161b; overflow: hidden; }
+    #stage-key {
+      position: absolute; left: -400px; top: -500px; width: 2400px; height: 1800px;
+      background: radial-gradient(closest-side, rgba(52, 57, 70, 0.55), rgba(20, 22, 27, 0) 70%);
+    }
+    #stage-grain {
+      position: absolute; inset: 0; opacity: 0.05; mix-blend-mode: screen;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>");
+    }
+    #stage-vignette {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.42) 100%);
+    }
+  </style>
+  <div id="root" data-composition-id="stage" data-width="1920" data-height="1080">
+    <div id="stage-key"></div>
+    <div id="stage-grain"></div>
+    <div id="stage-vignette"></div>
+  </div>
+  <script>
+    // The key light drifts slowly across the whole film: the room is alive, nothing on it floats.
+    const tl = gsap.timeline({ paused: true });
+    { const set0 = tl.set.bind(tl); tl.set = (t, v, at) => { if (at === 0) gsap.set(t, v); return set0(t, v, at); }; }
+    tl.fromTo("#stage-key", { x: -120, y: 0 }, { x: 420, y: 120, duration: 270, ease: "none" }, 0);
+    window.__timelines["stage"] = tl;
+  </script>
+</template>

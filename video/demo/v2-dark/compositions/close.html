@@ -1,0 +1,46 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; color: #f2f0ea; font-family: Inter, sans-serif; overflow: hidden; }
+    #cl-a { position: absolute; left: 0; width: 1920px; top: 420px; text-align: center; font-size: 110px; font-weight: 900; letter-spacing: -0.04em; }
+    #cl-a .w { display: inline-block; margin: 0 0.12em; }
+    .cl-bar { position: absolute; height: 60px; border-radius: 10px; }
+    #cl-m { left: 460px; top: 380px; width: 1000px; background: #5b8bd6; }
+    #cl-f { left: 460px; top: 640px; width: 1000px; border: 3px solid #ef6a2c; background: repeating-linear-gradient(135deg, #ef6a2c 0 10px, rgba(239, 106, 44, 0) 10px 24px); }
+    #cl-name { position: absolute; left: 0; width: 1920px; top: 300px; text-align: center; font-size: 180px; font-weight: 900; letter-spacing: -0.045em; line-height: 1; }
+    #cl-line { position: absolute; left: 0; width: 1920px; top: 650px; text-align: center; font-size: 44px; font-weight: 700; }
+    #cl-link { position: absolute; left: 0; width: 1920px; top: 730px; text-align: center; font-size: 36px; color: #8b8f99; }
+  </style>
+  <div id="root" data-composition-id="close" data-width="1920" data-height="1080">
+    <div id="cl-a">So stop guessing.</div>
+    <div id="cl-m" class="cl-bar"></div>
+    <div id="cl-f" class="cl-bar"></div>
+    <div id="cl-name">Try Both</div>
+    <div id="cl-line">Start with the sample team. It takes a minute.</div>
+    <div id="cl-link">Install link in the description.</div>
+  </div>
+  <script>
+    const B = { a: 0.3, aOut: 2.6, bars: 2.8, join: 4.4, name: 5.2, line: 7.2, link: 8.4 };
+    const tl = gsap.timeline({ paused: true });
+    { const set0 = tl.set.bind(tl); tl.set = (t, v, at) => { if (at === 0) gsap.set(t, v); return set0(t, v, at); }; }
+    const a = document.querySelector("#cl-a");
+    a.innerHTML = a.textContent.split(" ").map((w) => `<span class="w">${w}</span>`).join("");
+
+    tl.set(["#cl-name", "#cl-line", "#cl-link"], { opacity: 0 }, 0);
+    tl.set(["#cl-m", "#cl-f"], { scaleX: 0 }, 0);
+    tl.fromTo("#cl-a .w", { opacity: 0, filter: "blur(8px)", y: 24 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.3, stagger: 0.09, ease: "power2.out" }, B.a);
+    tl.to("#cl-a", { opacity: 0, filter: "blur(12px)", scale: 0.94, duration: 0.3, ease: "power2.in" }, B.aOut);
+
+    // The two ways run side by side, then join into one stick under the name.
+    tl.fromTo("#cl-m", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 1.0, ease: "expo.out" }, B.bars);
+    tl.fromTo("#cl-f", { scaleX: 0, transformOrigin: "100% 50%" }, { scaleX: 1, duration: 1.0, ease: "expo.out" }, B.bars + 0.2);
+    tl.to("#cl-m", { x: 0, y: 140, scaleX: 0.25, transformOrigin: "0% 50%", borderRadius: "10px 0 0 10px", duration: 0.8, ease: "power2.inOut" }, B.join);
+    tl.to("#cl-f", { x: 0, y: -120, scaleX: 0.75, transformOrigin: "100% 50%", borderRadius: "0 10px 10px 0", duration: 0.8, ease: "power2.inOut" }, B.join);
+    tl.fromTo("#cl-name", { opacity: 0, y: -30, filter: "blur(12px)" }, { opacity: 1, y: -60, filter: "blur(0px)", duration: 0.7, ease: "expo.out" }, B.name);
+    tl.fromTo("#cl-line", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power2.out" }, B.line);
+    tl.fromTo("#cl-link", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power2.out" }, B.link);
+    // A slow drift so the last frame is still moving.
+    tl.to("#cl-name", { scale: 1.03, duration: 6, ease: "none" }, B.name + 0.7);
+    tl.to(["#cl-m", "#cl-f"], { y: "+=10", duration: 6, ease: "none" }, B.join + 0.8);
+    window.__timelines["close"] = tl;
+  </script>
+</template>

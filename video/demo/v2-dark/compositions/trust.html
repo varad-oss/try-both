@@ -1,0 +1,89 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; color: #f2f0ea; font-family: Inter, sans-serif; overflow: hidden; }
+    #tr-q { position: absolute; left: 0; width: 1920px; top: 440px; text-align: center; font-size: 96px; font-weight: 900; letter-spacing: -0.035em; }
+    #tr-q .w { display: inline-block; margin: 0 0.12em; }
+
+    #tr-field { position: absolute; left: 160px; top: 190px; width: 760px; height: 760px; }
+    .tr-d { position: absolute; width: 56px; height: 56px; border-radius: 10px; background: #5b8bd6; }
+    .tr-d.no { background: #14161b repeating-linear-gradient(135deg, #ef6a2c 0 6px, rgba(239, 106, 44, 0) 6px 14px); border: 2px solid #ef6a2c; }
+    #tr-teams { position: absolute; left: 1020px; top: 200px; font-size: 40px; color: #8b8f99; }
+    #tr-teams b { display: block; font-size: 120px; color: #f2f0ea; font-weight: 900; letter-spacing: -0.04em; line-height: 1; }
+    #tr-says { position: absolute; left: 1020px; top: 470px; width: 800px; font-size: 44px; line-height: 1.25; font-weight: 700; }
+    #tr-says em { font-style: normal; color: #8fb3ea; }
+    #tr-93 { position: absolute; left: 1020px; top: 640px; font-size: 40px; color: #8b8f99; }
+    #tr-93 b { display: block; font-size: 150px; color: #f2f0ea; font-weight: 900; letter-spacing: -0.04em; line-height: 1; }
+
+    #tr-metr { position: absolute; left: 160px; top: 300px; width: 1600px; }
+    #tr-metr h3 { font-size: 48px; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 50px; }
+    #tr-metr h3 small { font-size: 32px; font-weight: 400; color: #8b8f99; letter-spacing: 0; margin-left: 18px; }
+    .tr-row { display: flex; align-items: center; gap: 40px; margin-bottom: 36px; font-size: 36px; }
+    .tr-row span { width: 460px; color: #c9c6bf; }
+    .tr-bar { height: 70px; border-radius: 10px; transform-origin: 0 50%; }
+    .tr-row b { font-size: 56px; font-weight: 900; }
+
+    #tr-forge { position: absolute; left: 0; width: 1920px; top: 400px; text-align: center; }
+    #tr-forge .badge { display: inline-flex; align-items: center; gap: 26px; padding: 30px 56px; border-radius: 22px; background: #22252d; border: 3px solid #3a3e48; font-size: 56px; font-weight: 900; }
+    #tr-forge .badge i { width: 64px; height: 64px; border-radius: 14px; background: #1868db; display: block; }
+    #tr-forge p { margin-top: 40px; font-size: 40px; color: #c9c6bf; }
+  </style>
+  <div id="root" data-composition-id="trust" data-width="1920" data-height="1080">
+    <div id="tr-q">Why trust that sentence?</div>
+
+    <div id="tr-field"></div>
+    <div id="tr-teams"><b id="tr-n">0</b>made-up teams, run through the engine</div>
+    <div id="tr-says">When it says <em>about 9 in 10 sure</em>,</div>
+    <div id="tr-93"><b>93 in 100</b>it was right</div>
+
+    <div id="tr-metr">
+      <h3>METR’s study of real developers<small>246 real tasks</small></h3>
+      <div class="tr-row"><span>METR published</span><div id="tr-b1" class="tr-bar" style="width: 760px; background: #8b8f99"></div><b>+19%</b></div>
+      <div class="tr-row"><span>Through this engine</span><div id="tr-b2" class="tr-bar" style="width: 760px; background: #5b8bd6"></div><b>+19%</b></div>
+    </div>
+
+    <div id="tr-forge"><div class="badge"><i></i>Runs on Forge</div><p>Inside Atlassian. No outside servers.</p></div>
+  </div>
+  <script>
+    const B = { q: 0.3, qOut: 2.8, field: 3.2, says: 7.4, n93: 9.0, metr: 15.0, b2: 17.4, forge: 22.6, out: 29.3 };
+    const tl = gsap.timeline({ paused: true });
+    { const set0 = tl.set.bind(tl); tl.set = (t, v, at) => { if (at === 0) gsap.set(t, v); return set0(t, v, at); }; }
+    const blurIn = (t, at, d = 0.28) => tl.fromTo(t, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: d, ease: "power2.out" }, at);
+    const blurOut = (t, at) => tl.to(t, { opacity: 0, filter: "blur(10px)", duration: 0.22, ease: "power2.in" }, at);
+
+    // A field of 100 tests that said "about 9 in 10". Seven were wrong; their places are fixed, not drawn.
+    const wrong = new Set([7, 23, 38, 51, 66, 84, 95]);
+    const field = document.querySelector("#tr-field");
+    field.innerHTML = Array.from({ length: 100 }, (_, i) =>
+      `<div class="tr-d${wrong.has(i) ? " no" : ""}" style="left:${(i % 10) * 76}px;top:${Math.floor(i / 10) * 76}px"></div>`).join("");
+    const q = document.querySelector("#tr-q");
+    q.innerHTML = q.textContent.split(" ").map((w) => `<span class="w">${w}</span>`).join("");
+
+    tl.set(["#tr-teams", "#tr-says", "#tr-93", "#tr-metr", "#tr-forge", ".tr-d"], { opacity: 0 }, 0);
+    tl.fromTo("#tr-q .w", { opacity: 0, filter: "blur(8px)", y: 20 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.3, stagger: 0.08, ease: "power2.out" }, B.q);
+    tl.to("#tr-q", { opacity: 0, scale: 0.94, filter: "blur(12px)", duration: 0.3, ease: "power2.in" }, B.qOut);
+
+    // Eight thousand teams.
+    blurIn("#tr-teams", B.field);
+    const n = { v: 0 };
+    tl.to(n, { v: 8000, duration: 2.2, ease: "power2.out", onUpdate: () => { document.querySelector("#tr-n").textContent = Math.round(n.v).toLocaleString("en-GB"); } }, B.field);
+    tl.fromTo(".tr-d", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out", stagger: { each: 0.018, grid: [10, 10], from: "start" } }, B.field + 0.2);
+    blurIn("#tr-says", B.says);
+    tl.to(".tr-d:not(.no)", { opacity: 0.35, duration: 0.4 }, B.n93 - 0.6);
+    tl.to(".tr-d:not(.no)", { opacity: 1, duration: 0.6, stagger: { each: 0.008, from: "start" } }, B.n93);
+    tl.fromTo("#tr-93", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, B.n93 + 0.4);
+
+    // Real developers: the same answer METR published.
+    tl.to(["#tr-field", "#tr-teams", "#tr-says", "#tr-93"], { opacity: 0, x: -120, filter: "blur(12px)", duration: 0.4, ease: "power3.in" }, B.metr - 0.5);
+    tl.set("#tr-metr", { opacity: 1 }, B.metr);
+    blurIn("#tr-metr h3", B.metr);
+    tl.fromTo("#tr-metr .tr-row", { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 1.6 }, B.metr + 0.6);
+    tl.fromTo("#tr-b1", { scaleX: 0 }, { scaleX: 1, duration: 1.2, ease: "expo.out" }, B.metr + 0.7);
+    tl.fromTo("#tr-b2", { scaleX: 0 }, { scaleX: 1, duration: 1.2, ease: "expo.out" }, B.b2);
+
+    // Runs on Forge.
+    tl.to("#tr-metr", { opacity: 0, x: -120, filter: "blur(12px)", duration: 0.4, ease: "power3.in" }, B.forge - 0.5);
+    tl.fromTo("#tr-forge", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.7, ease: "expo.out" }, B.forge);
+    tl.to("#tr-forge", { opacity: 0, filter: "blur(12px)", duration: 0.4, ease: "power3.in" }, B.out);
+    window.__timelines["trust"] = tl;
+  </script>
+</template>

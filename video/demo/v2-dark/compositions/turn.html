@@ -1,0 +1,121 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; color: #f2f0ea; font-family: Inter, sans-serif; overflow: hidden; }
+    #tn-tag { position: absolute; left: 120px; top: 62px; padding: 14px 26px; border-radius: 10px; background: #f2f0ea; color: #14161b; font-size: 32px; font-weight: 800; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45); }
+    #tn-tag span { font-weight: 400; }
+    .win { position: absolute; background: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6), 0 2px 8px rgba(0, 0, 0, 0.45); }
+    #tn-win { left: 110px; top: 170px; width: 1340px; height: 850px; }
+    #tn-cam { position: absolute; left: 28px; top: 28px; width: 1284px; height: 1400px; transform-origin: 0 0; }
+    .tn-f { position: absolute; left: 0; top: 0; width: 1284px; }
+    #tn-ring { position: absolute; left: -10px; top: 536px; width: 1300px; height: 392px; border: 6px solid #ef6a2c; border-radius: 14px; }
+    .tn-cap { position: absolute; left: 1500px; top: 260px; width: 380px; font-size: 52px; font-weight: 900; letter-spacing: -0.025em; line-height: 1.1; }
+    .tn-cap em { font-style: normal; color: #ef6a2c; }
+    .tn-cap small { display: block; font-size: 32px; font-weight: 400; color: #8b8f99; letter-spacing: 0; margin-top: 16px; line-height: 1.35; }
+    #tn-cursor { position: absolute; left: 0; top: 0; width: 46px; height: 64px; }
+  </style>
+  <div id="root" data-composition-id="turn" data-width="1920" data-height="1080">
+    <div id="tn-tag">Sample team. <span>The numbers are made up.</span></div>
+    <div id="tn-win" class="win">
+      <div id="tn-cam">
+          <img class="tn-f" id="tn-sample-day-9" src="assets/ui/sample-day-9.png" alt="" />
+          <img class="tn-f" id="tn-play-00" src="assets/ui/play-00.png" alt="" />
+          <img class="tn-f" id="tn-play-01" src="assets/ui/play-01.png" alt="" />
+          <img class="tn-f" id="tn-play-02" src="assets/ui/play-02.png" alt="" />
+          <img class="tn-f" id="tn-play-03" src="assets/ui/play-03.png" alt="" />
+          <img class="tn-f" id="tn-play-04" src="assets/ui/play-04.png" alt="" />
+          <img class="tn-f" id="tn-play-05" src="assets/ui/play-05.png" alt="" />
+          <img class="tn-f" id="tn-play-06" src="assets/ui/play-06.png" alt="" />
+          <img class="tn-f" id="tn-play-07" src="assets/ui/play-07.png" alt="" />
+          <img class="tn-f" id="tn-play-08" src="assets/ui/play-08.png" alt="" />
+          <img class="tn-f" id="tn-play-09" src="assets/ui/play-09.png" alt="" />
+          <img class="tn-f" id="tn-play-10" src="assets/ui/play-10.png" alt="" />
+          <img class="tn-f" id="tn-play-11" src="assets/ui/play-11.png" alt="" />
+          <img class="tn-f" id="tn-play-12" src="assets/ui/play-12.png" alt="" />
+          <img class="tn-f" id="tn-play-13" src="assets/ui/play-13.png" alt="" />
+          <img class="tn-f" id="tn-play-14" src="assets/ui/play-14.png" alt="" />
+          <img class="tn-f" id="tn-play-15" src="assets/ui/play-15.png" alt="" />
+          <img class="tn-f" id="tn-play-16" src="assets/ui/play-16.png" alt="" />
+          <img class="tn-f" id="tn-play-17" src="assets/ui/play-17.png" alt="" />
+          <img class="tn-f" id="tn-play-18" src="assets/ui/play-18.png" alt="" />
+          <img class="tn-f" id="tn-play-19" src="assets/ui/play-19.png" alt="" />
+          <img class="tn-f" id="tn-play-20" src="assets/ui/play-20.png" alt="" />
+          <img class="tn-f" id="tn-play-21" src="assets/ui/play-21.png" alt="" />
+          <img class="tn-f" id="tn-play-22" src="assets/ui/play-22.png" alt="" />
+          <img class="tn-f" id="tn-play-23" src="assets/ui/play-23.png" alt="" />
+          <img class="tn-f" id="tn-play-24" src="assets/ui/play-24.png" alt="" />
+          <img class="tn-f" id="tn-play-25" src="assets/ui/play-25.png" alt="" />
+          <img class="tn-f" id="tn-play-26" src="assets/ui/play-26.png" alt="" />
+          <img class="tn-f" id="tn-play-27" src="assets/ui/play-27.png" alt="" />
+          <img class="tn-f" id="tn-play-28" src="assets/ui/play-28.png" alt="" />
+          <img class="tn-f" id="tn-play-29" src="assets/ui/play-29.png" alt="" />
+          <img class="tn-f" id="tn-sample-day-21" src="assets/ui/sample-day-21.png" alt="" />
+        <div id="tn-ring"></div>
+      </div>
+    </div>
+    <div id="tn-c1" class="tn-cap">Day 9<small>letting Rovo draft looks quicker. Most teams would stop here.</small></div>
+    <div id="tn-c2" class="tn-cap">Keep counting.<small>a few days later: too close to call</small></div>
+    <div id="tn-c3" class="tn-cap">It turns round.</div>
+    <div id="tn-c4" class="tn-cap">Quick to make. <em>Slow to fix.</em></div>
+    <div id="tn-c5" class="tn-cap">One plain sentence<small>and how sure it is</small></div>
+    <svg id="tn-cursor" viewBox="0 0 46 64"><path d="M3 3 L3 52 L15 41 L23 60 L31 56 L23 38 L40 38 Z" fill="#111" stroke="#fff" stroke-width="3" stroke-linejoin="round" /></svg>
+  </div>
+  <script>
+    const B = { tag: 0.3, win: 1.0, push9: 3.0, c1: 3.4, back: 9.0, cursor: 10.4, play: 12.6, close: 14.0, lanes: 17.6, leanB: 27.2, lanes2: 29.6,
+      prob: 33.8, end: 36.4, endPush: 36.6, slow: 41.6, plain: 46.4, out: 49.2 };
+    const tl = gsap.timeline({ paused: true });
+    { const set0 = tl.set.bind(tl); tl.set = (t, v, at) => { if (at === 0) gsap.set(t, v); return set0(t, v, at); }; }
+    const blurIn = (t, at, d = 0.28) => tl.fromTo(t, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: d, ease: "power2.out" }, at);
+    const blurOut = (t, at) => tl.to(t, { opacity: 0, filter: "blur(10px)", duration: 0.22, ease: "power2.in" }, at);
+    const cam = (x, y, s, at, d = 0.7) => tl.to("#tn-cam", { x, y, scale: s, duration: d, ease: "power2.inOut" }, at);
+    const frames = [...document.querySelectorAll(".tn-f")];
+    const show = (id, at) => { frames.forEach((f) => tl.set(f, { opacity: f.id === `tn-${id}` ? 1 : 0 }, at)); };
+    const play = (from, to, start, end) => { const n = to - from + 1; for (let i = 0; i < n; i++) show(`play-${String(from + i).padStart(2, "0")}`, start + (end - start) * i / n); };
+
+    tl.set([".tn-cap", "#tn-ring"], { opacity: 0 }, 0);
+    tl.set("#tn-cursor", { x: 1960, y: 1120 }, 0);
+    show("sample-day-9", 0);
+
+    // "Sample team. The numbers are made up." lands before any of its numbers, and stays.
+    tl.fromTo("#tn-tag", { opacity: 0, y: -30, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, B.tag);
+    tl.fromTo("#tn-win", { opacity: 0, y: 420, rotationX: 12, transformPerspective: 1800 }, { opacity: 1, y: 0, rotationX: 0, duration: 1.0, ease: "expo.out" }, B.win);
+
+    // Day 9: leaning the wrong way.
+    cam(-10, -150, 1.15, B.push9);
+    blurIn("#tn-c1", B.c1);
+    cam(0, 0, 1, B.back);
+    blurOut("#tn-c1", B.back + 0.2);
+
+    // Play the next two weeks.
+    tl.to("#tn-cursor", { x: 196, y: 318, duration: 1.6, ease: "power2.inOut" }, B.cursor);
+    tl.to("#tn-cursor", { scale: 0.86, duration: 0.08, yoyo: true, repeat: 1, transformOrigin: "10% 10%" }, B.play);
+    tl.to("#tn-cursor", { x: 1700, y: 1120, duration: 0.8, ease: "power3.in" }, B.play + 0.5);
+    play(0, 1, B.play + 0.2, B.close);
+    show("play-02", B.close);
+    cam(-10, -150, 1.15, B.close + 0.1);
+    blurIn("#tn-c2", B.close + 0.3);
+    cam(0, -440, 1, B.lanes);
+    play(3, 17, B.lanes + 0.3, B.leanB);
+    show("play-18", B.leanB);
+    cam(-10, -150, 1.15, B.leanB - 0.3);
+    blurOut("#tn-c2", B.leanB - 0.3);
+    cam(0, -440, 1, B.lanes2);
+    play(19, 25, B.lanes2 + 0.2, B.prob);
+    play(26, 29, B.prob, B.end);
+    show("sample-day-21", B.end);
+
+    // By the end, the answer has turned round.
+    cam(-10, -150, 1.15, B.endPush);
+    blurIn("#tn-c3", B.endPush + 0.4);
+    blurOut("#tn-c3", B.slow - 0.3);
+    cam(0, -500, 1, B.slow);
+    tl.fromTo("#tn-ring", { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }, B.slow + 0.7);
+    blurIn("#tn-c4", B.slow + 0.8);
+    blurOut(["#tn-c4", "#tn-ring"], B.plain - 0.3);
+    cam(-10, -150, 1.15, B.plain);
+    blurIn("#tn-c5", B.plain + 0.4);
+
+    // Whip out to the assistants.
+    tl.to(["#tn-win", "#tn-c5", "#tn-tag"], { x: -2200, filter: "blur(16px)", duration: 0.45, ease: "power3.in" }, B.out);
+    window.__timelines["turn"] = tl;
+  </script>
+</template>
