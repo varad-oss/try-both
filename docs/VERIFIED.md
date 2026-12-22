@@ -101,4 +101,6 @@ Left on the site: running test "Does a short checklist save the next person fixi
 | Remove, as someone who may not delete | **works.** Varad Test got "Delete TB-33 yourself, or ask someone who may delete work items." TB-33 stayed, unmarked, and its panel showed nothing. The note sat flush on its button; it now has a gap |
 | Remove, as the owner | **works.** Made TB-34, removed the sample: the page went straight back to the list and TB-34 no longer exists. Opening the sample again showed 17 of 40, so nothing of the first try was left |
 
-Cleaned up: TB-33 deleted by hand as Varad Pandare.
+| Counting leaves sample items out | **works, with one caveat.** The new form counted "10 tasks in the last 4 weeks" (8 at gate 3, plus TB-31 and TB-32). With sample item TB-35 made, the count stayed at 10. TB-35 was about 30 s old, so a slow Jira index would show the same; the unit tests hold the JQL itself. Remove then deleted TB-35 |
+
+Cleaned up: TB-33 deleted by hand as Varad Pandare; TB-34 and TB-35 deleted by Remove the sample.
