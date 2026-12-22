@@ -2,9 +2,16 @@
 
 ## Now
 
-Phase 6 on branch `phase6-quality`: task 20 (reduced motion, zoom, timings) and task 21 (raw answers on the site, the security review in `docs/SECURITY.md`, the cost review in `docs/COST.md`) are done, apart from what needs the owner: the usage page, and FSRT, which needs a download. Gate 5 passed on 22 December: phase 5 merged into main, production runs 2.2.0.
+Phase 7: what can be done without the owner is done. Gate 6 passed on 22 December: phase 6 merged into main (fresh review: one real fault fixed, a quiet summary was rebuilt on every read), production runs 2.3.0. The entry is drafted from the record in `docs/ENTRY.md`.
 
-Phases 1 to 5 are merged into main; production runs 2.2.0. The owner asked for steady work to the end without questions, with production deploys after checks: every call made meanwhile is under Decisions. Still with the owner: the MCP tools need an admin switch and a sign-in from an outside assistant.
+**Waiting for the owner, in this order:**
+1. Sign in as Varad Pandare in the developer console and turn sharing on for production (licensing off). That gives the install link.
+2. Install from the link on a site that has never seen the app, in a private window, and time each step (task 23). Then someone who did not build it follows `docs/ENTRY.md`'s guide alone.
+3. The real team of document 08 (task 22), and the by-hand week with a coin. "What we learned" in the entry waits for these.
+4. MCP: a site admin turns the tools on in Atlassian Administration, and someone signs in from an outside assistant (check 6).
+5. The usage page in the developer console (`docs/COST.md`), and FSRT, which needs a download (`docs/SECURITY.md`).
+6. The video, the form, the rules and the trademark search (document 09).
+7. On the site: delete the three test-plan drafts saved by the agent runs (a project admin can), and TB-36 to TB-39 if they are not wanted.
 
 Test site: https://one-atlas-j1w7o.atlassian.net (free demo site, made with `forge site provision` on 21 December 2026, active, expires 21 March 2027).
 Code: https://github.com/varad-oss/try-both (private).
