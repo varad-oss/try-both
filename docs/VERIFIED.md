@@ -181,3 +181,20 @@ A free Jira site made that day by the owner's account (`try-both-clean.atlassian
 | The production log after the run | **works.** `forge logs -e production --since 1d` showed only the agent's one-line tool records (get-way-for-item, start-item) and no error lines |
 | Remove the sample, again | **works.** Removed both sample items, KAN-2 (answered in the panel) and KAN-3 (drawn by the agent); the space's list then showed no work items |
 | Not checked | A private window; someone else following the guide |
+
+## Task 23b: the judges' guide by a brand-new account, 22 December 2026
+
+A new Atlassian account the owner made and signed in (personal email domain), with no site of its own. I followed `docs/ENTRY.md` "Guide for judges" in the browser pane at 1440 by 900. I built the app and wrote the guide, so this checks the steps on a fresh account, not whether a stranger understands them.
+
+| Step | What happened | Time |
+|---|---|---|
+| Make a site | Atlassian's free Jira sign-up, suggested site name kept (`randomgymfreak`), Marketing, default space and statuses, no invites. Jira opened with KAN-1 to KAN-3 as Jira's own examples | about 1.5 min |
+| 1. Install | **Snag:** the install page used the owner's account, which was also signed in, and listed only the owner's sites. After switching account it listed only `randomgymfreak`. Install showed "Installation successful" | about 35 s after Install |
+| 2. Open the page | **Try Both** was in the space's tabs directly (not under More) at this width. Start screen shown, no Allow access asked | under 10 s |
+| 3. Allow access | not asked | |
+| 4. Sample | "Day 9. 17 of 40 briefs finished." with the sample banner; Play the next two weeks reached Day 21 in about 30 s | about 40 s |
+| 5. Work item | Made **KAN-4** (not KAN-1, because of Jira's examples) with "Open KAN-4". **Which way** was closed, near the bottom of the right column below Development and Automation. Time asked first (1 h 30), drew "Rovo drafts, we fix it", Hand over to yourself, "After small fixes", 10 min: "Thank you. 40 of 41 briefs finished." | about 1.5 min |
+| 6. Rovo | **Not possible: this site has no Rovo.** No Ask Rovo button, no Rovo in the app switcher. Community threads say Rovo cannot be turned on for organisations registered with a generic email domain, and a Codegeist builder reports "Rovo is disabled on this site" on a test site (developer community topic 105117, 21 December, unanswered). Not checked with Atlassian | |
+| 7. Remove | Leaving and coming back kept the sample where it was (40 of 41). Remove the sample went back to the start screen; the KAN list showed only KAN-1 to KAN-3 | under 10 s |
+
+From opening the install link to the clean-up: about 7 minutes, with a person who knew the screens; someone reading for the first time will take longer. The guide was changed for the account switch, the tab, KAN-4, where Which way sits, and step 6 needing Rovo.
