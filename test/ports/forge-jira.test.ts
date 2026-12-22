@@ -20,13 +20,13 @@ const NOW = Date.parse('2026-12-21T12:00:00Z');
 
 it('writes JQL only from digits and a label without quotes', () => {
   const q = { projectId: '10001', workTypeId: '10042', label: '', since: NOW - 28 * 86_400_000 };
-  expect(kindJql(q, NOW)).toBe('project = 10001 AND issuetype = 10042 AND created >= -40320m');
-  expect(kindJql({ ...q, label: 'q4' }, NOW)).toBe('project = 10001 AND issuetype = 10042 AND labels = "q4" AND created >= -40320m');
+  expect(kindJql(q, NOW)).toBe('project = 10001 AND issuetype = 10042 AND (labels IS EMPTY OR labels != "try-both-sample") AND created >= -40320m');
+  expect(kindJql({ ...q, label: 'q4' }, NOW)).toBe('project = 10001 AND issuetype = 10042 AND labels = "q4" AND (labels IS EMPTY OR labels != "try-both-sample") AND created >= -40320m');
   for (const bad of [{ projectId: '1 OR 1=1' }, { workTypeId: 'x' }, { label: 'a"b' }, { label: 'a b' }, { label: 'a\\b' }]) expect(kindJql({ ...q, ...bad }, NOW)).toBeNull();
 });
 it('can end the window and keep only some items, for the coverage line', () => {
   const q = { projectId: '10001', workTypeId: '10042', label: '', since: NOW - 28 * 86_400_000 };
-  expect(kindJql({ ...q, until: NOW - 60 * 60_000, among: ['20001', '20002'] }, NOW)).toBe('project = 10001 AND issuetype = 10042 AND created >= -40320m AND created <= -60m AND id in (20001, 20002)');
+  expect(kindJql({ ...q, until: NOW - 60 * 60_000, among: ['20001', '20002'] }, NOW)).toBe('project = 10001 AND issuetype = 10042 AND (labels IS EMPTY OR labels != "try-both-sample") AND created >= -40320m AND created <= -60m AND id in (20001, 20002)');
   expect(kindJql({ ...q, among: ['20001', '1) OR (1=1'] }, NOW)).toBeNull();
 });
 it('counts none among no items, without asking Jira', async () => {
@@ -59,7 +59,7 @@ it('counts with approximate-count, and not at all for a bad label', async () => 
   const { api, calls } = fakeApi(() => ({ status: 200, json: { count: 17 } }));
   const j = forgeJira(api, () => NOW);
   expect(await j.countCreated({ projectId: '10001', workTypeId: '10042', label: '', since: NOW - 60_000 })).toBe(17);
-  expect(calls.at(-1)).toMatchObject({ path: '/rest/api/3/search/approximate-count', method: 'POST', body: { jql: 'project = 10001 AND issuetype = 10042 AND created >= -1m' } });
+  expect(calls.at(-1)).toMatchObject({ path: '/rest/api/3/search/approximate-count', method: 'POST', body: { jql: 'project = 10001 AND issuetype = 10042 AND (labels IS EMPTY OR labels != "try-both-sample") AND created >= -1m' } });
   expect(await j.countCreated({ projectId: '10001', workTypeId: '10042', label: 'x"y', since: 0 })).toBe(0);
   expect(calls).toHaveLength(1);
 });
@@ -102,4 +102,9 @@ it('says someone can open an item only when Jira names that very person', async 
   expect(await j.canSee('acc-asha', 'MKT-1')).toBe(true);
   expect(await j.canSee('acc-mina', 'MKT-1')).toBe(false);
   expect(calls[0]!.path).toMatch(/^\/rest\/api\/3\/user\/viewissue\/search\?/);
+});
+
+it('counts an item that is already gone as deleted, and a refusal as not', async () => {
+  expect(await forgeJira(fakeApi(() => ({ status: 404 })).api, () => NOW).deleteItem('20001')).toBe(true);
+  expect(await forgeJira(fakeApi(() => ({ status: 403 })).api, () => NOW).deleteItem('20001')).toBe(false);
 });

@@ -2,7 +2,7 @@ import type { TestRow } from '../../../src/core/page';
 import { rowLine, SAY } from '../words';
 
 /** Every test of the project, newest first, each with the engine's sentence as last kept. */
-export function TestList({ rows, mayCreate, onOpen, onNew }: { rows: TestRow[]; mayCreate: boolean; onOpen: (id: string) => void; onNew: () => void }) {
+export function TestList({ rows, mayCreate, onOpen, onNew, onSample }: { rows: TestRow[]; mayCreate: boolean; onOpen: (id: string) => void; onNew: () => void; onSample: () => void }) {
   return (
     <>
       <div className="top">
@@ -20,6 +20,7 @@ export function TestList({ rows, mayCreate, onOpen, onNew }: { rows: TestRow[]; 
           </li>
         ))}
       </ul>
+      <p className="quiet"><button type="button" className="link" onClick={onSample}>{SAY.seeSample}</button></p>
     </>
   );
 }

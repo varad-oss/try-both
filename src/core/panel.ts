@@ -1,3 +1,4 @@
+import { SAY } from './words';
 import type { Answer, Piece, Test, Use, Way } from './model';
 import { clockMinutes, FIXING_CHIPS, MAKING_CHIPS, nearestChip } from './time';
 
@@ -28,7 +29,8 @@ export interface PanelInput {
   tip?: { finished: number; sentence: string };
 }
 
-export type PanelView =
+/** In the sample, every state but none carries `sample: true`. */
+export type PanelView = (
   | { state: 'none' }
   | { state: 'guess'; testId: string; question: string; ways: Record<Way, string> }
   | { state: 'start'; question: string; one: string; chips: number[]; canDraw: boolean }
@@ -36,11 +38,12 @@ export type PanelView =
   | { state: 'yours'; one: string; name: string; how: string; drawnAt: number; expected: number; otherWay: string | null; chips: number[]; suggest: { clock: number; chip: number } | null }
   | { state: 'waiting'; one: string; to: string; at: number; maker: true; minutes: number; expected: number }
   | { state: 'waiting'; one: string; to: string; at: number; maker: false; canAnswer: boolean }
-  | { state: 'answer'; one: string; from: string; chips: number[] }
+  | { state: 'answer'; one: string; from: string; chips: number[]; note?: string }
   | { state: 'done'; one: string; many: string; finished: number; planned: number; testId: string; cancelled: boolean; mine: { use: Use; minutes: number } | null; drew: { name: string } | null }
   | { state: 'someoneElses'; one: string; maker: string; canTakeOver: boolean }
   | { state: 'over'; one: string; many: string; drew: { name: string } | null; chosen: { name: string; how: string } | null }
-  | { state: 'tip'; testId: string; many: string; name: string; how: string; endedAt: number; finished: number; sentence: string };
+  | { state: 'tip'; testId: string; many: string; name: string; how: string; endedAt: number; finished: number; sentence: string }
+) & { sample?: true };
 
 export type LozengeType = 'default' | 'inprogress' | 'moved' | 'new' | 'removed' | 'success';
 
@@ -51,6 +54,11 @@ const SOMEONE = 'Someone';
  * once it has ended it may go to all. No stored record is passed on as it is.
  */
 export function panelView(i: PanelInput): PanelView {
+  const v = viewOf(i);
+  return i.test?.sample && v.state !== 'none' ? { ...v, sample: true } : v;
+}
+
+function viewOf(i: PanelInput): PanelView {
   const t = i.test;
   if (!t || i.place === 'none') return { state: 'none' };
   const name = (id: string) => i.names[id] ?? SOMEONE;
@@ -84,8 +92,10 @@ export function panelView(i: PanelInput): PanelView {
 
   if (p.handed) {
     const to = name(p.handed.to);
-    if (p.maker === i.me) return { state: 'waiting', one: t.one, to, at: p.handed.at, maker: true, minutes: p.handed.minutes, expected: p.expected };
-    if (p.handed.to === i.me) return { state: 'answer', one: t.one, from: name(p.maker), chips: [...FIXING_CHIPS] };
+    // In the sample the maker handed it to themself, and answers it too.
+    const both = t.sample === true && p.handed.to === i.me;
+    if (p.maker === i.me && !both) return { state: 'waiting', one: t.one, to, at: p.handed.at, maker: true, minutes: p.handed.minutes, expected: p.expected };
+    if (p.handed.to === i.me) return { state: 'answer', one: t.one, from: name(p.maker), chips: [...FIXING_CHIPS], ...(both && { note: SAY.sampleNote }) };
     return { state: 'waiting', one: t.one, to, at: p.handed.at, maker: false, canAnswer: i.mayEdit };
   }
 

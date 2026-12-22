@@ -7,6 +7,7 @@ import { afterItemChange, countRecent, getDraft, getRev, getTest, inProject, lis
 import { getPanel } from '../service/panel';
 import { draw, leaveOut, putBack } from '../service/pieces';
 import { decide, deleteTest, drawMore, rebuild, stopTest, testAgain } from '../service/results';
+import { openSample, playSample, removeSample, trySampleItem } from '../service/sample';
 import { publicTest, saveDraft, startTest } from '../service/tests';
 import type { Test } from '../core/model';
 
@@ -95,6 +96,10 @@ const FUNCTIONS: [string, Fn][] = [
   ['getDraft', (ctx, i) => getDraft(ctx, i.projectId, i.p.testId)],
   ['countRecent', (ctx, i) => countRecent(ctx, i.projectId, str(i.p.workTypeId), str(i.p.label))],
   ['workTypes', (ctx, i) => workTypes(ctx, i.projectId)],
+  ['openSample', (ctx, i) => openSample(ctx, i.projectId)],
+  ['playSample', (ctx, i) => playSample(ctx, i.projectId)],
+  ['trySampleItem', (ctx, i) => trySampleItem(ctx, i.projectId)],
+  ['removeSample', (ctx, i) => removeSample(ctx, i.projectId)],
 ];
 
 export interface Table { ctxFor: (me: string) => Ctx; fns: Map<string, Fn> }
@@ -110,7 +115,7 @@ export const describe = (e: unknown): string => {
 };
 
 /** Functions that only read. When one fails, nothing the person did was lost. */
-const READS = new Set(['getPanel', 'getRev', 'listTests', 'getTest', 'getDraft', 'countRecent', 'workTypes']);
+const READS = new Set(['getPanel', 'getRev', 'listTests', 'getTest', 'getDraft', 'countRecent', 'workTypes', 'openSample']);
 
 export const isConsent = (e: unknown): boolean =>
   e instanceof Error && (e.name === 'NEEDS_AUTHENTICATION_ERR' || e.message.includes('NEEDS_AUTHENTICATION_ERR'));

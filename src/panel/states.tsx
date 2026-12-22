@@ -125,8 +125,9 @@ export function useUnusual(expected: number) {
 
 function HandOver(v: Of<'yours'> & { onBack(): void }) {
   const [spent, setSpent] = useState<number | null>(v.suggest?.chip ?? null);
-  const [to, setTo] = useState<{ id: string; name: string } | null>(null);
-  const [comment, setComment] = useState(true);
+  // In the sample the maker is the next person too; the server sends it to them whatever is picked.
+  const [to, setTo] = useState<{ id: string; name: string } | null>(v.sample ? { id: 'me', name: 'yourself' } : null);
+  const [comment, setComment] = useState(!v.sample);
   const unusual = useUnusual(v.expected);
   const send = () => {
     if (spent === null || to === null || !unusual.check(spent)) return;
@@ -137,7 +138,7 @@ function HandOver(v: Of<'yours'> & { onBack(): void }) {
     <Stack space="space.150">
       <Minutes label="How long did you spend?" chips={v.chips} value={spent} onChange={(m) => { setSpent(m); unusual.clear(); }}
         hint={v.suggest ? `About ${say(v.suggest.clock)} since ${clock(v.drawnAt)}.` : undefined} autoFocus />
-      <UserPicker label="Who gets it next?" name="next" placeholder="Choose a person" onChange={(u) => setTo(u ? { id: u.id, name: u.name } : null)} />
+      {!v.sample && <UserPicker label="Who gets it next?" name="next" placeholder="Choose a person" onChange={(u) => setTo(u ? { id: u.id, name: u.name } : null)} />}
       {question ? (
         <Stack space="space.100">
           <Text weight="bold">{question}</Text>
@@ -147,10 +148,10 @@ function HandOver(v: Of<'yours'> & { onBack(): void }) {
       ) : (
         <Main name="handOver" busy={v.busy} ready={spent !== null && to !== null} onClick={send}>{to ? `Hand over to ${to.name}` : 'Hand over'}</Main>
       )}
-      <Text color="color.text.subtle">
+      {v.sample ? <Text color="color.text.subtle">In the sample you are the next person too. No comment is added.</Text> : <Text color="color.text.subtle">
         {comment ? `${to?.name ?? 'They'} get${to ? 's' : ''} a comment with one question: could you use it as it was?` : `No comment is added. Tell ${to?.name ?? 'them'} yourself.`}
-      </Text>
-      <Small busy={v.busy} onClick={() => setComment(!comment)}>{comment ? "Don't add a comment" : 'Add the comment'}</Small>
+      </Text>}
+      {!v.sample && <Small busy={v.busy} onClick={() => setComment(!comment)}>{comment ? "Don't add a comment" : 'Add the comment'}</Small>}
       <Small busy={v.busy} onClick={v.onBack}>Go back</Small>
     </Stack>
   );

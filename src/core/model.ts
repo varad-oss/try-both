@@ -130,3 +130,6 @@ export function newId(prefix: string, length: number, random: () => number): str
 function record(value: unknown): Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value) ? (value as Record<string, unknown>) : {};
 }
+
+/** Sample items carry this label, which keeps them out of real tests and counts. */
+export const SAMPLE_LABEL = 'try-both-sample';

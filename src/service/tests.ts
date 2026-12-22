@@ -24,7 +24,9 @@ const DIGITS = /^\d+$/;
 export async function loadTest(ctx: Ctx, testId: unknown, projectId?: string): Promise<Test | undefined> {
   if (typeof testId !== 'string' || !TEST_ID.test(testId)) return undefined;
   const t = await ctx.store.get<Test>(keys.test(testId));
-  return t && (projectId === undefined || t.projectId === projectId) ? t : undefined;
+  if (!t) return undefined;
+  // Reached from a project's page, the sample's own test is never one of its tests.
+  return projectId === undefined || (t.projectId === projectId && !t.sample) ? t : undefined;
 }
 
 export async function saveTest(ctx: Ctx, t: Test): Promise<void> {
@@ -108,6 +110,8 @@ export async function claimKind(ctx: Ctx, t: Test): Promise<Result<null>> {
  * publishes only when the record changed.
  */
 export async function ensureKind(ctx: Ctx, t: Test, always = true): Promise<void> {
+  // The sample's items show the panel by their own mark; it is never published as a kind.
+  if (t.sample) return;
   const from = t.resumedAt ?? t.startedAt;
   if (t.status !== 'running' || from === undefined || (await readPlaces(ctx, t)).firstEmpty >= t.planned) {
     return publish(ctx, always);

@@ -107,7 +107,7 @@ describe('the view of a test', () => {
   });
   it('orders sticks by finishing once the test has ended, oldest on top', () => {
     const input = sampleAt(40, 'ended');
-    const days = new Map(sample.pieces.map((p) => [String(20000 + p.n), p.finishDay ?? 0]));
+    const days = new Map(sample.pieces.map((p) => [`s${p.n}`, p.finishDay ?? 0]));
     for (const w of ['A', 'B'] as const) {
       const order = testView(input).lanes[w].sticks.map((s) => days.get(s.issueId!)!);
       expect(order).toEqual([...order].sort((x, y) => x - y));
@@ -115,7 +115,7 @@ describe('the view of a test', () => {
   });
   it('keeps the sample in finishing order while it plays, since its numbers are made up', () => {
     const input = sampleAt(34, 'running', 32); input.test.sample = true;
-    const days = new Map(sample.pieces.map((p) => [String(20000 + p.n), p.finishDay ?? 0]));
+    const days = new Map(sample.pieces.map((p) => [`s${p.n}`, p.finishDay ?? 0]));
     const order = testView(input).lanes.A.sticks.map((s) => days.get(s.issueId!)!);
     expect(order).toEqual([...order].sort((x, y) => x - y));
   });

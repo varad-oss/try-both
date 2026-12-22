@@ -116,6 +116,7 @@ const App = () => {
         </SectionMessage>
       )}
       {note && <SectionMessage appearance="information"><Text>{note}</Text></SectionMessage>}
+      {view?.sample && <Text weight="bold">Sample. You can play both roles.</Text>}
       {view && <State key={`${view.state}:${shown}`} view={view} acts={{ act, busy, goTest, focus: shown > 0 }} />}
     </Stack>
   );

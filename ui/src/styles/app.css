@@ -142,3 +142,12 @@ textarea.field { resize: vertical; }
   .below { grid-template-columns: 1fr; gap: 28px; }
 }
 .below .sure { margin-top: 0; }
+
+/* The sample team: always says its numbers are made up. */
+.sample-note { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 24px; margin-top: 20px; padding: 16px 24px; background: var(--sunken); border: 1px solid var(--line); border-radius: 4px; }
+.sample-note p { max-width: 62ch; margin: 0; }
+.sample-note .buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.made:has(p:empty) { margin: 0; }
+.made { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; margin-top: 12px; }
+.made p { margin: 0; }
+.gone { display: grid; gap: 16px; justify-items: start; }

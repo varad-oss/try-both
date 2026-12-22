@@ -1,5 +1,5 @@
 import { drawLots } from '../engine/index';
-import { checkMinutes, type Piece, type Test } from '../core/model';
+import { checkMinutes, SAMPLE_LABEL, type Piece, type Test } from '../core/model';
 import { SAY } from '../core/words';
 import type { Item } from '../ports/jira';
 import { done, refuse, type Ctx, type Result } from './context';
@@ -15,7 +15,8 @@ export function belongs(t: Test, item: Item): boolean {
   return (
     t.status === 'running' && from !== undefined &&
     item.projectId === t.projectId && item.workTypeId === t.workType.id &&
-    (t.label === '' || item.labels.includes(t.label)) && item.created >= from
+    (t.label === '' || item.labels.includes(t.label)) && item.created >= from &&
+    (t.sample === true || !item.labels.includes(SAMPLE_LABEL))
   );
 }
 
@@ -87,7 +88,8 @@ export async function draw(ctx: Ctx, itemId: string, expected: number): Promise<
   await ctx.store.set(keys.item(item.id), { testId: t.id, n: piece.n } satisfies ItemMark);
   if (await undoIfGone(ctx, t.id, [keys.item(item.id), keys.piece(t.id, piece.n)])) return refuse(SAY.notInTest);
   await ctx.jira.markDrawn(item.id);
-  if (piece.maker === ctx.me) await skipGuess(ctx, t.id);
+  // The sample asks for no guess, so it leaves none behind.
+  if (piece.maker === ctx.me && !t.sample) await skipGuess(ctx, t.id);
   if (piece.n === t.planned - 1) await removeKind(ctx, t.id);
   return done(piece);
 }

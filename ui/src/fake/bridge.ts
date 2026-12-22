@@ -3,6 +3,7 @@ import { checkDraft, type Test, type Way } from '../../../src/core/model';
 import { testView, type PageInput, type TestRow } from '../../../src/core/page';
 import { SIZES } from '../../../src/engine/index';
 import { sampleAt } from '../../../test/sample/sample-at';
+import { ALL, OPENS, sampleAt as sampleMoment } from '../../../src/core/sample';
 import sample from '../../../test/sample/sample-team.json';
 import { scenes } from './scenes';
 
@@ -75,7 +76,7 @@ export async function call<K extends PageFunction>(name: K, payload: PageFunctio
       if (!i) return gone;
       const view = testView(i);
       // As the server does: titles only once the test has ended. The sample's titles are made up.
-      if (i.test.status === 'ended') view.titles = Object.fromEntries(sample.pieces.map((sp) => [String(20000 + sp.n), sp.title]));
+      if (i.test.status === 'ended') view.titles = Object.fromEntries(sample.pieces.map((sp) => [`s${sp.n}`, sp.title]));
       return { ok: true, data: view };
     },
     getRev: () => (found ? { ok: true, data: found.summary.rev } : gone),
@@ -129,6 +130,24 @@ export async function call<K extends PageFunction>(name: K, payload: PageFunctio
       change(found.test.id, { status: 'running', planned: found.test.planned + count });
       return { ok: true, data: view(found.test.id) };
     },
+    openSample: () => {
+      const m = moment(sampleState.played ? ALL : OPENS);
+      return { ok: true, data: { day: m.day, view: testView(m.input), titles: m.titles, items: sampleState.items.map((key) => ({ key })) } };
+    },
+    playSample: () => {
+      sampleState.played = true;
+      const ms = Array.from({ length: ALL - OPENS }, (_, i) => moment(OPENS + 1 + i));
+      return { ok: true, data: { frames: ms.map((m) => ({ day: m.day, view: testView(m.input) })), titles: ms[ms.length - 1]!.titles } };
+    },
+    trySampleItem: () => {
+      const key = `MKT-${ALL + 1 + sampleState.items.length}`;
+      sampleState.items.push(key);
+      return { ok: true, data: { key } };
+    },
+    removeSample: () => {
+      sampleState.played = false; sampleState.items = [];
+      return { ok: true, data: { left: [] } };
+    },
     testAgain: () => {
       if (!found) return gone;
       const t = found.test;
@@ -146,6 +165,15 @@ export async function call<K extends PageFunction>(name: K, payload: PageFunctio
     return { id, question, workType, label, one, many, ways, planned, status };
   }
 }
+
+/** The sample as this visit has played it. */
+const sampleState = { played: false, items: [] as string[] };
+const moment = (n: number) => sampleMoment(n, {
+  id: 'ts00000010001', projectId: '10001', workType: { id: '', name: 'brief' }, may: { manage: false, create: true }, me: 'you', mine: null, coverage: null,
+});
+
+/** In development nothing opens; the item exists only in the fake. */
+export async function openItem(_key: string): Promise<void> {}
 
 export async function start(): Promise<void> {
   if (show === 'dark') document.documentElement.dataset.colorMode = 'dark';

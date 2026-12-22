@@ -62,17 +62,19 @@ export async function handOver(ctx: Ctx, itemId: string, h: HandOver): Promise<R
   const f = await mine(ctx, itemId);
   if (!f.ok) return f;
   const { item, t, piece } = f.data;
-  if (piece.handed) return piece.handed.to === h.to ? done(piece) : refuse(SAY.handedAlready(t.one));
+  if (piece.handed) return piece.handed.to === (t.sample ? ctx.me : h.to) ? done(piece) : refuse(SAY.handedAlready(t.one));
   const minutes = checkMinutes(h.minutes);
   if (!minutes.ok) return refuse(minutes.errors.minutes ?? '', minutes.errors);
-  if (typeof h.to !== 'string' || h.to === '' || h.to === ctx.me) return refuse(SAY.notMine);
-  const name = (await ctx.jira.names([h.to]))[h.to] ?? 'They';
-  if (!(await ctx.jira.canSee(h.to, item.key))) return refuse(SAY.cantSee(name));
+  // In the sample one person plays both roles: it goes to the maker, with no comment.
+  const to = t.sample ? ctx.me : h.to;
+  if (!t.sample && (typeof to !== 'string' || to === '' || to === ctx.me)) return refuse(SAY.notMine);
+  const name = (await ctx.jira.names([to]))[to] ?? 'They';
+  if (!t.sample && !(await ctx.jira.canSee(to, item.key))) return refuse(SAY.cantSee(name));
 
   const timeZone = typeof h.timeZone === 'string' ? h.timeZone : 'UTC';
-  const handed = { at: ctx.now(), minutes: minutes.value, clock: clockMinutes(piece.drawnAt, ctx.now(), timeZone), to: h.to };
+  const handed = { at: ctx.now(), minutes: minutes.value, clock: clockMinutes(piece.drawnAt, ctx.now(), timeZone), to };
   const r = await save(ctx, t, { ...piece, handed });
-  if (r.ok && h.comment === true && !(await ctx.jira.comment(item.id, { id: h.to, name }, SAY.handOverNote(t.one)))) {
+  if (r.ok && !t.sample && h.comment === true && !(await ctx.jira.comment(item.id, { id: h.to, name }, SAY.handOverNote(t.one)))) {
     return { ...r, note: SAY.commentFailed(name) };
   }
   return r;
@@ -110,7 +112,8 @@ export async function takeOver(ctx: Ctx, itemId: string): Promise<Result<Piece>>
   if (piece.handed) return refuse(SAY.handedAlready(t.one));
   const r = await save(ctx, t, { ...piece, maker: ctx.me });
   // The new maker now knows the way, so a guess from them would no longer be a guess.
-  if (r.ok) await skipGuess(ctx, t.id);
+  // In the sample nobody guesses, and its removal clears no guesses.
+  if (r.ok && !t.sample) await skipGuess(ctx, t.id);
   return r;
 }
 

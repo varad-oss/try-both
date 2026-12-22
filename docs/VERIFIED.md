@@ -90,3 +90,17 @@ Development version after the review fixes, space TB. Owner's account in dark, "
 | Average near the right end | **failed, then fixed.** With one stick the average's label ran off the page; it now stands to the left of its line ("average 38 min", "average 49 min") |
 
 Left on the site: running test "Does a short checklist save the next person fixing time?" (Task, 24) with TB-31 finished and TB-32 drawn by Varad Test.
+
+## Task 17: the sample team on the site, 22 December 2026
+
+| Check | What we saw |
+|---|---|
+| Opening the sample | **works.** "See it with a sample team" under the test list opened "Day 9. 17 of 40 briefs finished." and "Leaning to “Rovo drafts, we fix it”, about 3 in 4 sure.", with the banner saying the numbers are made up. Light as Varad Test, dark as Varad Pandare |
+| Try it on a work item | **works.** Made TB-33 with the label `try-both-sample`, title "[Sample] A brief to try Try Both on". The panel said "Sample. You can play both roles.", asked no guess, drew "Rovo drafts, we fix it", offered "Hand over to yourself" with no picker and the line "No comment is added.", then asked the answer with "You handed this brief to yourself. In real use someone else answers." Sending gave "Thank you. 18 of 41 briefs finished." and the page showed 18 of 41 with the piece in its lane |
+| Two clicks in one instant | **my speed, not a fault.** I clicked "45 min" and "Hand over to yourself" in the same instant; the stick shows the 15 min that was chosen before the first click had reached the panel. A person cannot click that fast |
+| Remove, as someone who may not delete | **works.** Varad Test got "Delete TB-33 yourself, or ask someone who may delete work items." TB-33 stayed, unmarked, and its panel showed nothing. The note sat flush on its button; it now has a gap |
+| Remove, as the owner | **works.** Made TB-34, removed the sample: the page went straight back to the list and TB-34 no longer exists. Opening the sample again showed 17 of 40, so nothing of the first try was left |
+
+| Counting leaves sample items out | **works, with one caveat.** The new form counted "10 tasks in the last 4 weeks" (8 at gate 3, plus TB-31 and TB-32). With sample item TB-35 made, the count stayed at 10. TB-35 was about 30 s old, so a slow Jira index would show the same; the unit tests hold the JQL itself. Remove then deleted TB-35 |
+
+Cleaned up: TB-33 deleted by hand as Varad Pandare; TB-34 and TB-35 deleted by Remove the sample.

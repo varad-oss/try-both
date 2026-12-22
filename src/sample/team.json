@@ -1,0 +1,206 @@
+{
+ "note": "A made-up team with made-up numbers. The app runs them through the real engine and labels them as a sample.",
+ "test": {
+  "question": "Should Rovo write the first draft of our campaign briefs?",
+  "one": "brief",
+  "many": "briefs",
+  "planned": 40,
+  "ways": {
+   "A": {
+    "name": "Rovo drafts, we fix it",
+    "how": "Ask Rovo for a full first draft. Then edit it until you would send it on."
+   },
+   "B": {
+    "name": "We outline, Rovo fills it in",
+    "how": "Write the outline yourself: goal, audience, message, deadline. Then ask Rovo to fill it in."
+   }
+  }
+ },
+ "makers": [
+  {
+   "id": "ravi",
+   "name": "Ravi"
+  },
+  {
+   "id": "mina",
+   "name": "Mina"
+  },
+  {
+   "id": "tomas",
+   "name": "Tomás"
+  },
+  {
+   "id": "ada",
+   "name": "Ada"
+  }
+ ],
+ "next": [
+  {
+   "id": "asha",
+   "name": "Asha"
+  },
+  {
+   "id": "jonas",
+   "name": "Jonas"
+  }
+ ],
+ "guesses": {
+  "A": 6,
+  "B": 2
+ },
+ "opensWithDrawn": 17,
+ "pieces": [
+  { "n": 1, "title": "Spring service offer", "way": "A", "maker": "ravi", "next": "asha", "expected": 60, "making": 45, "fixing": 0, "use": "asis", "otherWay": false, "cancelled": false, "startDay": 0, "finishDay": 1 },
+  { "n": 2, "title": "Winter lights newsletter", "way": "B", "maker": "tomas", "next": "jonas", "expected": 90, "making": 240, "fixing": 0, "use": "asis", "otherWay": false, "cancelled": false, "startDay": 0, "finishDay": 2 },
+  { "n": 3, "title": "Trade fair booth", "way": "B", "maker": "ravi", "next": "asha", "expected": 60, "making": 60, "fixing": 10, "use": "fixed", "otherWay": false, "cancelled": false, "startDay": 0, "finishDay": 1 },
+  { "n": 4, "title": "Child seats launch page", "way": "A", "maker": "tomas", "next": "asha", "expected": 45, "making": 60, "fixing": 45, "use": "fixed", "otherWay": false, "cancelled": false, "startDay": 1, "finishDay": 2 },
+  { "n": 5, "title": "Black Friday emails", "way": "A", "maker": "tomas", "next": "jonas", "expected": 120, "making": 90, "fixing": 120, "use": "fixed", "otherWay": false, "cancelled": false, "startDay": 1, "finishDay": 3 },
+  { "n": 6, "title": "Store opening in Lund", "way": "A", "maker": "tomas", "next": "asha", "expected": 120, "making": 45, "fixing": 45, "use": "fixed", "otherWay": false, "cancelled": false, "startDay": 1, "finishDay": 2 },
+  { "n": 7, "title": "Commuter bike video", "way": "B", "maker": "mina", "next": "asha", "expected": 60, "making": 45, "fixing": 0, "use": "asis", "otherWay": false, "cancelled": false, "startDay": 2, "finishDay": 3 },
+  { "n": 8, "title": "Gift card campaign", "way": "B", "maker": "ada", "next": "jonas", "expected": 180, "making": 90, "fixing": 0, "use": "asis", "otherWay": false, "cancelled": false, "startDay": 2, "finishDay": 3 },
+  { "n": 9, "title": "Helmet recall notice", "way": "B", "maker": "ravi", "next": "asha", "expected": 60, "making": 60, "fixing": 0, "use": "asis", "otherWay": false, "cancelled": false, "startDay": 2, "finishDay": 3 },
+  { "n": 10, "title": "Autumn sale posters", "way": "B", "maker": "mina", "next": "asha", "expected": 120, "making": 120, "fixing": 0, "use": "asis", "otherWay": false, "cancelled": false, "startDay": 3, "finishDay": 4 },
+  { "n": 11, "title": "Loyalty programme letter", "way": "A", "maker": "tomas", "next": "jonas", "expected": 60, "making": 45, "fixing": 0, "use": "asis", "otherWay": false, "cancelled": false, "startDay": 3, "finishDay": 4 },
+  { "n": 12, "title": "Cargo bike test days", "way": "A", "maker": "tomas", "next": "asha", "expected": 45, "making": 30, "fixing": 45, "use": "fixed", "otherWay": true, "cancelled": false, "startDay": 4, "finishDay": 7 },
+  { "n": 13, "title": "Student discount", "way": "A", "maker": "ada", "next": "asha", "expected": 60, "making": 20, "fixing": 15, "use": "fixed", "otherWay": false, "cancelled": false, "startDay": 4, "finishDay": 7 },
+  { "n": 14, "title": "Repair workshop series", "way": "B", "maker": "tomas", "next": "jonas", "expected": 30, "making": 45, "fixing": 0, "use": "asis", "otherWay": false, "cancelled": false, "startDay": 4, "finishDay": 7 },
+  { "n": 15, "title": "Company bike leasing page", "way": "A", "maker": "tomas", "next": "asha", "expected": 90, "making": 90, "fixing": 45, "use": "fixed", "otherWay": false, "cancelled": false, "startDay": 7, "finishDay": 8 },
+  { "n": 16, "title": "Holiday opening hours", "way": "B", "maker": "tomas", "next": "asha", "expected": 120, "making": 240, "fixing": 0, "use": "asis", "otherWay": false, "cancelled": false, "startDay": 7, "finishDay": 9 },
+  { "n": 17, "title": "New year resolution ads", "way": "B", "maker": "ada", "next": "jonas", "expected": 180, "making": 180, "fixing": 0, "use": "asis", "otherWay": false, "cancelled": false, "startDay": 7, "finishDay": 8 },
+  { "n": 18, "title": "E-bike battery guide", "way": "A", "maker": "mina", "next": "asha", "expected": 60, "making": 45, "fixing": 90, "use": "redone", "otherWay": false, "cancelled": false, "startDay": 8, "finishDay": 9 },
+  { "n": 19, "title": "Partner event with the city", "way": "A", "maker": "tomas", "next": "asha", "expected": 180, "making": 60, "fixing": 0, "use": "asis", "otherWay": false, "cancelled": false, "startDay": 8, "finishDay": 9 },
+  { "n": 20, "title": "Summer rental flyer", "way": "B", "maker": "mina", "next": "jonas", "expected": 60, "making": 30, "fixing": 0, "use": "asis", "otherWay": false, "cancelled": false, "startDay": 9, "finishDay": 10 },
+  { "n": 21, "title": "Customer stories page", "way": "B", "maker": "ada", "next": "asha", "expected": 60, "making": 45, "fixing": 0, "use": "asis", "otherWay": false, "cancelled": false, "startDay": 9, "finishDay": 10 },
+  { "n": 22, "title": "Tyre change week", "way": "A", "maker": "tomas", "next": "asha", "expected": 60, "making": 60, "fixing": 45, "use": "fixed", "otherWay": false, "cancelled": true, "startDay": 9, "finishDay": null },
+  { "n": 23, "title": "Online fitting tool", "way": "B", "maker": "tomas", "next": "jonas", "expected": 30, "making": 15, "fixing": 0, "use": "asis", "otherWay": false, "cancelled": false, "startDay": 10, "finishDay": 11 },
+  { "n": 24, "title": "Second-hand bikes launch", "way": "A", "maker": "ravi", "next": "asha", "expected": 180, "making": 60, "fixing": 90, "use": "fixed", "otherWay": false, "cancelled": false, "startDay": 10, "finishDay": 11 },
+  { "n": 25, "title": "Family ride Sunday", "way": "A", "maker": "ravi", "next": "asha", "expected": 60, "making": 45, "fixing": 0, "use": "asis", "otherWay": false, "cancelled": false, "startDay": 10, "finishDay": 11 },
+  { "n": 26, "title": "Influencer visit", "way": "B", "maker": "ravi", "next": "jonas", "expected": 60, "making": 45, "fixing": 0, "use": "asis", "otherWay": false, "cancelled": false, "startDay": 11, "finishDay": 14 },
+  { "n": 27, "title": "Local radio spot", "way": "A", "maker": "tomas", "next": "asha", "expected": 120, "making": 180, "fixing": 90, "use": "fixed", "otherWay": false, "cancelled": false, "startDay": 11, "finishDay": 15 },
+  { "n": 28, "title": "Returns policy update", "way": "B", "maker": "ada", "next": "asha", "expected": 90, "making": 60, "fixing": 0, "use": "asis", "otherWay": false, "cancelled": false, "startDay": 14, "finishDay": 15 },
+  { "n": 29, "title": "Kids bike trade-in", "way": "A", "maker": "ada", "next": "jonas", "expected": 30, "making": 15, "fixing": 30, "use": "fixed", "otherWay": false, "cancelled": false, "startDay": 14, "finishDay": 15 },
+  { "n": 30, "title": "Mother's Day emails", "way": "B", "maker": "mina", "next": "asha", "expected": 180, "making": 180, "fixing": 30, "use": "fixed", "otherWay": false, "cancelled": false, "startDay": 14, "finishDay": 16 },
+  { "n": 31, "title": "Night ride sponsorship", "way": "A", "maker": "ada", "next": "asha", "expected": 90, "making": 120, "fixing": 45, "use": "fixed", "otherWay": false, "cancelled": false, "startDay": 15, "finishDay": 16 },
+  { "n": 32, "title": "Price match page", "way": "A", "maker": "ravi", "next": "jonas", "expected": 60, "making": 45, "fixing": 60, "use": "fixed", "otherWay": false, "cancelled": false, "startDay": 15, "finishDay": 16 },
+  { "n": 33, "title": "Mechanics hiring ad", "way": "B", "maker": "ada", "next": "asha", "expected": 60, "making": 60, "fixing": 0, "use": "asis", "otherWay": false, "cancelled": false, "startDay": 15, "finishDay": 16 },
+  { "n": 34, "title": "Bike theft insurance", "way": "B", "maker": "ada", "next": "asha", "expected": 90, "making": 120, "fixing": 0, "use": "asis", "otherWay": false, "cancelled": false, "startDay": 16, "finishDay": 17 },
+  { "n": 35, "title": "School campaign", "way": "A", "maker": "ravi", "next": "jonas", "expected": 120, "making": 180, "fixing": 90, "use": "fixed", "otherWay": false, "cancelled": false, "startDay": 16, "finishDay": 18 },
+  { "n": 36, "title": "App download push", "way": "A", "maker": "ravi", "next": "asha", "expected": 90, "making": 30, "fixing": 90, "use": "redone", "otherWay": false, "cancelled": false, "startDay": 16, "finishDay": 17 },
+  { "n": 37, "title": "Christmas window", "way": "B", "maker": "mina", "next": "asha", "expected": 180, "making": 180, "fixing": 0, "use": "asis", "otherWay": false, "cancelled": false, "startDay": 17, "finishDay": 18 },
+  { "n": 38, "title": "Rain gear bundle", "way": "A", "maker": "ada", "next": "jonas", "expected": 120, "making": 60, "fixing": 240, "use": "redone", "otherWay": false, "cancelled": false, "startDay": 17, "finishDay": 21 },
+  { "n": 39, "title": "Anniversary party", "way": "B", "maker": "tomas", "next": "asha", "expected": 60, "making": 60, "fixing": 15, "use": "fixed", "otherWay": false, "cancelled": false, "startDay": 18, "finishDay": 21 },
+  { "n": 40, "title": "Customer survey invite", "way": "B", "maker": "tomas", "next": "asha", "expected": 60, "making": 60, "fixing": 0, "use": "asis", "otherWay": false, "cancelled": false, "startDay": 18, "finishDay": 21 }
+ ],
+ "check": [
+  {
+   "drawn": 8,
+   "finished": 8,
+   "chanceB": 0.44562,
+   "verdict": "too-early",
+   "leader": null,
+   "sentence": "Too early to say.",
+   "detail": "8 of 40 briefs finished. Each way needs at least 8.",
+   "why": ""
+  },
+  {
+   "drawn": 12,
+   "finished": 12,
+   "chanceB": 0.380252,
+   "verdict": "too-early",
+   "leader": null,
+   "sentence": "Too early to say.",
+   "detail": "12 of 40 briefs finished. Each way needs at least 8.",
+   "why": ""
+  },
+  {
+   "drawn": 16,
+   "finished": 16,
+   "chanceB": 0.236637,
+   "verdict": "leaning",
+   "leader": "A",
+   "sentence": "Leaning to “Rovo drafts, we fix it”, about 3 in 4 sure.",
+   "detail": "About 1 h 20 a brief instead of 1 h 35, fixing included. That is about 15% less time. It could be anywhere from 35% less to 20% more.",
+   "why": "It leaves more to fix, but is much quicker to make."
+  },
+  {
+   "drawn": 17,
+   "finished": 17,
+   "chanceB": 0.214355,
+   "verdict": "leaning",
+   "leader": "A",
+   "sentence": "Leaning to “Rovo drafts, we fix it”, about 3 in 4 sure.",
+   "detail": "About 1 h 30 a brief instead of 1 h 45, fixing included. That is about 15% less time. It could be anywhere from 35% less to 15% more.",
+   "why": "It leaves more to fix, but is much quicker to make."
+  },
+  {
+   "drawn": 20,
+   "finished": 20,
+   "chanceB": 0.422333,
+   "verdict": "too-close",
+   "leader": null,
+   "sentence": "Too close to call so far.",
+   "detail": "20 of 40 briefs finished.",
+   "why": ""
+  },
+  {
+   "drawn": 24,
+   "finished": 23,
+   "chanceB": 0.5446,
+   "verdict": "too-close",
+   "leader": null,
+   "sentence": "Too close to call so far.",
+   "detail": "23 of 40 briefs finished.",
+   "why": ""
+  },
+  {
+   "drawn": 28,
+   "finished": 27,
+   "chanceB": 0.625006,
+   "verdict": "too-close",
+   "leader": null,
+   "sentence": "Too close to call so far.",
+   "detail": "27 of 40 briefs finished.",
+   "why": ""
+  },
+  {
+   "drawn": 32,
+   "finished": 31,
+   "chanceB": 0.803774,
+   "verdict": "leaning",
+   "leader": "B",
+   "sentence": "Leaning to “We outline, Rovo fills it in”, about 3 in 4 sure.",
+   "detail": "About 1 h 40 a brief instead of 1 h 55, fixing included. That is about 15% less time. It could be anywhere from 35% less to 15% more.",
+   "why": "It takes longer to make, but leaves much less to fix."
+  },
+  {
+   "drawn": 36,
+   "finished": 35,
+   "chanceB": 0.850438,
+   "verdict": "probably",
+   "leader": "B",
+   "sentence": "“We outline, Rovo fills it in” is probably quicker for the team, about 8 in 10 sure.",
+   "detail": "About 1 h 40 a brief instead of 2 h, fixing included. That is about 15% less time. It could be anywhere from 35% less to 10% more.",
+   "why": "It takes longer to make, but leaves much less to fix."
+  },
+  {
+   "drawn": 38,
+   "finished": 37,
+   "chanceB": 0.910454,
+   "verdict": "probably",
+   "leader": "B",
+   "sentence": "“We outline, Rovo fills it in” is probably quicker for the team, about 8 in 10 sure.",
+   "detail": "About 1 h 45 a brief instead of 2 h 10, fixing included. That is about 20% less time. It could be anywhere from 40% less to 5% more.",
+   "why": "It takes longer to make, but leaves much less to fix."
+  },
+  {
+   "drawn": 40,
+   "finished": 39,
+   "chanceB": 0.928903,
+   "verdict": "probably",
+   "leader": "B",
+   "sentence": "“We outline, Rovo fills it in” is probably quicker for the team, about 9 in 10 sure.",
+   "detail": "About 1 h 40 a brief instead of 2 h 10, fixing included. That is about 20% less time. It could be anywhere from no change to 40% less.",
+   "why": "It takes longer to make, but leaves much less to fix."
+  }
+ ]
+}
