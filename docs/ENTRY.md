@@ -111,27 +111,22 @@ Atlassian Forge (UI Kit, Custom UI, Forge key-value store, Rovo agent and action
 
 ## The video
 
-**A captioned draft exists:** `video/demo/` (HyperFrames, one HTML file, about 2:30, no voice, no music), rendered to `video/try-both-demo-draft.mp4`. It shows only the ten real pictures, with captions taken from the table below; the sample is labelled on every scene that shows it, and its captions repeat no result number. The owner may record a voice over it, or follow the table and record the screen instead.
+**Captioned cut, 4:45:** `video/demo/` (HyperFrames, one HTML file, no voice, no music), rendered to `video/try-both-demo.mp4`. The Codegeist 2026 rules say the video "should be less than five (5) minutes", and judges need not watch past five, so it stays under. A chapter timeline runs along the top the whole time: each chapter fills as it plays, the current one is lit, and an orange dot moves along it.
 
-Document 09's script, with one change: the assistant scene uses Rovo chat, which is seen working, instead of an outside assistant, which is not yet. Under 5 minutes; aim for 3:50. Real app only; the sample team is called a sample aloud and on screen.
+It follows the usual demo arc: a hook that makes the problem felt, then the problem, the product, one complete run through it, a turn, proof, and a close. Twelve real pictures of the live app (the ten below, plus the "How many" choice and the sample at day 14, taken the same night on a brand-new site). The sample is labelled on every scene that shows it; captions repeat no result number of the sample.
 
-| Time | Picture (where to get it, on the clean site) | Voice |
+| Chapter | Time | What is on screen |
 |---|---|---|
-| 0:00 | Four people tap a guess (needs a real test and four people; otherwise start at 0:18) | In Atlassian's own survey, 89% of executives say AI makes people faster. 6% are sure of a return. |
-| 0:18 | One stick from the two lanes: solid part, then the hatched part (picture 8, zoomed) | Here is why. The person who makes a thing feels the time they saved. The next person pays it back, fixing. Nobody adds the two together. |
-| 0:36 | Try Both under **More**, then **Plan a test** (pictures 1 and 2) | Try Both does. Pick one kind of work, and two ways of doing it. |
-| 0:50 | The form: question, work type, **Two ways of using Rovo**, 40 pieces | Every new brief draws its way by lot. So nobody can pick the easy ones for their favourite. |
-| 1:10 | A sample item: **1 h 30**, **Draw my way**, "We outline, Rovo fills it in" (pictures 3 and 4) | The maker says how long it should take, before the draw. Then the lot gives the way, and they get on with it. |
-| 1:35 | **Hand over**, then "Could you use it as it was?" (picture 5) | The next person gets the brief. One question. They are not told which way it was, so the answer is fair. |
-| 1:58 | The sample team, day 9 (picture 6) | This is our sample team after nine days. Letting Rovo draft looks quicker. Most teams would stop here. |
-| 2:12 | **Play the next two weeks**: sticks drop in, the sentence changes (record the screen) | Keep counting. The drafts are quick to make, and slow to fix. The answer turns round. |
-| 2:38 | The final sentence (picture 7) | Still the sample: the engine's own sentence, read from the screen, word for word. |
-| 2:52 | Rovo chat, agent Try Both: "Write the brief for KAN-3. I expect it to take 1 h 30." It asks to confirm, draws, then asks for the outline (pictures 9 and 10) | Assistants join in. This one could have written the whole brief. The lot said "we outline", so it asks for the outline. |
-| 3:18 | Document 04's table, or a real test's "How sure is this?" | We checked its honesty on 8,000 made-up teams. When it says 9 in 10, it was right about 93 times in 100. And on METR's real study it gives METR's own result. |
-| 3:36 | **What works here** (needs a decided test) | Every answer stays. New work shows the way that works here. |
-| 3:46 | Two lanes, the name | Stop guessing. Try both. |
+| 1 The question | 0:00 | "Is AI making your team faster? Can you show it?" Atlassian's survey: 89% of executives say faster, 6% are sure of a return. "The time saved is easy to feel. The time spent fixing is easy to miss." The name |
+| 2 The problem | 0:30 | The stick: making, then the next person's fixing; nobody adds the two. Hand-picked tries prove nothing; a fair lot decides |
+| 3 Try Both | 0:58 | The page in a Jira space; planning a test (two ways of using Rovo); how many pieces, with how often a real difference would show |
+| 4 One piece of work | 1:30 | Time asked first; the draw; only the maker sees the way; hand-over and the next person's one question; every piece is one stick (an illustration, said on screen) |
+| 5 The turn | 2:25 | Sample team: day 9 letting Rovo draft looks quicker, day 14 is too close to call, day 21 the answer turns round; the two lanes show why |
+| 6 Assistants | 3:20 | The Rovo agent asks to confirm the time, draws, then follows the lot; the same five tools through Atlassian MCP |
+| 7 Trust | 4:00 | About 93 in 100 on 8,000 made-up teams; METR's own result; built on Forge, no outside servers, who is asking comes from Jira, 317 automatic tests |
+| 8 Try it | 4:28 | "Stop guessing. Try both." Install from the link below and start with the sample team |
 
-Before recording: no names next to times, even the sample's made-up ones; no other company's logos or personal photos in the picture, no music without a licence. The sample's "Six of eight expected the opposite" line is dropped: the clean site has no guesses to show.
+The owner may record a voice over it. Before uploading: watch it once through, and check no other company's logos or personal details are in the pictures.
 
 ## Guide for judges
 

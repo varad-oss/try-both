@@ -7,7 +7,7 @@ destination: youtube
 aspect: 1920x1080
 language: en
 audience: Codegeist judges and Jira teams who use AI
-length: about 2:30
+length: 4:45 (rules: under 5 minutes)
 angle: show the real app, in the order of the story
 ---
 
@@ -17,7 +17,8 @@ A captioned draft of the Try Both entry video, with no voice and no music. It fo
 
 ## Assets
 
-- assets/01-first-visit.png to assets/10-agent-follows-the-lot.png: real pictures from `docs/pictures/entry/`, taken 22 December 2026 on a clean site. Each scene shows one or two of them.
+- assets/01 to 12: real pictures of the live app, taken 22 December 2026 (01 to 10 on a clean site, 11 and 12 on a brand-new site). Each picture scene shows one or two of them.
+- Eight chapters with a moving chapter timeline at the top: the question, the problem, Try Both, one piece of work, the turn, assistants, trust, try it.
 
 ## Customizations
 
