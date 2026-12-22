@@ -51,6 +51,8 @@ export const ASK = {
   whichTest: 'Which test do you mean?',
   askWhichWords: 'Ask which one, then call get-result with words from its question.',
   repeat: 'Repeat the sentence and the detail word for word. Do not reword, shorten or join them. Calculate nothing.',
+  sampleNote: 'This is a sample team. The numbers are made up. The answer is worked out from them in the same way as for your own work.',
+  repeatSample: 'Say first that this is the sample team and its numbers are made up. Then repeat the sentence and the detail word for word. Do not reword, shorten or join them. Calculate nothing.',
   noneFinished: 'No test has finished in that project yet.',
   listed: 'Repeat each sentence word for word. Say what the team decided where it did. To test one again, use its question, work type and ways in plan-test.',
   noType: (project: string, asked: string, names: string[]) => `${project} has no work type called ${asked}. It has: ${names.join(', ')}.`,

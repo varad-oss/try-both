@@ -1,10 +1,13 @@
 import { ASK, oops, wayAnswer, type AssistError, type WayAnswer } from '../core/assist';
 import { checkMinutes, wordsFor } from '../core/model';
+import type { TestView } from '../core/page';
+import { SAMPLE_TEST } from '../core/sample';
 import { SAY } from '../core/words';
 import type { Project } from '../ports/jira';
 import type { Ctx } from './context';
 import { getTest, listTests } from './page';
 import { getPanel } from './panel';
+import { sampleId, sampleIfOut } from './sample';
 import { draw } from './pieces';
 import { keys, loadTest, saveDraft } from './tests';
 
@@ -14,6 +17,8 @@ export interface Links { item(key: string): string; page(project: Project): stri
 export interface ResultAnswer {
   question: string; sentence: string; detail: string; why: string;
   finished: number; planned: number; running: boolean;
+  /** Only on the sample team, whose numbers are made up. */
+  sample?: true;
   /** The careful lines of "How sure is this?", and the line said for good when the test was stopped early. */
   cautions: string[];
   link: string; do: string;
@@ -72,7 +77,28 @@ async function projectOf(ctx: Ctx, raw: unknown): Promise<Project | AssistError>
   return p ?? oops(ASK.cantFindProject(asked), ASK.checkKey);
 }
 
-/** By ID, then by words in the question, then the running test. Several matches: it asks which one. */
+/** What the result tool says about one test, from the same view the page shows. */
+function resultOf(view: TestView, link: string, sample: boolean): ResultAnswer {
+  const { test, reading, progress, checks, stopped } = view;
+  return {
+    question: test.question, sentence: reading.sentence, detail: reading.detail, why: reading.why,
+    finished: progress.finished, planned: test.planned, running: test.status === 'running',
+    ...(sample && { sample: true as const }),
+    cautions: [...(sample ? [ASK.sampleNote] : []), ...(stopped ? [stopped] : []), ...checks.filter((c) => !c.good).map((c) => c.text)],
+    link, do: sample ? ASK.repeatSample : ASK.repeat,
+  };
+}
+
+/** The sample, where it is out in this project and the words name it or are empty. Never before a real test. */
+async function sampleResult(ctx: Ctx, links: Links, p: Project, words: string, terms: string[]): Promise<ResultAnswer | undefined> {
+  const q = SAMPLE_TEST.question.toLowerCase();
+  const named = words === '' || words === sampleId(p.id) || (terms.length > 0 && terms.every((w) => q.includes(w)));
+  if (!named) return undefined;
+  const s = await sampleIfOut(ctx, p.id);
+  return s?.ok ? resultOf(s.data.view, links.page(p), true) : undefined;
+}
+
+/** By ID, then by words in the question, then the running test. Several matches: it asks which one. The sample comes last. */
 export async function getResult(ctx: Ctx, links: Links, input: { test?: unknown; project?: unknown }): Promise<ResultAnswer | AssistError> {
   const p = await projectOf(ctx, input.project);
   if ('error' in p) return p;
@@ -84,7 +110,11 @@ export async function getResult(ctx: Ctx, links: Links, input: { test?: unknown;
   const found = words === '' ? rows.filter((t) => t.status === 'running')
     : rows.some((t) => t.id === words) ? rows.filter((t) => t.id === words)
     : rows.filter((t) => terms.length > 0 && terms.every((w) => t.question.toLowerCase().includes(w)));
-  if (found.length === 0) return words === '' ? oops(ASK.noRunning, ASK.offerPlan) : oops(ASK.noMatch(words), ASK.askWhich);
+  if (found.length === 0) {
+    const s = await sampleResult(ctx, links, p, words, terms);
+    if (s) return s;
+    return words === '' ? oops(ASK.noRunning, ASK.offerPlan) : oops(ASK.noMatch(words), ASK.askWhich);
+  }
   if (found.length > 1) {
     // The running test first, then the newest, so the order never depends on IDs.
     const order = [...found].sort((x, y) => Number(y.status === 'running') - Number(x.status === 'running') || (y.startedAt ?? 0) - (x.startedAt ?? 0) || x.question.localeCompare(y.question));
@@ -92,13 +122,7 @@ export async function getResult(ctx: Ctx, links: Links, input: { test?: unknown;
   }
   const v = await getTest(ctx, p.id, found[0]!.id);
   if (!v.ok) return oops(v.say, ASK.tryLater);
-  const { test, reading, progress, checks, stopped } = v.data;
-  return {
-    question: test.question, sentence: reading.sentence, detail: reading.detail, why: reading.why,
-    finished: progress.finished, planned: test.planned, running: test.status === 'running',
-    cautions: [...(stopped ? [stopped] : []), ...checks.filter((c) => !c.good).map((c) => c.text)],
-    link: links.page(p), do: ASK.repeat,
-  };
+  return resultOf(v.data, links.page(p), false);
 }
 
 export async function whatWorks(ctx: Ctx, links: Links, input: { project?: unknown }): Promise<WhatWorksAnswer | AssistError> {

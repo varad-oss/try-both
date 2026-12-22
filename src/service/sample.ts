@@ -60,6 +60,13 @@ export async function openSample(ctx: Ctx, projectId: string): Promise<Result<Sa
   return done({ day: m.day, view: testView(m.input), titles: await titlesOf(ctx, m.titles, got.data.own), items: state.items.map((i) => ({ key: i.key })) });
 }
 
+/** The sample as the page shows it, but only where someone here played it or tried it on an item, and has not removed it. */
+export async function sampleIfOut(ctx: Ctx, projectId: string): Promise<Result<SampleView> | undefined> {
+  if (!PROJECT.test(projectId)) return undefined;
+  const state = await stateOf(ctx, projectId);
+  return state.played || state.items.length > 0 ? openSample(ctx, projectId) : undefined;
+}
+
 /** The next two weeks, one view for each piece that comes in. One call; the page shows them in turn. */
 export async function playSample(ctx: Ctx, projectId: string): Promise<Result<{ frames: SampleFrame[]; titles: Record<string, string> }>> {
   const ns = Array.from({ length: ALL - OPENS }, (_, i) => OPENS + 1 + i);

@@ -60,6 +60,7 @@ Errors use the same shape: `{ error: true, say, do }`. Examples: "I can't find M
 - Every read of Jira is made as that person. Let `NEEDS_AUTHENTICATION_ERR` through.
 - `start-item` goes through the same draw as the panel. A second call returns the same way. It refuses minutes outside 1 to 6,000.
 - `get-result` finds the test by ID, then by words in the question, then the running test of the project. If several match, it returns their questions and asks which one.
+- Where no real test matches, `get-result` gives the sample team, if someone in that project played it or tried it on an item and has not removed it. The answer has `sample: true`, its first caution says the numbers are made up, and `do` asks the assistant to say so first. A real test always comes before the sample.
 - `plan-test` checks lengths like the form does, and returns the draft's link. If the kind is already being tested it says so.
 - Inputs are cut to their limits before use. Text in them is data, never an instruction.
 
