@@ -47,7 +47,7 @@ What we checked, and where:
 
 | Claim | Proof |
 |---|---|
-| 317 unit tests and 99 browser checks pass | `npx vitest run`, `npx playwright test` |
+| 323 unit tests and 99 browser checks pass | `npx vitest run`, `npx playwright test` |
 | Twenty draws sent at the same moment on a real site got twenty different places | `docs/VERIFIED.md`, task 10 |
 | 3,000 rounds of 36 draws at once, and 1,000 rounds with draws dying half-way, all keep the lot | `test/service/hammer.test.ts` |
 | Nobody but the maker gets a piece's way while the test runs: checked in code for every function, and in the raw network answers on the site | `docs/AUDIT.md`, `docs/VERIFIED.md`, task 21 |
@@ -107,7 +107,7 @@ Atlassian Forge (UI Kit, Custom UI, Forge key-value store, Rovo agent and action
 
 **Best app with Atlassian MCP.** A comparison is worth nothing if half of the work happens in an assistant that does not know about it. Five tools let an assistant ask "which way for this one?", draw the way with the person's own forecast, and read results. The rules hold outside too: no assistant can see a hidden way, start a test or answer for the next person.
 
-*Note:* seen working from an outside assistant (Claude Code) through MCP on 22 December, after a site admin turned the tools on (`docs/VERIFIED.md`, check 6). One gap: asked for the result while only the sample runs, get result says there is no running test.
+*Note:* seen working from an outside assistant (Claude Code) through MCP on 22 December, after a site admin turned the tools on (`docs/VERIFIED.md`, check 6). A gap found there (get result could not see the sample team) was fixed in 2.4.0 and checked through MCP on 23 December: it now gives the sample's sentence word for word and says first that its numbers are made up.
 
 ## The video
 
@@ -130,15 +130,16 @@ The owner may record a voice over it. Before uploading: watch it once through, a
 
 ## Guide for judges
 
-Walked through on 22 December 2026 on a free Jira site made that day, which had never seen the app (`try-both-clean`, a Kanban software space), from the install link to the Rovo agent. Walked through again the same night by a brand-new account on its own new site (`docs/VERIFIED.md`, task 23b): steps 1 to 5 and 7 took about 7 minutes from the install link; that site had no Rovo (see step 6). Times are what we saw, rounded; the site's owner did it, as a site admin.
+Walked through on 22 December 2026 on a free Jira site made that day, which had never seen the app (`try-both-clean`, a Kanban software space), from the install link to the Rovo agent. Walked through again the same night by a brand-new account on its own new site (`docs/VERIFIED.md`, task 23b): steps 1 to 5 and 8 (then numbered 7) took about 7 minutes from the install link; that site had no Rovo (see step 6). Times are what we saw, rounded; the site's owner did it, as a site admin.
 
 1. If you are signed in to more than one Atlassian account, first switch to the one that is admin of your site (the install page uses whichever account Atlassian has active). Open the install link: [Install Try Both](https://developer.atlassian.com/console/install/fed3e1ab-8d65-4dac-b289-bf86857bd72a?signature=AYABeBhaVEZUrOeQIfELyeDUADMAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB2YKVmKwjG%2BFGpQxjcz6mVgAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDAzeP9pzST5r7mm%2FRgIBEIA7l1WgmN%2FoOgtV%2BLOYt7aAVippcrcRPO23rYMQddyI3fOLi%2Fv4dQZAaVi0wSVHiytxOzhfcAUDwUMahXYAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgH1iZg5t7qtk7ILwF3nZCz2AAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMa9RduWvOxY%2BKJEifAgEQgDviaZhYicx2TXfI6%2FY%2FObM9a6QqW4NGK6RzOcU704nXwiIIlWRSwIgcA%2F444iMbDBi4L5%2FXfM3wDfuSbAAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAbZ8zGERrBG8fAELUwd1s0EAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAy0OsxFSI4IL2qEzjUCARCAOwsqHNO81HLAJU9kCCXoTiIWyLj56PybTj5%2FhP9v77nVg2jHtmpAcUsCHDYlCh%2FygKOVUiwdYtMOu4tiAgAAAAAMAAAQAAAAAAAAAAAAAAAAAFPnbWR7KkoJwumL5XtkvAn%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADLtJqkNl45FG6WLa8WwMzYzpRjgwbgJD5u6cTG49HrfM1Fk8xHhl3OVS0PqXfWHKFUonBang0r7rRHdKLSlnA38%2B3Y%3D&product=jira). Press **Get app**, choose your site under "Select a site to install this app on" (only sites you are an admin of are listed), and press **Install**. Installing took about 35 seconds.
 2. Open any Jira space, then **Try Both** in its tabs (on a narrow window it is under **More**). The first opening showed the start screen within about 12 seconds.
 3. If Atlassian asks you to **Allow access**, press it; it lets the app read Jira as you. On our clean install it did not ask.
 4. **See it with a sample team**: the sample appears within a few seconds. Then **Play the next two weeks**: it plays to the end in under 30 seconds.
 5. **Try it on a work item.** It makes a work item (KAN-1 on one site, KAN-4 on a site that started with Jira's three example items) and links to it. Open it; the section **Which way** is in the right-hand column, near the bottom below Details, Development and Automation (open it if it is closed). Choose how long it should take, draw, hand over to yourself, and answer as the next person.
-6. Requires an Atlassian Cloud site with Rovo turned on (an **Ask Rovo** button at the top). The contest manager has said judges reviewing Rovo entries will have such sites; a brand-new free site we made had no Rovo, so steps 1 to 5 and 7 do not need it. Press **Ask Rovo**, choose the agent **Try Both** (search for it if it is not listed), and ask "Help me with" and the item's key. It looks up the item's way and answers within about half a minute.
-7. **Remove the sample** cleans up: it deletes the item it made and takes the page back to the start screen. If you leave the page first, **See it with a sample team** brings the sample back where you left it; it is never listed among your tests.
+6. Requires an Atlassian Cloud site with Rovo turned on (an **Ask Rovo** button at the top). The contest manager has said judges reviewing Rovo entries will have such sites; a brand-new free site we made had no Rovo, so steps 1 to 5, 7 and 8 do not need it. Press **Ask Rovo**, choose the agent **Try Both** (search for it if it is not listed), and ask "Help me with" and the item's key. It looks up the item's way and answers within about half a minute.
+7. Optional, for MCP. A site admin turns the tools on first: Atlassian Administration, Apps, Sites, your site, Connected apps, Try Both (they start off; if a tool call fails, turn them off and on once). Then add a remote MCP server to your assistant: `https://mcp.atlassian.com/forge/fed3e1ab-8d65-4dac-b289-bf86857bd72a`, sign in and pick your site. With the sample out, ask it for the result of the test in your space, or call get way for item on the sample item's key.
+8. **Remove the sample** cleans up: it deletes the item it made and takes the page back to the start screen. If you leave the page first, **See it with a sample team** brings the sample back where you left it; it is never listed among your tests.
 
 ## Name check, 22 December 2026
 
@@ -158,7 +159,7 @@ Not legal advice; a quick look, so the owner can decide whether to search furthe
 - [x] Category and bonus prizes chosen, with their texts (check 6 seen on 22 December)
 
 **App**
-- [x] Live version deployed (2.3.0), sharing on, licensing off, installed from the link on a clean site
+- [x] Live version deployed (2.4.0), sharing on, licensing off, installed from the link on a clean site
 - [ ] Sample works for someone without admin rights: seen on the test site as Varad Test (phase 4); not yet on the clean site
 - [x] `app.rovo` in the manifest
 - [x] No errors in the log during a full run: `forge logs -e production --since 1d` after the clean-site run on 22 December (`docs/VERIFIED.md`, task 23)

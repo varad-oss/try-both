@@ -32,3 +32,14 @@ A captioned draft of the Try Both entry video, with no voice and no music. It fo
 - Inter, to match the app's own fallback font: a deliberate match with the pictures.
 - Autonomous run (the owner asked for no questions): one monolithic composition with one clip per scene, since every scene is the same shape (caption column and picture).
 - `hyperframes init` also wrote AGENTS.md and CLAUDE.md with its own tool notes. They were removed so the repository's own CLAUDE.md is the only set of rules; `npx hyperframes docs` gives the same notes.
+
+## Version 2, 23 December 2026: the voiced, animated cut
+
+Asked by the owner: "make the video more dynamic and filled with animations so it's more interesting, premium and looks like a lot of effort of a professional animator were put into it", with a script that explains rather than reads the screen, and the owner's own voice recordings stitched in.
+
+- **Length:** about 4:30 (owner's choice; the rules say under five minutes).
+- **Look:** product launch film. Deep dark stage, the real app screens in floating tilted windows with camera moves, kinetic type, the two-colour sticks drawn and animated in vector.
+- **Sound:** the owner's voice, eight recordings `video/voice/vo-01` to `vo-08`, from `video/SCRIPT.md`. A quiet licensed music bed, ducked under the voice; its licence goes in `docs/LICENCES.md`.
+- **Review:** no storyboard; the owner gives notes on the full animated cut.
+- **Flow:** companion (inferred: built together, the voice arrives later). Scenes are timed to placeholder lengths until the recordings arrive, then retimed to the real voice.
+- Unchanged: the real pictures in `assets/`, the sample labelled every time, only document 08's numbers, no em dashes, none of the banned words.
